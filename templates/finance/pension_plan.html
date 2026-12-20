@@ -17,8 +17,8 @@
             <h2 class="fw-bold mb-1 text-muted">
                 {% trans "Retirement Planning" %}
             </h2>
-            <p class="text-muted small mb-0 d-flex align-items-center flex-wrap gap-2">
-                <span class="badge rounded-pill bg-body-tertiary text-body border border-secondary border-opacity-25 px-2.5 py-1" style="font-size: var(--app-fs-xs);">
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                <span class="badge rounded-pill bg-body-tertiary text-body border px-3 py-1 fw-normal" style="font-size: var(--app-fs-xs);">
                     <i class="bi {% if life_stage == 'retirement' %}bi-balloon-heart text-success{% elif life_stage == 'transition' %}bi-hourglass-split text-warning{% else %}bi-piggy-bank text-info{% endif %} me-1"></i>
                     {% if life_stage == 'retirement' %}
                         {% trans "Life Stage: Retirement" %}
@@ -27,14 +27,15 @@
                     {% else %}
                         {% trans "Life Stage: Accumulation & Growth" %}
                     {% endif %}
-                    <span class="ms-1 border-start ps-1.5 opacity-75">
+                    <span class="ms-2 ps-2 border-start opacity-75">
                         {% trans "Target Retirement Age" %}: <strong class="text-primary" x-text="retirementAge + ' {% trans "years" %} (' + retirementYear + ')'"></strong>
                     </span>
                 </span>
-                <div class="d-inline-flex align-items-center gap-1 bg-body-tertiary border border-secondary border-opacity-25 rounded-pill px-2.5 py-0.5" style="font-size: var(--app-fs-xs);">
-                    <i class="bi bi-person-badge text-primary"></i>
-                    <span class="text-muted">{% trans "Lebenssituation" %}:</span>
-                    <select class="form-select form-select-sm border-0 bg-transparent fw-semibold py-0 ps-1 pe-4 shadow-none"
+                <div class="input-group input-group-sm w-auto flex-nowrap">
+                    <span class="input-group-text bg-body-tertiary text-muted" style="font-size: var(--app-fs-xs);">
+                        <i class="bi bi-person-badge text-primary me-1"></i>{% trans "Lebenssituation" %}
+                    </span>
+                    <select class="form-select form-select-sm fw-semibold"
                             style="width: auto; font-size: var(--app-fs-xs); cursor: pointer;"
                             aria-label="{% trans 'Lebenssituation umschalten' %}"
                             @change="window.location.href = '?tab=' + activeTab + '&situation=' + encodeURIComponent($event.target.value)">
@@ -43,13 +44,13 @@
                         {% endfor %}
                     </select>
                     {% if protection_audit.is_situation_overridden %}
-                    <a :href="'?tab=' + activeTab" class="text-decoration-none text-warning ms-1" title="{% trans 'Auf gespeicherte Lebenssituation zurücksetzen' %}">
+                    <a :href="'?tab=' + activeTab" class="btn btn-outline-secondary" title="{% trans 'Auf gespeicherte Lebenssituation zurücksetzen' %}">
                         <i class="bi bi-arrow-counterclockwise"></i>
                     </a>
                     {% endif %}
                 </div>
                 {% if protection_audit.children_summary %}
-                <span class="badge rounded-pill bg-body-tertiary text-body border border-secondary border-opacity-25 px-2.5 py-1" style="font-size: var(--app-fs-xs);"
+                <span class="badge rounded-pill bg-body-tertiary text-body border px-3 py-1 fw-normal" style="font-size: var(--app-fs-xs);"
                       title="{% trans 'Im Profil hinterlegte Kinder (relevant für ALG I 67%, Halbwaisenrente, Risikoleben & DRV-Kindererziehungszeiten)' %}">
                     <i class="bi bi-people-fill text-primary me-1"></i>
                     {% for ch in protection_audit.children_summary %}
@@ -57,7 +58,7 @@
                     {% endfor %}
                 </span>
                 {% endif %}
-            </p>
+            </div>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
             <button type="button" class="btn app-action-btn-circle"
@@ -447,30 +448,30 @@
                                 <span>{% trans "Total Income today" %}:</span>
                                 <span class="font-monospace fw-bold">{{ monthly_income_today|floatformat:2|intcomma }} €</span>
                             </div>
-                            <div class="d-flex justify-content-between py-0.5 ps-2 opacity-75 small">
+                            <div class="d-flex justify-content-between py-1 ps-2 opacity-75 small">
                                 <span>• {% trans "Pensions" %}:</span>
                                 <span class="font-monospace">{{ income_today_details.pensions|floatformat:2|intcomma }} €</span>
                             </div>
                             {% if income_today_details.real_estate > 0 %}
-                            <div class="d-flex justify-content-between py-0.5 ps-2 opacity-75 small">
+                            <div class="d-flex justify-content-between py-1 ps-2 opacity-75 small">
                                 <span>• {% trans "Rental income" %}:</span>
                                 <span class="font-monospace">{{ income_today_details.real_estate|floatformat:2|intcomma }} €</span>
                             </div>
                             {% endif %}
                             {% if income_today_details.salary > 0 %}
-                            <div class="d-flex justify-content-between py-0.5 ps-2 opacity-75 small">
+                            <div class="d-flex justify-content-between py-1 ps-2 opacity-75 small">
                                 <span>• {% trans "Salary" %}:</span>
                                 <span class="font-monospace">{{ income_today_details.salary|floatformat:2|intcomma }} €</span>
                             </div>
                             {% endif %}
                             {% if income_today_details.other_income > 0 %}
-                            <div class="d-flex justify-content-between py-0.5 ps-2 opacity-75 small">
+                            <div class="d-flex justify-content-between py-1 ps-2 opacity-75 small">
                                 <span>• {% trans "Other income" %}:</span>
                                 <span class="font-monospace">{{ income_today_details.other_income|floatformat:2|intcomma }} €</span>
                             </div>
                             {% endif %}
                             {% if income_today_details.assets > 0 %}
-                            <div class="d-flex justify-content-between py-0.5 ps-2 opacity-75 small">
+                            <div class="d-flex justify-content-between py-1 ps-2 opacity-75 small">
                                 <span>• {% trans "Asset withdrawal" %}:</span>
                                 <span class="font-monospace">{{ income_today_details.assets|floatformat:2|intcomma }} €</span>
                             </div>
@@ -496,24 +497,24 @@
                                 <span class="fw-bold">{% blocktrans with year=retirement_year %}Projected Total Income ({{ year }}):{% endblocktrans %}</span>
                                 <span class="font-monospace fw-bold text-success">{{ monthly_income_at_retirement|floatformat:2|intcomma }} €</span>
                             </div>
-                            <div class="d-flex justify-content-between py-0.5 ps-2 opacity-75 small">
+                            <div class="d-flex justify-content-between py-1 ps-2 opacity-75 small">
                                 <span>• {% trans "Pensions" %}:</span>
                                 <span class="font-monospace">{{ income_retirement_details.pensions|floatformat:2|intcomma }} €</span>
                             </div>
                             {% if income_retirement_details.real_estate > 0 %}
-                            <div class="d-flex justify-content-between py-0.5 ps-2 opacity-75 small">
+                            <div class="d-flex justify-content-between py-1 ps-2 opacity-75 small">
                                 <span>• {% trans "Rental income" %}:</span>
                                 <span class="font-monospace">{{ income_retirement_details.real_estate|floatformat:2|intcomma }} €</span>
                             </div>
                             {% endif %}
                             {% if income_retirement_details.other_income > 0 %}
-                            <div class="d-flex justify-content-between py-0.5 ps-2 opacity-75 small">
+                            <div class="d-flex justify-content-between py-1 ps-2 opacity-75 small">
                                 <span>• {% trans "Continuing income" %}:</span>
                                 <span class="font-monospace">{{ income_retirement_details.other_income|floatformat:2|intcomma }} €</span>
                             </div>
                             {% endif %}
                             {% if income_retirement_details.assets > 0 %}
-                            <div class="d-flex justify-content-between py-0.5 ps-2 opacity-75 small">
+                            <div class="d-flex justify-content-between py-1 ps-2 opacity-75 small">
                                 <span>• {% trans "Asset withdrawal" %}:</span>
                                 <span class="font-monospace">{{ income_retirement_details.assets|floatformat:2|intcomma }} €</span>
                             </div>
@@ -1492,7 +1493,7 @@
                         <div x-show="editId" class="mt-4 pt-3 border-top border-secondary border-opacity-25">
                             <h6 class="fw-bold mb-2 text-primary d-flex align-items-center justify-content-between" style="font-size: var(--app-fs-sm);">
                                 <span><i class="bi bi-clock-history me-1"></i>{% trans "Previous Record Dates for this Contract" %}</span>
-                                <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2.5 py-1" x-text="getSnapshotsForEditId().length + ' {% trans "Record Dates" %}'"></span>
+                                <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2 py-1" x-text="getSnapshotsForEditId().length + ' {% trans "Record Dates" %}'"></span>
                             </h6>
                             <div class="table-responsive rounded-3 border border-secondary border-opacity-20 shadow-sm" style="max-height: 250px; overflow-y: auto;">
                                 <table class="table table-sm table-hover align-middle mb-0" style="font-size: var(--app-fs-sm);">
@@ -1595,10 +1596,10 @@
                                                 <template x-if="editingSnapshotId === s.id">
                                                     <td class="py-1 px-2 text-center">
                                                         <div class="d-flex gap-1 justify-content-center">
-                                                            <button type="button" @click="saveInlineSnapshot(s.id)" class="btn btn-sm btn-success p-1 px-1.5 rounded-circle" title="{% trans 'Speichern' %}">
+                                                            <button type="button" @click="saveInlineSnapshot(s.id)" class="btn btn-sm btn-success p-1 px-2 rounded-circle" title="{% trans 'Speichern' %}">
                                                                 <i class="bi bi-check-lg"></i>
                                                             </button>
-                                                            <button type="button" @click="editingSnapshotId = null" class="btn btn-sm btn-outline-secondary p-1 px-1.5 rounded-circle" title="{% trans 'Abbrechen' %}">
+                                                            <button type="button" @click="editingSnapshotId = null" class="btn btn-sm btn-outline-secondary p-1 px-2 rounded-circle" title="{% trans 'Abbrechen' %}">
                                                                 <i class="bi bi-x-lg"></i>
                                                             </button>
                                                         </div>

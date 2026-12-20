@@ -265,14 +265,14 @@
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label fw-bold d-block mb-0">{{ form.backup_frequency.label }}</label>
                                     {{ form.backup_frequency }}
-                                    <small class="text-muted d-block mt-0.5">
+                                    <small class="text-muted d-block mt-1">
                                         {% trans "Bei externer Sicherung (NAS/Cloud) 'Nie sichern' wählen." %}
                                     </small>
                                 </div>
                                 <div class="col-md-6 mb-2">
                                     <label class="form-label fw-bold d-block mb-0">{{ form.backup_max_keep.label }}</label>
                                     {{ form.backup_max_keep }}
-                                    <small class="text-muted d-block mt-0.5">
+                                    <small class="text-muted d-block mt-1">
                                         {% trans "Automatische Bereinigung alter Backups im Ordner." %}
                                     </small>
                                 </div>
@@ -308,7 +308,7 @@
                                     {% if is_in_docker and not has_external_mount %}
                                     <div class="alert alert-info py-2 px-3 my-2 border-0 rounded-3 small">
                                         <div class="d-flex align-items-start gap-2">
-                                            <i class="bi bi-info-circle-fill text-info fs-6 mt-0.5"></i>
+                                            <i class="bi bi-info-circle-fill text-info fs-6 mt-1"></i>
                                             <div>
                                                 <strong>{% trans "Kein getrenntes Backup-Laufwerk gemountet" %}</strong>
                                                 <p class="mb-1 text-muted">

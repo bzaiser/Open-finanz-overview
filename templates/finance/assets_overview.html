@@ -30,12 +30,12 @@
                 {% trans "Assets, Accounts & Wealth Management" %}
             </h2>
             <p class="text-muted small mb-0 d-flex align-items-center flex-wrap gap-2">
-                <span class="badge rounded-pill bg-body-tertiary text-body border border-secondary border-opacity-25 px-2.5 py-1" style="font-size: var(--app-fs-xs);">
+                <span class="badge rounded-pill bg-body-tertiary text-body border border-secondary border-opacity-25 px-3 py-1" style="font-size: var(--app-fs-xs);">
                     <i class="bi bi-shield-check text-success me-1"></i>{% trans "Emergency Fund Health" %}:
                     <strong :class="emergencyMonthsCovered >= 3 ? 'text-success' : 'text-danger'" x-text="emergencyMonthsCovered + ' {% trans 'Months' %}'"></strong>
                     <span class="opacity-75 ms-1">({% trans 'Target' %}: 3-6)</span>
                 </span>
-                <span class="badge rounded-pill bg-body-tertiary text-body border border-secondary border-opacity-25 px-2.5 py-1" style="font-size: var(--app-fs-xs);">
+                <span class="badge rounded-pill bg-body-tertiary text-body border border-secondary border-opacity-25 px-3 py-1" style="font-size: var(--app-fs-xs);">
                     <i class="bi bi-arrow-repeat text-info me-1"></i>{% trans "Monthly Savings Volume" %}:
                     <strong class="text-primary" x-text="formatEuro(totalMonthlySavings) + ' € / M'"></strong>
                 </span>
@@ -375,7 +375,7 @@
                             <span class="small opacity-75">{% trans "Progression across recorded key dates by asset category" %}</span>
                         </div>
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2.5 py-1.5 rounded-pill small">
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-1 rounded-pill small">
                                 <i class="bi bi-calendar-event me-1"></i><span x-text="historyChartData.labels ? historyChartData.labels.length + ' {% trans 'Record Dates' %}' : '0'"></span>
                             </span>
                         </div>
@@ -533,7 +533,7 @@
                                         <div class="fw-bold d-flex align-items-center gap-1">
                                             <span x-text="a.name"></span>
                                             <template x-if="a.is_emergency_fund">
-                                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-2 py-0.5" style="font-size: var(--app-fs-xs);">
+                                                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-2 py-1" style="font-size: var(--app-fs-xs);">
                                                     <i class="bi bi-shield-check me-1"></i>{% trans "Notgroschen" %}
                                                 </span>
                                             </template>
@@ -625,7 +625,7 @@
                                     <td class="py-3 px-3">
                                         <div class="fw-bold" x-text="pa.name"></div>
                                         <template x-if="pa.is_sold">
-                                            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-2 py-0.5" style="font-size: var(--app-fs-xs);">{% trans "Sold" %}</span>
+                                            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-2 py-1" style="font-size: var(--app-fs-xs);">{% trans "Sold" %}</span>
                                         </template>
                                     </td>
                                     <td class="py-3 px-3">
