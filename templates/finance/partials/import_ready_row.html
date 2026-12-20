@@ -47,7 +47,7 @@
         {{ t.amount|floatformat:2|intcomma }} {{ profile.currency|default:"EUR" }}
     </td>
     <td class="text-center">
-        <span class="badge bg-light text-dark border">{{ t.integration_count }}</span>
+        <span class="badge bg-body-secondary text-body border">{{ t.integration_count }}</span>
     </td>
     <td>
         {% if t.category %}

@@ -30,7 +30,7 @@
                         <i class="bi bi-clipboard"></i> {% trans "Copy All" %}
                     </button>
                 </div>
-                <div class="bg-white p-2 rounded border small text-break shadow-inner" style="max-height: 100px; overflow-y: auto; cursor: help;" title="{% trans 'Select text and paste above' %}">
+                <div class="bg-body-tertiary p-2 rounded border small text-break shadow-inner" style="max-height: 100px; overflow-y: auto; cursor: help;" title="{% trans 'Select text and paste above' %}">
                     {{ pre_query }}
                 </div>
                 <p class="mt-2 mb-0 x-small text-muted">{% trans "Highlight the part above (e.g. 'REWE') that is relevant for the filter." %}</p>
@@ -96,7 +96,7 @@
             <div class="card shadow-sm border-0">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
-                        <thead class="bg-light small fw-bold">
+                        <thead class="small fw-bold">
                             <tr>
                                 <th>{% trans "Target Name" %}</th>
                                 <th>{% trans "Search Terms" %}</th>
@@ -175,7 +175,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer bg-light">
+                <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
                     <button type="submit" class="btn btn-primary fw-bold">{% trans "Save changes" %}</button>
                 </div>
@@ -281,7 +281,7 @@
                         <input type="color" name="color" class="form-control form-control-color w-100 border-0 p-0" style="height: 40px;" value="#6c757d" title="{% trans 'Choose color' %}">
                     </div>
                 </div>
-                <div class="modal-footer bg-light border-0 py-2">
+                <div class="modal-footer border-0 py-2">
                     <button type="submit" class="btn btn-sm btn-primary w-100 fw-bold shadow-sm">
                         <i class="bi bi-check2-circle me-1"></i> {% trans "Create category" %}
                     </button>
@@ -319,7 +319,7 @@
                         <label class="form-check-label" for="quickCFIncome">{% trans "Income?" %}</label>
                     </div>
                 </div>
-                <div class="modal-footer bg-light border-0 py-2">
+                <div class="modal-footer border-0 py-2">
                     <button type="submit" class="btn btn-sm btn-primary w-100 fw-bold shadow-sm">
                         <i class="bi bi-check2-circle me-1"></i> {% trans "Create plan entry" %}
                     </button>

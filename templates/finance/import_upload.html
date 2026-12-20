@@ -7,19 +7,19 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow-sm border-0">
-                <div class="card-header bg-primary text-white p-4 d-flex justify-content-between align-items-center">
+                <div class="card-header p-4 d-flex justify-content-between align-items-center">
                     <div>
                         <h3 class="mb-0"><i class="bi bi-file-earmark-arrow-up me-2"></i>{% trans "Bankbuchungen importieren" %}</h3>
                         <p class="mb-0 mt-2 opacity-75">{% trans "Lade deine Excel-Tabelle hoch. Unsere KI hilft dir bei der Kategorisierung." %}</p>
                     </div>
                     <div>
-                        <a href="{% url 'finance:import_filters_list' %}" class="btn btn-light btn-sm fw-bold">
+                        <a href="{% url 'finance:import_filters_list' %}" class="btn ds-glass-btn btn-sm fw-bold">
                             <i class="bi bi-funnel me-1"></i> {% trans "Filter verwalten" %}
                         </a>
                     </div>
                 </div>
                 <div class="card-body p-4">
-                    <div class="alert alert-info border-0 bg-light p-3 mb-4">
+                    <div class="alert alert-info border-0 p-3 mb-4">
                         <h6 class="fw-bold"><i class="bi bi-info-circle me-1"></i> {% trans "Import Notes" %}</h6>
                         <ul class="small mb-0 ps-3">
                             <li>{% trans "Supported formats: .xlsx, .xls" %}</li>
@@ -65,7 +65,7 @@
                         </div>
                         <div class="table-responsive">
                             <table class="table table-sm table-hover align-middle border-0">
-                                <thead class="bg-light">
+                                <thead>
                                     <tr class="small text-muted text-uppercase">
                                         <th class="border-0">{% trans "Date" %}</th>
                                         <th class="border-0">{% trans "File" %}</th>

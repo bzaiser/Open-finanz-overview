@@ -404,7 +404,7 @@
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
             <div class="card-header border-0 d-flex justify-content-between align-items-center">
                 <span class="fw-bold"><i class="bi bi-bar-chart-line me-2 opacity-75"></i>{% trans "Position Performance Overview" %}</span>
-                <button type="button" class="btn btn-sm btn-light rounded-pill px-3" @click="openQuickSnapshotModal()">
+                <button type="button" class="btn btn-sm ds-glass-btn rounded-pill px-3" @click="openQuickSnapshotModal()">
                     <i class="bi bi-plus-lg me-1"></i>{% trans "Record Key Date" %}
                 </button>
             </div>
@@ -460,7 +460,7 @@
                     <i class="bi bi-list-task me-2 opacity-75"></i>
                     <span x-text="activeTab === 'depots' ? '{% trans 'Securities & ETF Depots' %}' : (activeTab === 'crypto-metals' ? '{% trans 'Crypto & ETCs' %}' : '{% trans 'All Financial Accounts & Assets' %}')"></span>
                 </span>
-                <span class="badge rounded-pill bg-white bg-opacity-25 text-white" x-text="filteredAssets.length + ' / ' + assets.length"></span>
+                <span class="badge rounded-pill ds-header-badge" x-text="filteredAssets.length + ' / ' + assets.length"></span>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
@@ -604,7 +604,7 @@
                     <span class="fw-bold"><i class="bi bi-gem me-2 opacity-75"></i>{% trans "Physical Assets & Valuables" %}</span>
                     <span class="small opacity-75 d-block d-sm-inline ms-sm-2">{% trans "Physical gold bars/coins, vehicles, art, watches & collectibles" %}</span>
                 </div>
-                <span class="badge rounded-pill bg-white bg-opacity-25 text-white" x-text="physicalAssets.length + ' {% trans 'Items' %}'"></span>
+                <span class="badge rounded-pill ds-header-badge" x-text="physicalAssets.length + ' {% trans 'Items' %}'"></span>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">

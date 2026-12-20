@@ -82,9 +82,9 @@
     <!-- 1. Documents Results -->
     {% if search_data.doc_results %}
     <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color) !important;">
-        <div class="card-header border-0 py-3 px-3 d-flex justify-content-between align-items-center text-white">
+        <div class="card-header border-0 py-3 px-3 d-flex justify-content-between align-items-center">
             <h5 class="fw-bold mb-0"><i class="bi bi-folder2-open me-2"></i>{% trans "Documents" %} ({{ search_data.doc_results|length }})</h5>
-            <a href="{% url 'finance:documents_vault' %}" class="btn btn-sm bg-white bg-opacity-25 text-white border border-white border-opacity-25 rounded-pill px-3">{% trans "Open Documents" %}</a>
+            <a href="{% url 'finance:documents_vault' %}" class="btn btn-sm ds-glass-btn rounded-pill px-3">{% trans "Open Documents" %}</a>
         </div>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -116,7 +116,7 @@
     <!-- 2. Real Estate & Loans -->
     {% if search_data.re_results %}
     <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color) !important;">
-        <div class="card-header border-0 py-3 px-3 text-white">
+        <div class="card-header border-0 py-3 px-3">
             <h5 class="fw-bold mb-0"><i class="bi bi-houses me-2"></i>{% trans "Real Estate & Loans" %} ({{ search_data.re_results|length }})</h5>
         </div>
         <div class="list-group list-group-flush">
@@ -137,7 +137,7 @@
     <!-- 3. Insurance & Pensions -->
     {% if search_data.ins_pen_results %}
     <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color) !important;">
-        <div class="card-header border-0 py-3 px-3 text-white">
+        <div class="card-header border-0 py-3 px-3">
             <h5 class="fw-bold mb-0"><i class="bi bi-shield-check me-2"></i>{% trans "Insurance & Pensions" %} ({{ search_data.ins_pen_results|length }})</h5>
         </div>
         <div class="list-group list-group-flush">
@@ -158,7 +158,7 @@
     <!-- 4. Accounts & Assets -->
     {% if search_data.asset_results %}
     <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color) !important;">
-        <div class="card-header border-0 py-3 px-3 text-white">
+        <div class="card-header border-0 py-3 px-3">
             <h5 class="fw-bold mb-0"><i class="bi bi-bank me-2"></i>{% trans "Accounts & Assets" %} ({{ search_data.asset_results|length }})</h5>
         </div>
         <div class="list-group list-group-flush">
@@ -179,7 +179,7 @@
     <!-- 5. Cash Flows & Events -->
     {% if search_data.cf_results %}
     <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color) !important;">
-        <div class="card-header border-0 py-3 px-3 text-white">
+        <div class="card-header border-0 py-3 px-3">
             <h5 class="fw-bold mb-0"><i class="bi bi-cash-coin me-2"></i>{% trans "Cash Flows & Events" %} ({{ search_data.cf_results|length }})</h5>
         </div>
         <div class="list-group list-group-flush">

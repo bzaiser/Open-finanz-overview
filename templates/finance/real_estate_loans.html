@@ -283,10 +283,10 @@
                         <div class="card-header border-0 d-flex justify-content-between align-items-center py-3 px-3">
                             <div>
                                 <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                                    <h5 class="fw-bold mb-0 text-white">{{ p.real_estate.name }}</h5>
-                                    <span class="badge bg-white bg-opacity-25 text-white border border-white border-opacity-25 rounded-pill px-2 py-0 small">{{ p.real_estate.get_property_type_display }}</span>
+                                    <h5 class="fw-bold mb-0">{{ p.real_estate.name }}</h5>
+                                    <span class="badge ds-header-badge rounded-pill px-2 py-0 small">{{ p.real_estate.get_property_type_display }}</span>
                                 </div>
-                                <div class="small opacity-85 text-white">
+                                <div class="small opacity-85">
                                     <i class="bi bi-geo-alt me-1"></i>{{ p.real_estate.location|default:_("No location specified") }}
                                     {% if p.real_estate.current_tenant %}
                                     <span class="ms-2">| <i class="bi bi-person me-1"></i>{{ p.real_estate.current_tenant }}</span>
@@ -294,11 +294,11 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="badge bg-white bg-opacity-25 text-white border border-white border-opacity-25 rounded-pill px-3 py-1 font-monospace">
+                                <span class="badge ds-header-badge rounded-pill px-3 py-1 font-monospace">
                                     LTV: {{ p.ltv }} %
                                 </span>
                                 <div class="dropdown">
-                                    <button class="btn btn-sm btn-link text-white p-0" type="button" data-bs-toggle="dropdown">
+                                    <button class="btn btn-sm btn-link text-reset p-0" type="button" data-bs-toggle="dropdown">
                                         <i class="bi bi-three-dots-vertical fs-5"></i>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
@@ -506,7 +506,7 @@
             <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" id="loansTable" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
                 <div class="card-header border-0 d-flex justify-content-between align-items-center">
                     <span class="fw-bold"><i class="bi bi-bank me-2 opacity-75"></i>{% trans "Active Loans & Debts" %}</span>
-                    <span class="badge rounded-pill bg-white bg-opacity-25 text-white" x-text="filteredLoans.length + ' / ' + loans.length"></span>
+                    <span class="badge rounded-pill ds-header-badge" x-text="filteredLoans.length + ' / ' + loans.length"></span>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
@@ -1199,7 +1199,7 @@
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
                 <div class="card-header border-0 d-flex justify-content-between align-items-center">
                     <span class="fw-bold"><i class="bi bi-calendar3 me-2 opacity-75"></i>{% trans "Payment Calendar Breakdown" %}</span>
-                    <span class="badge rounded-pill bg-white bg-opacity-25 text-white" x-text="filteredCalendarMonths.length + ' / ' + calendarMonths.length"></span>
+                    <span class="badge rounded-pill ds-header-badge" x-text="filteredCalendarMonths.length + ' / ' + calendarMonths.length"></span>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
@@ -1531,7 +1531,7 @@
                     <div>
                         <span class="fw-bold"><i class="bi bi-journal-check me-2 opacity-75"></i>{% trans "Historische Einkommensteuerbescheide (Reale Werte zur Prognose-Kalibrierung)" %}</span>
                     </div>
-                    <button type="button" class="btn btn-sm btn-light rounded-pill px-3 fw-semibold" onclick="openTaxAssessmentModal()">
+                    <button type="button" class="btn btn-sm ds-glass-btn rounded-pill px-3 fw-semibold" onclick="openTaxAssessmentModal()">
                         <i class="bi bi-plus-lg me-1"></i>{% trans "Steuerbescheid hinzufügen" %}
                     </button>
                 </div>
@@ -1793,7 +1793,7 @@
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
                 <div class="card-header border-0 d-flex justify-content-between align-items-center">
                     <span class="fw-bold"><i class="bi bi-receipt me-2 opacity-75"></i>{% trans "Tax Results & Deductions per Property (Anlage V)" %}</span>
-                    <span class="badge rounded-pill bg-white bg-opacity-25 text-white" x-text="filteredTaxProperties.length + ' / ' + taxProperties.length"></span>
+                    <span class="badge rounded-pill ds-header-badge" x-text="filteredTaxProperties.length + ' / ' + taxProperties.length"></span>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
@@ -1890,8 +1890,8 @@
                 <div class="card-header border-0 d-flex justify-content-between align-items-center">
                     <span class="fw-bold"><i class="bi bi-folder-check me-2 opacity-75"></i>{% trans "Documents" %}</span>
                     <div class="d-flex align-items-center gap-2">
-                        <span class="badge rounded-pill bg-white bg-opacity-25 text-white" x-text="filteredDocuments.length + ' / ' + documents.length"></span>
-                        <button type="button" class="btn btn-sm btn-link text-white text-decoration-none p-1" @click="openUploadDocumentModal()" title="{% trans 'Upload Document' %}">
+                        <span class="badge rounded-pill ds-header-badge" x-text="filteredDocuments.length + ' / ' + documents.length"></span>
+                        <button type="button" class="btn btn-sm btn-link text-reset text-decoration-none p-1" @click="openUploadDocumentModal()" title="{% trans 'Upload Document' %}">
                             <i class="bi bi-upload fs-6"></i>
                         </button>
                     </div>

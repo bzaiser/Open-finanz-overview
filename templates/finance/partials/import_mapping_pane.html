@@ -1,7 +1,7 @@
 {% load i18n humanize %}
 <div class="table-responsive">
     <table class="table table-hover align-middle mb-0">
-        <thead class="bg-light text-uppercase small fw-bold">
+        <thead class="text-uppercase small fw-bold">
             <tr>
                 <th style="width: 50px;">{% trans "Action" %}</th>
                 <th style="width: 150px;">{% trans "Date" %}</th>
@@ -28,7 +28,7 @@
             {% endif %}
         </tbody>
         {% if transactions and transactions|length > 1 %}
-        <tfoot class="bg-white border-top">
+        <tfoot class="border-top">
             <tr>
                 <td colspan="6" class="py-3 px-4">
                     <div class="d-flex align-items-center justify-content-between">

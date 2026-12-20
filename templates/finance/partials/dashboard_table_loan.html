@@ -119,10 +119,10 @@
          style="background-color: var(--app-table-header-bg) !important; color: var(--app-table-header-text) !important; border-top-color: var(--app-table-border-color) !important; font-size: var(--app-fs-sm);">
         <div class="d-flex gap-4">
             <span class="small opacity-75 text-uppercase fw-bold">
-                {% trans 'Loans' %}: <span class="text-white" x-text="filteredItems.length"></span>
+                {% trans 'Loans' %}: <span x-text="filteredItems.length"></span>
             </span>
             <span class="small opacity-75 text-uppercase fw-bold">
-                {% trans 'Interest' %}: <span class="text-white" x-text="totalInterest.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })"></span>
+                {% trans 'Interest' %}: <span x-text="totalInterest.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })"></span>
             </span>
         </div>
         <div>
