@@ -53,7 +53,7 @@ if (!window._fpDocViewerBridgeBound) {
                         title: data.title || '',
                         filename: data.filename || '',
                         viewUrl: viewUrl,
-                        previewUrl: '',
+                        previewUrl: '/finance/documents/preview/' + id + '/?format=kit',
                         downloadUrl: dlUrl,
                         extracted: data.content || '',
                         pdfJsUrl: modalEl.dataset.pdfjsUrl,

@@ -4722,6 +4722,19 @@ def document_download(request, pk):
 def document_preview_api(request, pk):
     from django.http import JsonResponse
     doc = get_object_or_404(Document, pk=pk, user=request.user)
+    if request.GET.get("format") == "kit":
+        try:
+            from domain_kit.preview import render_document_preview
+            fname = doc.filename or doc.title
+            fobj = doc.file.open("rb") if doc.file else None
+            try:
+                res = render_document_preview(fobj, filename=fname, fallback_text=getattr(doc, "extracted_text", "") or "")
+            finally:
+                if fobj:
+                    fobj.close()
+            return JsonResponse({"status": "ok", "title": doc.title, "filename": fname, **res})
+        except ImportError:
+            pass
     data = render_document_preview_data(doc)
     return JsonResponse(data)
 
