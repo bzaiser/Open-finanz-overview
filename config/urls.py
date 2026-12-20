@@ -25,6 +25,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('design-studio/', include('design_studio.urls')),
     path('ops/', include('ops_kit.urls')),
+    path('domain/', include('domain_kit.urls')),
+    path('calendar/', include('cal_kit.urls')),
+    path('notifications/', include('notify_kit.urls')),
     path('i18n/', include('django.conf.urls.i18n')),
 ]
 

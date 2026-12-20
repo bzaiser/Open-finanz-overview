@@ -83,6 +83,9 @@ CSRF_COOKIE_HTTPONLY = False
 INSTALLED_APPS = [
     'design_studio',
     'ops_kit',
+    'domain_kit',
+    'cal_kit',
+    'notify_kit',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

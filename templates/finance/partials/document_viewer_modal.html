@@ -1,177 +1,71 @@
 {% load i18n %}
-<div class="modal fade" id="unifiedDocumentViewerModal" tabindex="-1" aria-hidden="true"
-     x-data="unifiedDocumentViewerModalApp()"
-     @open-document-viewer.window="openViewer($event.detail.id)">
-    <div class="modal-dialog modal-fullscreen-md-down"
-         :class="isFullscreen ? 'modal-fullscreen' : ''"
-         :style="isFullscreen ? '' : 'max-width: 96vw; width: 96vw; height: 94vh; margin: 3vh auto;'">
-        <div class="modal-content border-0 shadow-lg overflow-hidden"
-             :class="isFullscreen ? 'rounded-0' : 'rounded-4'"
-             style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color) !important; height: 100%; display: flex; flex-direction: column;">
-            <div class="modal-header border-0 py-2 px-3 d-flex justify-content-between align-items-center flex-shrink-0" style="background: var(--app-gradient); color: #fff;">
-                <div class="d-flex align-items-center gap-2 overflow-hidden me-2 min-w-0">
-                    <i class="bi bi-file-earmark-text fs-5 flex-shrink-0"></i>
-                    <span class="modal-title fs-6 fw-bold text-truncate" x-text="doc.title || '{% trans 'Document Preview' %}'"></span>
-                    <span class="small opacity-75 text-truncate d-none d-md-inline flex-shrink-1" x-text="'· ' + (doc.domain_display || '') + ' · ' + (doc.category_display || '') + ' · ' + (doc.filename || '')"></span>
-                </div>
-                <div class="d-flex align-items-center gap-1 flex-shrink-0">
-                    <template x-if="doc.stream_url && (doc.type === 'pdf' || doc.type === 'image')">
-                        <a :href="doc.stream_url" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light rounded-pill py-0 px-2" title="{% trans 'Open in new tab' %}">
-                            <i class="bi bi-box-arrow-up-right"></i>
-                        </a>
-                    </template>
-                    <button type="button" @click="isFullscreen = !isFullscreen" class="btn btn-sm btn-outline-light rounded-pill py-0 px-2" :title="isFullscreen ? '{% trans 'Exit fullscreen' %}' : '{% trans 'Fullscreen' %}'">
-                        <i class="bi" :class="isFullscreen ? 'bi-fullscreen-exit' : 'bi-arrows-fullscreen'"></i>
-                    </button>
-                    <template x-if="doc.download_url">
-                        <a :href="doc.download_url + '?download=1'" class="btn btn-sm btn-outline-light rounded-pill py-0 px-2" title="{% trans 'Download Original' %}">
-                            <i class="bi bi-download me-1"></i><span class="d-none d-sm-inline">{% trans "Download" %}</span>
-                        </a>
-                    </template>
-                    <button type="button" class="btn-close btn-close-white ms-1" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-            </div>
-
-            <div class="modal-body p-0 d-flex flex-column flex-grow-1 overflow-hidden" style="min-height: 0;">
-                <!-- Loading State -->
-                <div x-show="loading" class="text-center py-5 my-auto">
-                    <div class="spinner-border text-primary mb-3" role="status"></div>
-                    <div class="small text-muted">{% trans "Loading document preview..." %}</div>
-                </div>
-
-                <!-- Error State -->
-                <div x-show="!loading && error" class="alert alert-danger m-3">
-                    <i class="bi bi-exclamation-triangle me-2"></i><span x-text="error"></span>
-                </div>
-
-                <!-- PDF Preview -->
-                <template x-if="!loading && !error && doc.type === 'pdf'">
-                    <iframe :src="doc.stream_url" class="w-100 flex-grow-1 border-0" style="min-height: 0;"></iframe>
-                </template>
-
-                <!-- Image Preview -->
-                <template x-if="!loading && !error && doc.type === 'image'">
-                    <div class="p-2 flex-grow-1 d-flex align-items-center justify-content-center overflow-auto" style="min-height: 0;">
-                        <img :src="doc.stream_url" :alt="doc.title" class="img-fluid rounded-2 shadow-sm" style="max-height: 100%; max-width: 100%; object-fit: contain;">
-                    </div>
-                </template>
-
-                <!-- Word Document (.docx) Preview -->
-                <template x-if="!loading && !error && doc.type === 'docx'">
-                    <div class="p-2 p-md-3 flex-grow-1 overflow-auto" style="min-height: 0;">
-                        <div class="card border shadow-sm p-3 p-md-4 mx-auto" style="max-width: 960px; background-color: var(--app-card-bg); color: var(--app-card-color); border-color: var(--app-table-border-color) !important;">
-                            <template x-for="(para, pIdx) in (doc.paragraphs || [])" :key="pIdx">
-                                <p class="mb-2" style="line-height: 1.55;">
-                                    <template x-for="(run, rIdx) in para" :key="rIdx">
-                                        <span :class="{'fw-bold': run.bold, 'fst-italic': run.italic}" x-text="run.text"></span>
-                                    </template>
-                                </p>
-                            </template>
-                            <template x-if="!doc.paragraphs || doc.paragraphs.length === 0">
-                                <p class="text-muted small mb-0">{% trans "No text paragraphs found in Word document." %}</p>
-                            </template>
-                        </div>
-                    </div>
-                </template>
-
-                <!-- Spreadsheet (.xlsx) Preview -->
-                <template x-if="!loading && !error && doc.type === 'spreadsheet'">
-                    <div class="d-flex flex-column flex-grow-1 p-2 overflow-hidden" style="min-height: 0;">
-                        <!-- Sheet Tabs -->
-                        <div class="d-flex flex-wrap gap-1 mb-2 flex-shrink-0">
-                            <template x-for="(rows, sheetName) in (doc.sheets || {})" :key="sheetName">
-                                <button type="button" class="btn btn-sm rounded-pill px-3 py-0 fw-semibold"
-                                        :style="activeSheet === sheetName ? 'background: var(--app-gradient); color: #fff; border: none;' : 'background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color);'"
-                                        @click="activeSheet = sheetName">
-                                    <i class="bi bi-table me-1"></i><span x-text="sheetName"></span>
-                                    <span class="badge bg-secondary-subtle text-body ms-1 small" x-text="rows.length"></span>
-                                </button>
-                            </template>
-                        </div>
-                        <!-- Sheet Table -->
-                        <div class="table-responsive flex-grow-1 border rounded-3 overflow-auto" style="min-height: 0;">
-                            <table class="table table-sm table-striped table-hover font-monospace mb-0" style="font-size: var(--app-fs-sm);">
-                                <tbody>
-                                    <template x-for="(row, rIdx) in currentSheetRows" :key="rIdx">
-                                        <tr :class="rIdx === 0 ? 'table-secondary fw-bold' : ''">
-                                            <td class="text-muted small text-end pe-2 user-select-none" style="width: 40px;" x-text="rIdx + 1"></td>
-                                            <template x-for="(cell, cIdx) in row" :key="cIdx">
-                                                <td class="text-nowrap" x-text="cell"></td>
-                                            </template>
-                                        </tr>
-                                    </template>
-                                    <tr x-show="currentSheetRows.length === 0">
-                                        <td class="text-center py-4 text-muted">{% trans "Sheet is empty." %}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </template>
-
-                <!-- Plain Text / CSV Preview -->
-                <template x-if="!loading && !error && doc.type === 'text'">
-                    <div class="p-2 flex-grow-1 overflow-auto d-flex flex-column" style="min-height: 0;">
-                        <pre class="p-3 rounded-3 font-monospace small mb-0 flex-grow-1" style="background-color: var(--app-input-bg, #000); color: var(--app-input-color, #cbd5e1); white-space: pre-wrap; word-break: break-word;" x-text="doc.content"></pre>
-                    </div>
-                </template>
-
-                <!-- Unsupported Format Fallback -->
-                <template x-if="!loading && !error && doc.type === 'unsupported'">
-                    <div class="text-center py-5 my-auto">
-                        <i class="bi bi-file-earmark-arrow-down display-4 opacity-50 mb-3 d-block"></i>
-                        <h5>{% trans "No inline preview available for this file type" %}</h5>
-                        <p class="text-muted small mb-3">{% trans "You can download the original file to view it in an external application." %}</p>
-                        <a :href="doc.download_url + '?download=1'" class="btn btn-primary rounded-pill px-4" style="background: var(--app-gradient); border: none;">
-                            <i class="bi bi-download me-1"></i>{% trans "Download File" %}
-                        </a>
-                    </div>
-                </template>
-            </div>
-        </div>
-    </div>
-</div>
-
+{% include "domain_kit/includes/doc_preview_modal.html" %}
 <script>
-function unifiedDocumentViewerModalApp() {
-    return {
-        doc: {},
-        loading: false,
-        error: '',
-        activeSheet: '',
-        isFullscreen: false,
-        get currentSheetRows() {
-            if (!this.doc.sheets || !this.activeSheet) return [];
-            return this.doc.sheets[this.activeSheet] || [];
-        },
-        openViewer(id) {
-            if (!id) return;
-            this.loading = true;
-            this.error = '';
-            this.doc = {};
-            this.activeSheet = '';
-            this.isFullscreen = false;
-            const modalEl = document.getElementById('unifiedDocumentViewerModal');
-            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+if (!window._fpDocViewerBridgeBound) {
+    window._fpDocViewerBridgeBound = true;
+    window.addEventListener('open-document-viewer', function (ev) {
+        var id = ev && ev.detail ? ev.detail.id : null;
+        if (!id) return;
+        var modalEl = document.getElementById('docPreviewModal');
+        var body = document.getElementById('docPreviewBody');
+        var titleEl = document.getElementById('docPreviewTitle');
+        var fnameEl = document.getElementById('docPreviewFilename');
+        var tabBtn = document.getElementById('docPreviewNewTab');
+        var dlBtn = document.getElementById('docPreviewDownload');
+        var dlTopBtn = document.getElementById('docPreviewDownloadTop');
+        if (!modalEl || !body) return;
 
-            fetch('/finance/documents/preview/' + id + '/')
-                .then(r => {
-                    if (!r.ok) throw new Error('{% trans "Failed to load document preview." %}');
-                    return r.json();
-                })
-                .then(data => {
-                    this.doc = data;
-                    if (data.type === 'spreadsheet' && data.sheets) {
-                        const keys = Object.keys(data.sheets);
-                        this.activeSheet = keys.length ? keys[0] : '';
-                    }
-                    this.loading = false;
-                })
-                .catch(err => {
-                    this.error = err.message || '{% trans "Error loading document." %}';
-                    this.loading = false;
-                });
-        }
-    };
+        titleEl.textContent = "{% trans 'Loading document preview...' %}";
+        fnameEl.textContent = '';
+        body.innerHTML = '<div class="py-5 text-center"><div class="spinner-border text-primary mb-2" role="status"></div></div>';
+        if (tabBtn) tabBtn.classList.add('d-none');
+        if (dlBtn) dlBtn.classList.add('d-none');
+        if (dlTopBtn) dlTopBtn.classList.add('d-none');
+
+        var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+        modal.show();
+
+        fetch('/finance/documents/preview/' + id + '/')
+            .then(function (r) {
+                if (!r.ok) throw new Error("{% trans 'Failed to load document preview.' %}");
+                return r.json();
+            })
+            .then(function (data) {
+                titleEl.textContent = data.title || "{% trans 'Document Preview' %}";
+                fnameEl.textContent = data.filename || '';
+                var viewUrl = data.stream_url || '';
+                var dlUrl = data.download_url ? (data.download_url + '?download=1') : viewUrl;
+                if (tabBtn) {
+                    tabBtn.classList.toggle('d-none', !viewUrl);
+                    if (viewUrl) tabBtn.href = viewUrl;
+                }
+                if (dlBtn) {
+                    dlBtn.classList.toggle('d-none', !dlUrl);
+                    if (dlUrl) dlBtn.href = dlUrl;
+                }
+                if (dlTopBtn) {
+                    dlTopBtn.classList.toggle('d-none', !dlUrl);
+                    if (dlUrl) dlTopBtn.href = dlUrl;
+                }
+                if (window.DSDocViewer) {
+                    window.DSDocViewer.bindModalBackButton(modalEl);
+                    window.DSDocViewer.render(body, {
+                        title: data.title || '',
+                        filename: data.filename || '',
+                        viewUrl: viewUrl,
+                        previewUrl: '',
+                        downloadUrl: dlUrl,
+                        extracted: data.content || '',
+                        pdfJsUrl: modalEl.dataset.pdfjsUrl,
+                        pdfWorkerUrl: modalEl.dataset.pdfjsWorkerUrl
+                    });
+                } else if (data.type === 'pdf' && viewUrl) {
+                    body.innerHTML = '<iframe src="' + viewUrl + '" class="w-100 h-100 border-0"></iframe>';
+                }
+            })
+            .catch(function (err) {
+                body.innerHTML = '<div class="alert alert-danger m-3">' + (err.message || "{% trans 'Error loading document.' %}") + '</div>';
+            });
+    });
 }
 </script>
