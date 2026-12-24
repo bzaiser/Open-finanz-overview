@@ -1,46 +1,55 @@
 ---
 name: git-sync
-description: Synchronize 'main' branch across all project repositories (origin, open-repo, and commercial broker repo)
+description: Synchronize 'main' branch across origin, open-repo, and commercial broker repo (finanzplan-broker).
 ---
 
 # Git Synchronization Workflow
 
-This workflow ensures that the `main` branch is kept in sync across all target repositories while keeping commercial white-label/broker branding strictly isolated in `finanzplan-broker`.
+Hält `main` über alle drei Repositories synchron und isoliert kommerzielles White-Label-/Broker-Branding strikt in `finanzplan-broker`.
 
-## Configured Repositories
-- **origin**: `https://github.com/bzaiser/finanzplan` (Main development repository in `d:\Daten\Dev\finanzplan`)
-- **open-repo**: `https://github.com/bzaiser/Open-finanz-overview.git` (Public open-source repository in `d:\Daten\Dev\finanzplan`)
-- **broker-repo**: `https://github.com/bzaiser/finanzplan-broker.git` (Private Commercial / White-Label Broker repository in `d:\Daten\Dev\finanzplan-broker`)
+## Repositories
+- **origin**: `https://github.com/bzaiser/finanzplan` (`d:\Daten\Dev\finanzplan`)
+- **open-repo**: `https://github.com/bzaiser/Open-finanz-overview.git` (Public, aus `d:\Daten\Dev\finanzplan`)
+- **broker-repo**: `https://github.com/bzaiser/finanzplan-broker.git` (Privat/Commercial, `d:\Daten\Dev\finanzplan-broker`)
 
-## Synchronization Steps
+## Schritte
 
-1. **Push to Origin (Main Dev Repo)**
+0. **Vorab-Check (Stopp bei Fehlern):**
+   ```powershell
+   git -C "d:\Daten\Dev\finanzplan" status --short
+   python "d:\Daten\Dev\finanzplan\scripts\check_i18n.py"
+   python "d:\Daten\Dev\finanzplan\manage.py" langkit validate --strict
+   ```
+   - Nur fortfahren, wenn `git status` sauber ist (keine uncommitteten Änderungen oder ungewollten Dateien) und `check_i18n.py` sowie `langkit validate --strict` mit Exit-Code `0` durchlaufen.
+   - Bei Änderungen an `locale/`: immer `python manage.py langkit build` ausführen, damit `.po` und `.mo` duplikatfrei und synchron sind.
+
+1. **Push zu Origin & Open-Repo:**
    ```powershell
    git -C "d:\Daten\Dev\finanzplan" push origin main
-   ```
-
-2. **Push to Public Overview Repository**
-   ```powershell
    git -C "d:\Daten\Dev\finanzplan" push open-repo main
    ```
    *(Wichtig: Niemals kommerziellen Branding-Code aus `finanzplan-broker` in `open-repo` pushen!)*
 
-3. **Sync & Push Commercial Broker Repository (`finanzplan-broker`)**
+2. **Sync & Push Broker-Repo (`finanzplan-broker`):**
    Übernimmt alle Basis-Updates aus `d:\Daten\Dev\finanzplan` (`main`) per Merge in `d:\Daten\Dev\finanzplan-broker` und pusht sie in das private Broker-Repo:
    ```powershell
    git -C "d:\Daten\Dev\finanzplan-broker" fetch "d:\Daten\Dev\finanzplan" main
    git -C "d:\Daten\Dev\finanzplan-broker" merge FETCH_HEAD --no-edit
-   # Falls neue Migrationen in beiden Zweigen entstanden sind:
-   Set-Location "d:\Daten\Dev\finanzplan-broker"
-   python manage.py makemigrations --merge --noinput
-   git add -A
-   git diff --cached --quiet; if (-not $?) { git commit -m "chore(merge): merge upstream migrations" }
-   git -C "d:\Daten\Dev\finanzplan-broker" push origin main
    ```
+   - Falls neue Migrationen in beiden Zweigen entstanden sind:
+     ```powershell
+     Set-Location "d:\Daten\Dev\finanzplan-broker"
+     python manage.py makemigrations --merge --noinput
+     git status --short
+     ```
+     Nur die erzeugten Migrationsdateien stagen (`git add */migrations/*.py`), committen (`chore(merge): merge upstream migrations`) und pushen:
+     ```powershell
+     git -C "d:\Daten\Dev\finanzplan-broker" push origin main
+     ```
 
-4. **Desktop App Setup Abfrage**
-   - Nach erfolgreichem Push den Benutzer fragen, ob das Setup für die Desktop App erstellt werden soll.
-   - **Nur bei Bestätigung** das Setup bauen:
+3. **Desktop-App Setup (optional):**
+   - Nach erfolgreichem Push den Benutzer fragen, ob das Setup für die Desktop-App erstellt werden soll — und für welches Repo (`finanzplan` oder `finanzplan-broker`).
+   - **Nur bei Bestätigung** explizit ins gewählte Repo wechseln (`Set-Location`) und bauen:
      ```powershell
      python manage.py collectstatic --noinput
      python -m PyInstaller --clean -y finanzplan.spec
@@ -48,6 +57,6 @@ This workflow ensures that the `main` branch is kept in sync across all target r
      ```
    - **Andernfalls kein Setup erstellen.**
 
-## Rules for Repositories
-- Allgemeine App-Features werden in `d:\Daten\Dev\finanzplan` (`main`) entwickelt und nach Schritt 1–3 in alle 3 Repos synchronisiert.
+## Repo-Regeln
+- Allgemeine App-Features werden in `d:\Daten\Dev\finanzplan` (`main`) entwickelt und per `/git-sync` in alle drei Repos synchronisiert.
 - Exklusive Makler-/White-Label-Funktionen (`PartnerBrandingConfig`, Beratungs-Trigger) werden ausschließlich in `d:\Daten\Dev\finanzplan-broker` (`main`) gepflegt und nur zu `finanzplan-broker` (`origin main`) gepusht.
