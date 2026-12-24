@@ -48,5 +48,6 @@ https://github.com/bzaiser/ops-django-kit/archive/refs/heads/main.zip
 https://github.com/bzaiser/domain-django-kit/archive/refs/heads/main.zip
 https://github.com/bzaiser/cal-django-kit/archive/refs/heads/main.zip
 https://github.com/bzaiser/notify-django-kit/archive/refs/heads/main.zip
+https://github.com/bzaiser/language-django-kit/archive/refs/heads/main.zip
 
 pypdf

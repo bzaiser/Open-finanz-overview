@@ -1,0 +1,6 @@
+[tool.langkit]
+source_lang = "en"
+languages = ["de", "en", "fr", "es", "it"]
+include_source_po = true
+allow_percent_in_msgid = true
+extra_excludes = ["finanzplan_deploy", "dist_installer"]

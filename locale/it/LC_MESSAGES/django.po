@@ -6,630 +6,364 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-28 22:00+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 
-msgid "Interest Buffer"
-msgstr "Margine di rendimento"
+msgid " Find answers and tips to get the most out of your financial planning."
+msgstr " Trova risposte e consigli per ottenere il massimo dalla tua pianificazione finanziaria."
 
-msgid "HELP_TARGET_DATE"
-msgstr ""
-"La data di riferimento per la tua simulazione. Tutti i calcoli per "
-"interessi, fasi pensionistiche e perdite di potere d'acquisto iniziano da "
-"questo giorno."
+msgid "% inflation)"
+msgstr "% infl.)"
 
-msgid "HELP_INFLATION_RATE"
-msgstr ""
-"Il tasso d'inflazione annuo previsto. Questo riduce il valore reale (il "
-"potere d'acquisto) del tuo patrimonio futuro. Un valore del 2% è un valore "
-"di riferimento comune."
+#: templates/finance/import_filters.html:101 templates/finance/import_filters.html:103 templates/finance/import_filters.html:142 templates/finance/import_filters.html:146 templates/finance/import_filters.html:150 templates/finance/import_filters.html:158 templates/finance/import_filters.html:164 templates/finance/import_filters.html:167 templates/finance/import_filters.html:33 templates/finance/import_filters.html:36 templates/finance/import_filters.html:42 templates/finance/import_filters.html:50 templates/finance/import_filters.html:54 templates/finance/import_filters.html:58 templates/finance/import_filters.html:66 templates/finance/import_filters.html:72 templates/finance/import_filters.html:75 templates/finance/partials/import_mapping_pane.html:62 templates/finance/partials/import_ready_pane.html:12 templates/finance/partials/import_ready_pane.html:17
+msgid "-- Kein Plan-Abgleich --"
+msgstr "-- Nessun confronto piano --"
 
-msgid "HELP_SALARY_INCREASE"
-msgstr "L'aumento annuo medio del tuo stipendio lordo fino al pensionamento."
-
-msgid "HELP_PENSION_INCREASE"
-msgstr ""
-"L'adeguamento annuo dei tuoi assegni pensionistici. In Italia, questo valore "
-"si orienta spesso all'inflazione o allo sviluppo salariale."
-
-msgid "HELP_INTEREST_BUFFER"
-msgstr ""
-"Un supplemento di rendimento globale su tutte le tue disponibilità liquide "
-"(conti e depositi). Se ad esempio hai l'1% di interessi su un conto e "
-"inserisci qui il 2%, questo conto sarà remunerato al 3%."
-
-msgid "HELP_REAL_ESTATE_GROWTH"
-msgstr "L'aumento annuo previsto del valore dei tuoi immobili."
-
-#: core/forms.py:44 core/models.py:23 templates/core/profile.html:101
-msgid "Birth Date"
-msgstr "Data di nascita"
-
-#: core/forms.py:56 core/models.py:68
-msgid "Gradient Start Color"
-msgstr "Colore di inizio"
-
-#: core/forms.py:61 core/models.py:69
-msgid "Gradient End Color"
-msgstr "Colore di fine"
-
-#: core/forms.py:66 core/models.py:71
-msgid "Primary Color"
-msgstr "Colore primario"
-
-#: core/forms.py:71 core/models.py:72
-msgid "Secondary Color"
-msgstr "Colore secondario"
-
-#: core/forms.py:76 core/models.py:73
-msgid "Background Color"
-msgstr "Colore di sfondo"
-
-#: core/forms.py:81 core/models.py:74
-msgid "Text Color"
-msgstr "Colore del testo"
-
-#: core/forms.py:86 core/models.py:75
-msgid "Sidebar Background"
-msgstr "Sfondo barra laterale"
-
-#: core/forms.py:91
-msgid "Table Header BG"
-msgstr "Sfondo intestazione tabella"
-
-#: core/forms.py:96 core/models.py:79
-msgid "Table Header Text"
-msgstr "Testo intestazione tabella"
-
-#: core/forms.py:101 core/forms.py:106
-msgid "Table Body BG"
-msgstr "Sfondo corpo tabella"
-
-#: core/forms.py:111 core/models.py:82
-msgid "Table Body Text"
-msgstr "Testo corpo tabella"
-
-#: core/forms.py:116
-msgid "Table Border"
-msgstr "Bordo tabella"
-
-#: core/models.py:21 templates/core/profile.html:45 core/models.py:22
-msgid "Avatar"
-msgstr "Avatar"
-
-#: core/models.py:44 templates/core/profile.html:96
-msgid "Currency"
-msgstr "Valuta"
-
-#: core/models.py:45 templates/core/profile.html:92
-msgid "Language"
-msgstr "Lingua"
-
-#: core/models.py:55
-msgid "Default Inflation Rate (%)"
-msgstr "Tasso d'inflazione predefinito (%)"
-
-msgid "Default Salary Increase (%)"
-msgstr "Aumento salariale predefinito (%)"
-
-msgid "Default Pension Increase (%)"
-msgstr "Aumento pensione predefinito (%)"
-
-msgid "Investment Return Buffer (%)"
-msgstr "Supplemento di rendimento (%)"
-
-msgid "Default Real Estate Growth (%)"
-msgstr "Crescita immobiliare predefinita (%)"
-
-#: core/models.py:60
-msgid "Default Physical Asset Growth (%)"
-msgstr "Crescita beni materiali predefinita (%)"
-
-#: core/models.py:61
-msgid "Dashboard Configuration"
-msgstr "Configurazione Dashboard"
-
-#: core/models.py:64
-msgid "Follow System Design"
-msgstr "Segui il design di sistema"
-
-#: core/models.py:65
-msgid "Night Mode Colors"
-msgstr "Colori modalità notte"
-
-#: core/models.py:78
-msgid "Table Header Background"
-msgstr "Sfondo intestazione tabella"
-
-#: core/models.py:80 core/models.py:81
-msgid "Table Body Background"
-msgstr "Sfondo corpo tabella"
-
-#: core/models.py:83
-msgid "Table Border Color"
-msgstr "Colore bordo tabella"
-
-#: core/models.py:87
-msgid "User Profile"
-msgstr "Profilo utente"
-
-#: core/models.py:88
-msgid "User Profiles"
-msgstr "Profili utente"
-
-#: core/views.py:40
-msgid "Profile updated successfully!"
-msgstr "Profilo aggiornato con successo!"
-
-#: finance/admin.py:67 finance/admin.py:102 finance/forms.py:6
-#: finance/forms.py:7 finance/import_services.py:258
-#: finance/import_services.py:329 finance/models.py:9 finance/models.py:42
-#: finance/models.py:61 finance/models.py:81 finance/models.py:187
-#: finance/models.py:233 templates/finance/import_filters.html:276
-#: templates/finance/import_filters.html:310
-#: templates/finance/import_review.html:283
-#: templates/finance/partials/dashboard_table_simple.html:74
-#: finance/models.py:10
-msgid "Slug"
-msgstr "Slug"
-
-#: finance/models.py:11
-msgid "Color"
-msgstr "Colore"
-
-#: finance/models.py:11
-msgid "Hex color code, e.g. #FF0000"
-msgstr "Codice colore esadecimale, es. #FF0000"
-
-#: finance/models.py:12
-msgid "System Category"
-msgstr "Categoria di sistema"
-
-#: finance/models.py:15 finance/models.py:48 finance/models.py:266
-#: finance/models.py:295
-msgid "Category"
-msgstr "Categoria"
-
-#: finance/models.py:16
-msgid "Categories"
-msgstr "Categorie"
-
-#: finance/models.py:25
-msgid "System categories cannot be deleted."
-msgstr ""
-
-#: finance/models.py:37
-msgid "Monthly"
-msgstr "Mensile"
-
-#: finance/models.py:38
-msgid "Yearly"
-msgstr "Annuale"
-
-#: finance/models.py:43 finance/models.py:82 finance/models.py:131
-#: finance/models.py:255
-#: templates/finance/partials/dashboard_table_simple.html:95
-#: templates/finance/partials/dashboard_table_simple.html:112
-msgid "Amount"
-msgstr "Importo"
-
-#: finance/models.py:44 finance/models.py:239
-msgid "Start Date"
-msgstr "Data di inizio"
-
-#: finance/models.py:45 finance/models.py:240
-msgid "End Date"
-msgstr "Data di fine"
-
-#: finance/models.py:46 finance/models.py:132 finance/models.py:267
-msgid "Is Income"
-msgstr "È un'entrata"
-
-#: finance/models.py:47 finance/models.py:100
-msgid "Indexed (Inflation Adjustment)"
-msgstr "Indicizzato (Adeguamento all'inflazione)"
-
-#: finance/models.py:49 finance/models.py:140
-msgid "Frequency"
-msgstr "Frequenza"
-
-#: finance/models.py:50 finance/models.py:241
-msgid "Notes"
-msgstr ""
-
-#: finance/models.py:53
-msgid "Cash Flow Source"
-msgstr "Fonte di flusso di cassa"
-
-#: finance/models.py:54
-msgid "Cash Flow Sources"
-msgstr "Fonti di flusso di cassa"
-
-#: finance/models.py:62 finance/models.py:96 finance/models.py:188
-msgid "Current Value"
-msgstr "Aktueller Wert"
-
-#: finance/models.py:63 finance/models.py:98
-msgid "Annual Growth Rate (%)"
-msgstr "Tasso di crescita annuale (%)"
-
-#: finance/models.py:64
-msgid "Teaser Interest Rate (%)"
-msgstr "Tasso di interesse promozionale (%)"
-
-#: finance/models.py:64
-msgid "Higher promotional interest rate (e.g. for new customers)"
-msgstr "Tasso d'interesse promozionale più elevato (es. per i nuovi clienti)"
-
-#: finance/models.py:65
-msgid "Teaser Rate Expiry Date"
-msgstr "Data di scadenza tasso promozionale"
-
-#: finance/models.py:69
-msgid "Monthly Withdrawal"
-msgstr "Prelievo mensile"
-
-#: finance/models.py:69
-msgid "Amount to take out of this asset each month"
-msgstr "Importo da prelevare da questa attività ogni mese"
-
-#: finance/models.py:70
-msgid "Withdrawal Start Date"
-msgstr "Data di inizio prelievo"
-
-#: finance/models.py:73 finance/views.py:644 finance/views.py:817
-msgid "Asset"
-msgstr "Asset"
-
-#: finance/models.py:74 finance/views.py:752
-msgid "Assets"
-msgstr "Asset"
-
-#: finance/models.py:82
-msgid "Positive for income, negative for expense"
-msgstr "Positivo per le entrate, negativo per le uscite"
-
-#: finance/models.py:83 finance/models.py:129 finance/models.py:254
-#: templates/finance/partials/dashboard_table_dates.html:81
-msgid "Date"
-msgstr "Data"
-
-#: finance/models.py:84 finance/models.py:130 finance/models.py:294
-msgid "Description"
-msgstr "Descrizione"
-
-#: finance/models.py:87
-msgid "One Time Event"
-msgstr "Evento una tantum"
-
-#: finance/models.py:88
-msgid "One Time Events"
-msgstr "Eventi una tantum"
-
-#: finance/models.py:95 finance/models.py:97
-msgid "Monthly Contribution"
-msgstr "Contributo mensile"
-
-#: finance/models.py:99
-msgid "Expected Monthly Payout"
-msgstr "Pagamento mensile previsto"
-
-#: finance/models.py:101
-msgid "Contribution End Date"
-msgstr "Data fine contributi"
-
-#: finance/models.py:101
-msgid "Date when you stop paying into this pension"
-msgstr "Data in cui si smette di versare i contributi per questa pensione"
-
-#: finance/models.py:102
-msgid "Payout Start Date"
-msgstr "Data inizio pagamento"
-
-#: finance/models.py:102
-msgid "Approximate date when pension payout starts"
-msgstr "Data approssimativa di inizio del pagamento della pensione"
-
-#: finance/models.py:105 finance/views.py:631 finance/views.py:636
-#: finance/views.py:761 finance/views.py:763 finance/views.py:827
-#: finance/views.py:829 finance/views.py:840
-msgid "Pension"
-msgstr "Pensione"
-
-#: finance/models.py:106
-msgid "Pensions"
-msgstr "Pensioni"
-
-#: finance/models.py:118
-msgid "AI Log / Errors"
-msgstr ""
-
-#: finance/models.py:121
-msgid "Import Batch"
-msgstr ""
-
-#: finance/models.py:122
-msgid "Import Batches"
-msgstr "Batch di importazione"
-
-#: finance/models.py:133
-msgid "Default Category"
-msgstr "Categoria predefinita"
-
-#: finance/models.py:136
-msgid "Planned Amount"
-msgstr "Importo pianificato"
-
-#: finance/models.py:139
-msgid "Is Recurring"
-msgstr "È ricorrente"
-
-#: finance/models.py:141
-msgid "AI Reasoning"
-msgstr "Ragionamento AI"
-
-#: finance/models.py:142
-msgid "AI Confidence"
-msgstr "Confidenza AI"
+msgid "-- Select Category --"
+msgstr "-- Seleziona categoria --"
 
 #: finance/models.py:142
 msgid "0.0 to 1.0"
 msgstr "da 0.0 a 1.0"
 
-#: finance/models.py:145
-msgid "Ignore"
-msgstr "Ignora"
+msgid "1. OK / Ampel Grün"
+msgstr "1. OK / Verde semaforo"
 
-#: finance/models.py:148
-msgid "Matched Terms (Notes)"
-msgstr "Termini corrispondenti (Note)"
+#: templates/finance/import_review.html:57
+msgid "1. Offene Posten (Noch zuordnen)"
+msgstr "1. Posizioni aperte (Da assegnare)"
 
-#: finance/models.py:149
-msgid "Integration Count"
-msgstr "Conteggio integrazioni"
+#: templates/core/help.html:136
+msgid "1. Pattern Recognition"
+msgstr "1. Riconoscimento di pattern"
 
-#: finance/models.py:150
-msgid "Transaction Signature"
-msgstr "Firma transazione"
+#: templates/core/help.html:140
+msgid "2. Duplicate Protection"
+msgstr "2. Protezione dai duplicati"
 
-#: finance/models.py:153
-msgid "Has Plan Conflict"
-msgstr "Ha conflitto con il piano"
+msgid "2. Positiv / Info"
+msgstr "2. Positivo / Info"
 
-#: finance/models.py:154
-msgid "Confirmed Conflict"
-msgstr "Conflitto confermato"
+#: templates/finance/partials/import_mapping_pane.html:45 templates/finance/partials/import_mapping_pane.html:52 templates/finance/partials/import_mapping_pane.html:57 templates/finance/partials/import_mapping_pane.html:71 templates/finance/partials/import_ready_pane.html:5
+msgid "2. Vorschau: Import-Bereit (Zusammengefasst)"
+msgstr "2. Anteprima: Pronto per importazione (Riepilogo)"
 
-#: finance/models.py:158
-msgid "Raw Row Fingerprints"
-msgstr "Impronte digitali riga grezza"
+#: templates/core/help.html:144
+msgid "3. Bridge to Plan"
+msgstr "3. Ponte verso il piano"
 
-#: finance/models.py:158 finance/models.py:161
-msgid "Pending Transaction"
-msgstr "Transazione in sospeso"
+msgid "3. Mittel / Achtung"
+msgstr "3. Medio / Attenzione"
 
-#: finance/models.py:162
-msgid "Pending Transactions"
-msgstr "Transazioni in sospeso"
+#: templates/core/help.html:148
+msgid "4. The Review Process"
+msgstr "4. Il processo di revisione"
 
-#: finance/models.py:181
-msgid "Processed Transaction Hash"
-msgstr "Hash transazione elaborata"
+msgid "4. Warnung"
+msgstr "4. Avviso"
 
-#: finance/models.py:182
-msgid "Processed Transaction Hashes"
-msgstr "Hash transazioni elaborate"
+msgid "5. Schlecht / Negativ"
+msgstr "5. Negativo / Critico"
+
+msgid "6. Gefahr / Kritisch"
+msgstr "6. Pericolo / Critico"
+
+msgid "7 Tage ausblenden"
+msgstr "Nascondi per 7 giorni"
+
+msgid "7. Neutral / Inaktiv"
+msgstr "7. Neutro / Inattivo"
+
+msgid "8. Fokus / Highlight"
+msgstr "8. Focus / Evidenza"
+
+#: finance/models.py:142
+msgid "AI Confidence"
+msgstr "Confidenza AI"
+
+#: finance/models.py:118
+msgid "AI Log / Errors"
+msgstr "Log IA / Errori"
+
+#: finance/models.py:141
+msgid "AI Reasoning"
+msgstr "Ragionamento AI"
+
+#: templates/core/help.html:130
+msgid "AI-Assisted Bank Import"
+msgstr "Importazione banca assistita dall'AI"
+
+#: templates/finance/import_filters.html:102 templates/finance/import_filters.html:104 templates/finance/import_filters.html:113 templates/finance/import_filters.html:137 templates/finance/import_filters.html:179 templates/finance/import_filters.html:84 templates/finance/import_filters.html:87 templates/finance/import_review.html:35 templates/finance/import_upload.html:73 templates/finance/partials/import_mapping_pane.html:6
+#, python-format
+msgid "Abbrechen"
+msgstr "Annulla"
+
+#: templates/base.html:353 templates/core/about.html:4
+msgid "About"
+msgstr "Informazioni"
+
+#: templates/core/about.html:10
+msgid "About the Project"
+msgstr "Informazioni sul progetto"
+
+#: templates/finance/import_processing.html:57 templates/finance/import_review.html:27
+msgid "Abstimmung & Import"
+msgstr "Riconciliazione e importazione"
+
+msgid "Account / Asset"
+msgstr "Conto / Attività"
+
+msgid "Accumulated Cash"
+msgstr "Contanti accumulati"
+
+msgid "Accumulates monthly savings contributions until contributions end. Lump-sum payouts remain in total wealth."
+msgstr "Accumula i contributi di risparmio mensili fino alla fine dei versamenti. Le erogazioni forfettarie restano nel patrimonio totale."
+
+msgid "Acquisition Date"
+msgstr "Data di acquisizione"
+
+msgid "Across all asset classes"
+msgstr "Su tutte le classi di attività"
+
+msgid "Action"
+msgstr "Azione"
+
+msgid "Actions"
+msgstr "Azioni"
+
+msgid "Active Pension Contracts & Entitlements"
+msgstr "Contratti pensionistici attivi e diritti"
+
+msgid "Active Pension Contracts & Provisions"
+msgstr "Contratti e diritti previdenziali attivi"
+
+msgid "Active Pension Contracts Table"
+msgstr "Tabella contratti pensionistici attivi"
+
+msgid "Actual currently flowing pension payout"
+msgstr "Erogazione pensionistica effettivamente percepita oggi"
+
+msgid "Add your current Assets (bank accounts, investments, real estate)."
+msgstr " Aggiungi i tuoi beni attuali (conti bancari, investimenti, immobili)."
+
+msgid "Adjustment Rate / Dynamics"
+msgstr "Tasso di adeguamento / Dinamica"
+
+#: templates/base.html:327 templates/base.html:351
+msgid "Admin"
+msgstr "Amministrazione"
+
+#: templates/core/help.html:73
+msgid "Advanced FAQ"
+msgstr "FAQ avanzate"
+
+msgid "All Categories"
+msgstr "Tutte le categorie"
+
+msgid "All Contracts (Net Pension & Start)"
+msgstr "Tutti i contratti (Pensione netta & inizio)"
+
+msgid "All Years"
+msgstr "Tutti gli anni"
+
+msgid "All your statutory and private pension contracts are managed here. Each entry forms the foundation for calculations across all charts above."
+msgstr "Tutti i tuoi contratti di previdenza pubblica e privata sono gestiti qui. Ogni voce costituisce la base per i calcoli di tutti i grafici sopra."
+
+#: finance/views.py:1283 templates/finance/partials/import_mapping_pane.html:23
+msgid "Alle Posten zugeordnet!"
+msgstr "Tutte le voci assegnate!"
+
+#: templates/finance/import_review.html:79 templates/finance/import_review.html:91 templates/finance/import_review.html:98
+msgid "Alle anzeigen"
+msgstr "Mostra tutto"
+
+#: templates/finance/import_filters.html:13 templates/finance/import_filters.html:17 templates/finance/import_filters.html:28 templates/finance/import_filters.html:30 templates/finance/import_filters.html:8 templates/finance/import_filters.html:9 templates/finance/import_processing.html:31
+msgid "Alles kopieren"
+msgstr "Copia tutto"
+
+#: templates/core/signup.html:21
+msgid "Already have an account? Login"
+msgstr "Hai già un account? Login"
+
+msgid "Amortization Schedule"
+msgstr "Piano di Ammortamento"
+
+#: finance/models.py:131 finance/models.py:255 finance/models.py:43 finance/models.py:82 templates/finance/partials/dashboard_table_simple.html:112 templates/finance/partials/dashboard_table_simple.html:95
+msgid "Amount"
+msgstr "Importo"
+
+msgid "Amount (EUR)"
+msgstr "Importo (EUR)"
+
+msgid "Amount (€)"
+msgstr "Importo (€)"
+
+#: finance/models.py:69
+msgid "Amount to take out of this asset each month"
+msgstr "Importo da prelevare da questa attività ogni mese"
+
+#: templates/finance/import_processing.html:25
+msgid "Analyse fehlgeschlagen"
+msgstr "Analisi fallita"
+
+#: templates/finance/import_processing.html:48
+msgid "Analyse fertig – Buchungen ansehen"
+msgstr "Analisi completata - Visualizza transazioni"
+
+#: templates/finance/import_upload.html:39
+msgid "Analyse starten"
+msgstr "Avvia analisi"
+
+#: templates/finance/import_upload.html:62 templates/finance/import_upload.html:70 templates/finance/import_upload.html:71 templates/finance/import_upload.html:72 templates/finance/import_upload.html:84 templates/finance/partials/import_mapping_pane.html:7
+msgid "Angewendet"
+msgstr "Applicato"
+
+#: finance/models.py:63 finance/models.py:98
+msgid "Annual Growth Rate (%)"
+msgstr "Tasso di crescita annuale (%)"
+
+msgid "Annual Prepayment (€ p.a.)"
+msgstr "Rimborso annuale (€ p.a.)"
+
+msgid "Annual Prepayment Limit (% p.a.)"
+msgstr "Limite rimborso anticipato (% p.a.)"
 
 #: finance/models.py:189 finance/models.py:207
 msgid "Annual appreciation in %"
 msgstr "Apprezzamento annuo in %"
 
-#: finance/models.py:190
-msgid "Location / Storage"
-msgstr "Posizione / Archiviazione"
+#: templates/finance/partials/import_ready_pane.html:16
+msgid "Anzahl"
+msgstr "Quantità"
 
-#: finance/models.py:191
-msgid "Monthly Storage/Maintenance Costs"
-msgstr "Costi mensili di archiviazione/manutenzione"
+msgid "Apply Adjustment"
+msgstr "Applica regolazione"
 
-#: finance/models.py:192 finance/models.py:213
-msgid "Is Sold"
-msgstr "È venduto"
+#: finance/models.py:102
+msgid "Approximate date when pension payout starts"
+msgstr "Data approssimativa di inizio del pagamento della pensione"
 
-#: finance/models.py:193 finance/models.py:214
-msgid "Sale Date"
-msgstr "Data di vendita"
+#: templates/core/help.html:107
+msgid "Are my bank details and financial data safe?"
+msgstr "I miei dati bancari e finanziari sono al sicuro?"
 
-msgid "Acquisition Date"
-msgstr "Data di acquisizione"
-
-#: finance/models.py:196 finance/views.py:652
-msgid "Physical Asset"
-msgstr "Asset fisico"
-
-#: finance/models.py:197 finance/views.py:148
-msgid "Physical Assets"
-msgstr "Asset fisici"
-
-#: finance/models.py:205 finance/models.py:206
-msgid "Property Value"
-msgstr "Valore proprietà"
-
-#: finance/models.py:208
-msgid "Location"
-msgstr "Posizione"
-
-#: finance/models.py:209
-msgid "Current Tenant"
-msgstr "Affittuario attuale"
-
-#: finance/models.py:210
-msgid "Monthly Rental Income (Net)"
-msgstr "Reddito mensile da affitto (netto)"
-
-#: finance/models.py:211
-msgid "Monthly Maintenance/Mgmt Costs"
-msgstr "Costi mensili di manutenzione/gestione"
-
-#: finance/models.py:212
-msgid "Monthly Ancillary Costs (Nebenkosten)"
-msgstr "Costi accessori mensili (spese condominiali)"
-
-#: finance/models.py:217 finance/views.py:152 finance/views.py:659
-msgid "Real Estate"
-msgstr "Immobile"
-
-#: finance/models.py:218
-msgid "Real Estates"
-msgstr "Immobili"
-
-#: finance/models.py:227 finance/models.py:228
-msgid "My Finances (Quick Entry)"
-msgstr "Le mie finanze (Inserimento rapido)"
-
-#: finance/models.py:234
-msgid "Provider / Bank"
-msgstr "Fornitore / Banca"
-
-#: finance/models.py:235
-msgid "Initial Loan Amount"
-msgstr "Importo iniziale del prestito"
-
-#: finance/models.py:236
-msgid "Growth Rate (%)"
-msgstr "Tasso di crescita (%)"
-
-#: finance/models.py:237
-msgid "Interest Lock End Date"
-msgstr "Data fine tasso fisso"
-
-#: finance/models.py:238
-msgid "Monthly Installment"
-msgstr "Rata mensile"
-
-#: finance/models.py:242
-msgid "Extra Repayment Possible"
-msgstr "Rimborso extra possibile"
-
-#: finance/models.py:245
-msgid "Loan / Debt"
-msgstr "Prestito / Debito"
-
-#: finance/models.py:246
-msgid "Loans / Debts"
-msgstr "Prestiti / Debiti"
-
-#: finance/models.py:258
-msgid "Extra Repayment"
-msgstr "Rimborso extra"
-
-#: finance/models.py:259
-msgid "Extra Repayments"
-msgstr "Rimborsi extra"
-
-#: finance/models.py:264
-msgid "Search Query"
-msgstr "Query di ricerca"
-
-#: finance/models.py:264
-msgid "Separated by semicolon, e.g. EDEKA;REWE"
-msgstr "Separato da punto e virgola, es. EDEKA;REWE"
-
-#: finance/models.py:265 finance/models.py:268
-msgid "Is Active"
-msgstr "È attivo"
-
-#: finance/models.py:272
-msgid "Linked Cash Flow Source"
-msgstr "Fonte di flusso di cassa collegata"
-
-#: finance/models.py:275 finance/models.py:276
-msgid "Import Filters"
-msgstr "Filtri di importazione"
-
-#: finance/models.py:300
-msgid "Categorization Memory"
-msgstr "Memoria di categorizzazione"
-
-#: finance/models.py:301
-msgid "Categorization Memories"
-msgstr "Memorie di categorizzazione"
-
-#: finance/services.py:255
-msgid "Sparen"
-msgstr "Risparmio"
-
-#: finance/services.py:327
-msgid "Kredit"
-msgstr "Prestito"
-
-#: finance/views.py:60
-msgid "Net Worth Forecast"
-msgstr "Previsione patrimonio netto"
-
-#: finance/views.py:64
-msgid "Cash Flow Analysis"
-msgstr "Analisi del flusso di cassa"
-
-#: finance/views.py:68
-msgid "Income & One-Time Effects"
-msgstr "Entrate ed effetti una tantum"
-
-#: finance/views.py:72
-msgid "Expense Evolution"
-msgstr "Evoluzione delle uscite"
-
-#: finance/views.py:76
-msgid "Inflation Monitor"
-msgstr "Monitor inflazione"
-
-#: finance/views.py:80
-msgid "Monthly Budget"
-msgstr "Budget mensile"
+#: finance/models.py:73 finance/views.py:644 finance/views.py:817
+msgid "Asset"
+msgstr "Asset"
 
 #: finance/views.py:84
 msgid "Asset Allocation"
 msgstr "Asset allocation"
 
-#: finance/views.py:88
-msgid "Important Dates & Deadlines"
-msgstr "Date e scadenze importanti"
-
-#: finance/views.py:92
-msgid "Income Table"
-msgstr "Tabella entrate"
-
-#: finance/views.py:97
-msgid "Expense Table"
-msgstr "Tabella uscite"
-
 #: finance/views.py:101
 msgid "Asset Table"
 msgstr "Tabella asset"
 
-#: finance/views.py:105
-msgid "Pension Table"
-msgstr "Tabella pensioni"
+msgid "Asset withdrawal"
+msgstr "Prelievo patrimoniale"
 
-#: finance/views.py:109
-msgid "One-Time Event Table"
-msgstr "Tabella eventi una tantum"
+msgid "Asset/Object"
+msgstr "Attività / Oggetto"
 
-#: finance/views.py:113
-msgid "Loan Table"
-msgstr "Tabella prestiti"
+#: finance/models.py:74 finance/views.py:752
+msgid "Assets"
+msgstr "Asset"
 
-#: finance/views.py:117
-msgid "Loan Balance Trend"
-msgstr "Andamento saldo prestito"
+msgid "Assign Category"
+msgstr "Assegna categoria"
+
+msgid "Auto (zur Stimmung)"
+msgstr "Auto (secondo lo stile)"
+
+msgid "Auto-linked"
+msgstr "Collegato"
+
+msgid "Automatically categorized by AI"
+msgstr "Categorizzato automaticamente dall'AI"
+
+#: core/models.py:21 core/models.py:22 templates/core/profile.html:45
+msgid "Avatar"
+msgstr "Avatar"
+
+#: templates/core/profile.html:172
+msgid "Background"
+msgstr "Sfondo"
+
+#: core/forms.py:76 core/models.py:73
+msgid "Background Color"
+msgstr "Colore di sfondo"
+
+#: templates/finance/partials/dashboard_table_loan.html:73
+msgid "Balance"
+msgstr "Saldo residuo totale"
+
+#: templates/base.html:320
+msgid "Bank Import"
+msgstr "Importazione banca"
+
+#: templates/finance/import_upload.html:12
+msgid "Bankbuchungen importieren"
+msgstr "Importa transazioni bancarie"
+
+msgid "Basisverlauf"
+msgstr "Gradiente di base"
+
+#: templates/finance/partials/import_filter_row.html:15 templates/finance/partials/import_filter_row.html:26
+msgid "Bearbeiten"
+msgstr "Modifica"
+
+msgid "Best Performer"
+msgstr "Miglior Rendimento"
+
+msgid "Best-Performer"
+msgstr "Miglior Rendimento"
+
+#: core/forms.py:44 core/models.py:23 templates/core/profile.html:101
+msgid "Birth Date"
+msgstr "Data di nascita"
+
+#: templates/finance/import_upload.html:48 templates/finance/import_upload.html:49 templates/finance/import_upload.html:58
+msgid "Bisherige Importe"
+msgstr "Importazioni precedenti"
+
+msgid "Body Background"
+msgstr "Sfondo del corpo della tabella"
+
+msgid "Body Text Color"
+msgstr "Colore del testo del corpo della tabella"
+
+msgid "Breakdown by Contract"
+msgstr "Ripartizione per contratto"
+
+msgid "CHART_DESC_ASSET_ALLOCATION"
+msgstr "Mostra la diversificazione del tuo patrimonio tra asset liquidi, immobili e asset fisici. <br><br>Dati da: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Asset</a>."
+
+msgid "CHART_DESC_BUDGET_PIE"
+msgstr "Ripartizione percentuale delle tue spese nell'anno di simulazione scelto. <br><br>Modifica in: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Uscite</a>."
+
+msgid "CHART_DESC_CASH_FLOW"
+msgstr "Confronta le entrate mensili con le uscite per mostrare il surplus o il deficit annuale. <br><br>Fonte: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Flussi di cassa</a>."
+
+msgid "CHART_DESC_EXPENSE_EVOLUTION"
+msgstr "Visualizza come cambiano i costi fissi e quelli di sussistenza a causa dell'inflazione e del termine dei prestiti. <br><br>Fonti: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Uscite</a> e <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Prestiti</a>."
+
+msgid "CHART_DESC_INCOME_EVOLUTION"
+msgstr "Mostra l'evoluzione del tuo reddito nel corso dei decenni, inclusi gli scatti salariali e la transizione alla pensione. <br><br>Fonti: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Entrate</a> e <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensioni</a>."
+
+msgid "CHART_DESC_INFLATION_MONITOR"
+msgstr "Un sistema di allerta per il tuo potere d'acquisto, che mostra il valore futuro dei tuoi risparmi attuali."
+
+msgid "CHART_DESC_LIQUID_PENSION"
+msgstr "Confronta la tua liquidità/investimenti disponibili con il capitale pensione accumulato. <br><br>Fonti: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Asset</a> e <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensioni</a>."
+
+msgid "CHART_DESC_LOAN_EVOLUTION"
+msgstr "Visualizza la riduzione del tuo debito nel tempo man mano che ripaghi i tuoi prestiti. <br><br>Gestisci in: <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Prestiti</a>."
 
 # #-#-#-#-#  django.po (PACKAGE VERSION)  #-#-#-#-#
 # #-#-#-#-#  django.po (PACKAGE VERSION)  #-#-#-#-#
@@ -640,502 +374,1975 @@ msgstr "Andamento saldo prestito"
 msgid "CHART_DESC_NET_WORTH"
 msgstr "Questo grafico proietta il tuo patrimonio netto totale fino alla fine della vita, inclusi asset, pensioni e immobili, meno i debiti. <br><br>Fonti: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Asset</a>, <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensioni</a> e <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Immobili</a>."
 
-msgid "CHART_DESC_CASH_FLOW"
-msgstr "Confronta le entrate mensili con le uscite per mostrare il surplus o il deficit annuale. <br><br>Fonte: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Flussi di cassa</a>."
+msgid "CHART_DESC_PHYSICAL_ASSETS"
+msgstr "Visualizza la cronologia del valore dei tuoi asset fisici come oro o veicoli. <br><br>Gestisci in: <a href=\"/admin/finance/physicalasset/\" target=\"_blank\" class=\"alert-link\">Asset fisici</a>."
 
-msgid "CHART_DESC_INCOME_EVOLUTION"
-msgstr "Mostra l'evoluzione del tuo reddito nel corso dei decenni, inclusi gli scatti salariali e la transizione alla pensione. <br><br>Fonti: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Entrate</a> e <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensioni</a>."
+msgid "CHART_DESC_REAL_ESTATE"
+msgstr "Mostra l'evoluzione del valore delle tue proprietà immobiliari nel tempo. <br><br>Gestisci in: <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Immobili</a>."
 
-msgid "CHART_DESC_EXPENSE_EVOLUTION"
-msgstr "Visualizza come cambiano i costi fissi e quelli di sussistenza a causa dell'inflazione e del termine dei prestiti. <br><br>Fonti: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Uscite</a> e <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Prestiti</a>."
+#: templates/finance/import_upload.html:101 templates/finance/import_upload.html:117 templates/finance/import_upload.html:95 templates/finance/partials/import_filter_row.html:30 templates/finance/partials/import_ready_row.html:82
+msgid "Cache & Wartung"
+msgstr "Cache e manutenzione"
 
-#, fuzzy
-msgid "CHART_DESC_INFLATION_MONITOR"
-msgstr ""
-"#-#-#-#-#  django.po (PACKAGE VERSION)  #-#-#-#-#\n"
-"Monitora l'impatto dell'inflazione sul tuo potere d'acquisto nel lungo "
-"periodo.\n"
-"#-#-#-#-#  django.po (PACKAGE VERSION)  #-#-#-#-#\n"
-"Un sistema di allarme per il tuo potere d'acquisto. Mostra quanto varrà in "
-"futuro il tuo attuale risparmio."
+msgid "Calculate in real time how much interest and how many years of loan term you save with extra prepayments."
+msgstr "Calcola in tempo reale quanti interessi e quanti anni di mutuo risparmi con i rimborsi anticipati."
 
-msgid "CHART_DESC_BUDGET_PIE"
-msgstr "Ripartizione percentuale delle tue spese nell'anno di simulazione scelto. <br><br>Modifica in: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Uscite</a>."
+msgid "Calculated from earnings points × current pension value minus health & long-term care insurance contributions (~11.5%)."
+msgstr "Calcolato dai punti pensione × valore attuale della pensione meno contributi per assicurazione sanitaria e assistenza (~11,5%)."
 
-msgid "CHART_DESC_ASSET_ALLOCATION"
-msgstr "Mostra la diversificazione del tuo patrimonio tra asset liquidi, immobili e asset fisici. <br><br>Dati da: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Asset</a>."
+msgid "Calculation & Logic"
+msgstr "Calcolo & logica"
 
-#, fuzzy
-msgid "WIDGET_DESC_UPCOMING_DATES"
-msgstr ""
-"#-#-#-#-#  django.po (PACKAGE VERSION)  #-#-#-#-#\n"
-"Date e scadenze importanti per i tuoi contratti e finanze.\n"
-"#-#-#-#-#  django.po (PACKAGE VERSION)  #-#-#-#-#\n"
-"Un calendario automatico per le tue finanze. Mostra quando scadono i "
-"prestiti, terminano le assicurazioni o scadono i pagamenti una tantum."
+msgid "Calculations"
+msgstr "Simulazione"
 
-msgid "WIDGET_DESC_INCOME_TABLE"
-msgstr "Elenco dettagliato delle tue entrate mensili alla data di riferimento scelta. <br><br>Modifica qui: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Entrate</a>."
+msgid "Cancel"
+msgstr "Annulla"
 
-msgid "WIDGET_DESC_EXPENSE_TABLE"
-msgstr "Elenco dettagliato delle tue uscite mensili alla data di riferimento scelta. <br><br>Modifica qui: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Uscite</a>."
+msgid "Capital & Contributions"
+msgstr "Capitale & Contributi"
 
-msgid "WIDGET_DESC_ASSET_TABLE"
-msgstr "Inventario dei tuoi conti e depositi che mostra il saldo simulato, incluso l'effetto degli interessi composti. <br><br>Modifica qui: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Asset</a>."
+msgid "Capital & Pension Points Development"
+msgstr "Evoluzione del capitale e dei punti pensione"
 
-msgid "WIDGET_DESC_PENSION_TABLE"
-msgstr "Panoramica dei tuoi contratti pensionistici e delle relative erogazioni mensili previste a partire dal pensionamento. <br><br>Modifica qui: <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensioni</a>."
+msgid "Capital & Pension Points Progression"
+msgstr "Evoluzione di capitale e punti pensione"
 
-msgid "WIDGET_DESC_ONETIME_TABLE"
-msgstr "Prossimi eventi finanziari una tantum."
+msgid "Capital (€)"
+msgstr "Capitale (€)"
 
-msgid "WIDGET_DESC_LOAN_TABLE"
-msgstr "Stato attuale dei tuoi prestiti, incluso il saldo rimanente e i costi degli interessi. <br><br>Modifica qui: <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Prestiti</a>."
-
-#: finance/views.py:124
-msgid "Current Assets"
-msgstr "Asset attuali"
-
-#: finance/views.py:128
-msgid "Monthly Income"
-msgstr "Entrate mensili"
-
-#: finance/views.py:132
-msgid "Monthly Expenses"
-msgstr "Uscite mensili"
-
-#: finance/views.py:136
-msgid "Pension Capital"
-msgstr "Capitale pensionistico"
-
-#: finance/views.py:140
-msgid "Target Monthly Pension"
-msgstr "Obiettivo pensione mensile"
-
-#: finance/views.py:144
-msgid "Current Pension"
-msgstr "Pensione attuale"
-
-#: finance/views.py:156
-msgid "Total Wealth"
-msgstr "Patrimonio totale"
-
-#: finance/views.py:160
-msgid "Total Debts"
-msgstr "Debiti totali"
-
-#: finance/views.py:183
-msgid "State Pension"
-msgstr "Pensione statale"
-
-#: finance/views.py:184
-msgid "Private Pension"
-msgstr "Pensione privata"
-
-#: finance/views.py:618 finance/views.py:623 finance/views.py:801
-msgid "Loan"
-msgstr "Prestito"
-
-#: finance/views.py:618
-msgid "End of Loan"
-msgstr "Fine prestito"
-
-#: finance/views.py:623
-msgid "End of Interest Lock"
-msgstr "Fine tasso fisso"
-
-#: finance/views.py:631
-msgid "Start of Payout"
-msgstr "Inizio pagamento"
-
-#: finance/views.py:636
-msgid "End of Contribution"
-msgstr "Fine contributi"
-
-#: finance/views.py:644
-msgid "Teaser Rate Expires"
-msgstr "Scadenza tasso promozionale"
-
-#: finance/views.py:652 finance/views.py:659
-msgid "Planned Sale"
-msgstr "Vendita pianificata"
+msgid "Capital Value"
+msgstr "Valore del capitale"
 
 #: finance/views.py:666
 msgid "Cash Flow"
 msgstr "Flusso di cassa"
 
-#: finance/views.py:666
-msgid "End of Cash Flow"
-msgstr "Fine flusso di cassa"
+#: finance/views.py:64
+msgid "Cash Flow Analysis"
+msgstr "Analisi del flusso di cassa"
 
-#: finance/views.py:673
-#: templates/finance/partials/dashboard_table_dates.html:84
-msgid "Event"
-msgstr "Evento"
+msgid "Cash Flow Forecast"
+msgstr "Previsione del flusso di cassa"
 
-#: finance/views.py:728 finance/views.py:730
-msgid "Continuous"
-msgstr "Continuo"
+#: finance/models.py:53
+msgid "Cash Flow Source"
+msgstr "Fonte di flusso di cassa"
 
-#: finance/views.py:741
-msgid "Income"
-msgstr "Entrate"
+#: finance/models.py:54
+msgid "Cash Flow Sources"
+msgstr "Fonti di flusso di cassa"
 
-#: finance/views.py:742 finance/views.py:778
-msgid "Manual"
-msgstr "Manuale"
+#: finance/models.py:16
+msgid "Categories"
+msgstr "Categorie"
 
-#: finance/views.py:750
-msgid "Withdrawal"
-msgstr "Prelievo"
+#: finance/models.py:301
+msgid "Categorization Memories"
+msgstr "Memorie di categorizzazione"
 
-#: finance/views.py:764 finance/views.py:790 finance/views.py:802
-msgid "Contract"
-msgstr "Contratto"
+#: finance/models.py:300
+msgid "Categorization Memory"
+msgstr "Memoria di categorizzazione"
 
-#: finance/views.py:777
-msgid "Expense"
-msgstr "Uscite"
+#: finance/models.py:15 finance/models.py:266 finance/models.py:295 finance/models.py:48
+msgid "Category"
+msgstr "Categoria"
 
-#: finance/views.py:787
-msgid "Contribution"
-msgstr "Contributo"
+msgid "Category / Source"
+msgstr "Categoria / Fonte"
 
-#: finance/views.py:789
-msgid "Savings"
-msgstr "Risparmio"
+msgid "Category Breakdown"
+msgstr "Scomposizione per categoria"
 
-#: finance/views.py:799
-msgid "Loan Installment"
-msgstr "Rata prestito"
+#: templates/finance/partials/dashboard_table_simple.html:81
+msgid "Category/Date"
+msgstr "Categoria/Data"
 
-#: finance/views.py:850
-msgid "One-Time"
-msgstr "Una tantum"
+msgid "Change"
+msgstr "Variazione"
 
-#: finance/views.py:951 templates/base.html:352
-msgid "Help"
-msgstr "Aiuto"
+#: templates/finance/dashboard.html:52
+msgid "Changes here are temporary. Update your profile for permanent settings."
+msgstr "Le modifiche qui sono temporanee. Aggiorna il profilo per impostazioni permanenti."
 
-#: finance/views.py:1283 templates/finance/partials/import_mapping_pane.html:23
-msgid "Alle Posten zugeordnet!"
-msgstr "Tutte le voci assegnate!"
+#: templates/finance/dashboard.html:223
+msgid "Chart"
+msgstr "Grafico"
 
-#: finance/views.py:1309
-msgid "Noch keine Buchungen bereit."
-msgstr "Ancora nessuna transazione pronta."
+#: templates/finance/dashboard.html:217
+msgid "Charts & Widgets"
+msgstr "Grafici e widget"
 
-#: finance/views.py:1330
-msgid "Dieser Import wurde bereits angewendet."
-msgstr "Questa importazione è già stata applicata."
+msgid "Check the Dashboard to see your 30-year financial forecast!"
+msgstr " Controlla la dashboard per vedere le tue previsioni finanziarie a 30 anni!"
 
-#: finance/views.py:1693 finance/views.py:1720 finance/views.py:1739
-#: finance/views.py:1826 templates/base.html:308
-#: templates/finance/dashboard.html:5 templates/finance/dashboard.html:18
-msgid "Dashboard"
-msgstr "Dashboard"
+#: templates/finance/dashboard.html:260
+msgid "Close"
+msgstr "Chiudi"
 
-#: templates/base.html:314 templates/core/profile.html:11
-msgid "Settings"
-msgstr "Impostazioni"
-
-#: templates/base.html:320
-msgid "Bank Import"
-msgstr "Importazione banca"
-
-#: templates/base.html:327 templates/base.html:351
-msgid "Admin"
-msgstr "Amministrazione"
-
-#: templates/base.html:336
-msgid "Toggle Night Mode"
-msgstr "Attiva/disattiva modalità notte"
-
-#: templates/base.html:353 templates/core/about.html:4
-msgid "About"
-msgstr "Informazioni"
-
-#: templates/base.html:360
-msgid "Logout"
-msgstr "Esci"
-
-#: templates/base.html:365 templates/core/login.html:4
-#: templates/core/login.html:11 templates/core/login.html:17
-msgid "Login"
-msgstr "Login"
-
-#: templates/base.html:366 templates/core/signup.html:4
-#: templates/core/signup.html:11 templates/core/signup.html:17
-msgid "Sign Up"
-msgstr "Registrati"
-
-#: templates/core/about.html:10
-msgid "About the Project"
-msgstr "Informazioni sul progetto"
-
-#: templates/core/about.html:23
-msgid "Personal Data Security"
-msgstr "Sicurezza dati personali"
-
-#: templates/core/about.html:47
-msgid "Lead Developer & Architect"
-msgstr "Sviluppatore capo e architetto"
-
-#: templates/core/help.html:4
-msgid "Help & Knowledge Base"
-msgstr "Aiuto e base di conoscenza"
-
-#: templates/core/help.html:10
-msgid "HELP_HEADER_TITLE"
-msgstr "Aiuto e dettagli"
-
-#: templates/core/help.html:12
-msgid "HELP_HEADER_SUBTEXT"
-msgstr ""
-"Sfondo sui calcoli, l'importazione bancaria e la configurazione del "
-"dashboard."
-
-#: templates/core/help.html:27
-msgid "HELP_AI_IMPORT_TITLE"
-msgstr "Importazione banca AI"
-
-#: templates/core/help.html:29
-msgid "HELP_AI_IMPORT_DESC"
-msgstr ""
-"Scopri come il nostro riconoscimento di pattern e la memoria appresa "
-"automatizzano l'inserimento dei dati mantenendo il controllo al 100%."
-
-#: templates/core/help.html:30 templates/core/help.html:46
-#: templates/core/help.html:62
-msgid "Learn More"
-msgstr "Scopri di più"
-
-#: templates/core/help.html:59 templates/core/profile.html:144
-msgid "Design Studio"
-msgstr "Studio di design"
-
-#: templates/core/help.html:73
-msgid "Advanced FAQ"
-msgstr "FAQ avanzate"
-
-#: templates/core/help.html:81
-msgid "Why does my net worth decrease although my cash flow is positive?"
-msgstr ""
-"Perché il mio patrimonio netto diminuisce anche se il mio flusso di cassa è "
-"positivo?"
-
-#: templates/core/help.html:107
-msgid "Are my bank details and financial data safe?"
-msgstr "I miei dati bancari e finanziari sono al sicuro?"
-
-#: templates/core/help.html:130
-msgid "AI-Assisted Bank Import"
-msgstr "Importazione banca assistita dall'AI"
-
-#: templates/core/help.html:136
-msgid "1. Pattern Recognition"
-msgstr "1. Riconoscimento di pattern"
-
-#: templates/core/help.html:140
-msgid "2. Duplicate Protection"
-msgstr "2. Protezione dai duplicati"
-
-#: templates/core/help.html:144
-msgid "3. Bridge to Plan"
-msgstr "3. Ponte verso il piano"
-
-#: templates/core/help.html:148
-msgid "4. The Review Process"
-msgstr "4. Il processo di revisione"
-
-#: templates/core/help.html:166
-msgid "Mathematical Foundations"
-msgstr "Fondamenti matematici"
-
-#: templates/core/help.html:168
-msgid "Formula:"
-msgstr "Formula:"
-
-#: templates/core/help.html:168
-msgid "Real Value = Nominal Value / (1 + Inflation)^Years"
-msgstr "Valore Reale = Valore Nominale / (1 + Inflazione)^Anni"
-
-#: templates/core/help.html:172
-msgid "Compound Interest"
-msgstr "Interesse composto"
-
-#: templates/core/help.html:173
-msgid "HELP_SIM_COMPOUND_DESC"
-msgstr ""
-"Calcoliamo la crescita per ogni classe di asset separatamente. Una crescita "
-"del 5% su un patrimonio di 100.000 € viene calcolata mensilmente per "
-"riflettere accuratamente l'effetto dell'interesse composto su oltre 30 anni."
-
-#: templates/core/help.html:176
-msgid "Dynamics (Pensions & Salary)"
-msgstr "Dinamiche (Pensioni e Stipendio)"
-
-#: templates/core/help.html:177
-msgid "HELP_SIM_DYNAMICS_DESC"
-msgstr ""
-"Se imposti una \"dinamica\" del 2%, il tuo reddito non rimane uguale. Cresce "
-"ogni anno simulando avanzamenti di carriera o adeguamenti contrattuali."
-
-#: templates/core/help.html:182
-msgid "Why 30 Years?"
-msgstr "Perché 30 anni?"
-
-#: templates/core/help.html:183
-msgid "HELP_SIM_30YEARS_DESC"
-msgstr ""
-"La pianificazione pensionistica è una maratona. Abbiamo scelto un orizzonte "
-"di 30 anni per rendere visibili gli effetti tardivi dell'inflazione e degli "
-"interessi, dove piccole differenze oggi portano a massicce lacune domani."
-
-#: templates/core/help.html:198
-msgid "The Design Philosophy"
-msgstr "La filosofia del design"
+#: finance/models.py:11
+msgid "Color"
+msgstr "Colore"
 
 #: templates/core/help.html:202
 msgid "Color Harmonies"
 msgstr "Armonie di colore"
 
-#: templates/core/help.html:203
-msgid "HELP_DESIGN_HARMONY_DESC"
-msgstr ""
-"Un'\"armonia\" non è solo un set di colori. È una relazione matematica "
-"(complementare, analoga ecc.) basata sulla tua scelta del colore primario."
+#: templates/finance/dashboard.html:192
+msgid "Colors"
+msgstr "Colori"
+
+#: templates/core/help.html:172
+msgid "Compound Interest"
+msgstr "Interesse composto"
+
+#: templates/finance/dashboard.html:169
+msgid "Configure Dashboard"
+msgstr "Configura dashboard"
+
+#: templates/finance/ai_status.html:61 templates/finance/dashboard.html:22
+msgid "Configure Layout"
+msgstr "Configura layout"
+
+#: finance/models.py:154
+msgid "Confirmed Conflict"
+msgstr "Conflitto confermato"
+
+msgid "Contains capital value, monthly savings rate, and expected payouts."
+msgstr "Contiene valore del capitale, tasso di risparmio mensile ed erogazioni previste."
+
+#: finance/views.py:728 finance/views.py:730
+msgid "Continuous"
+msgstr "Continuo"
+
+#: finance/views.py:764 finance/views.py:790 finance/views.py:802
+msgid "Contract"
+msgstr "Contratto"
+
+#: finance/views.py:787
+msgid "Contribution"
+msgstr "Contributo"
+
+#: finance/models.py:101
+msgid "Contribution End Date"
+msgstr "Data fine contributi"
+
+msgid "Coverage Details"
+msgstr "Dettagli Copertura"
+
+msgid "Created via Vibe Coding using Google Antigravity. Simulations and calculations serve informational purposes only and do not constitute financial advice."
+msgstr "Creato tramite Vibe Coding utilizzando Google Antigravity. Le simulazioni e i calcoli hanno scopo puramente informativo e non costituiscono consulenza finanziaria."
+
+msgid "Crypto & ETCs"
+msgstr "Cripto ed ETC"
+
+#: core/models.py:44 templates/core/profile.html:96
+msgid "Currency"
+msgstr "Valuta"
+
+msgid "Current"
+msgstr "Attuale"
+
+msgid "Current Amount"
+msgstr "Importo attuale"
+
+#: finance/views.py:124
+msgid "Current Assets"
+msgstr "Asset attuali"
+
+msgid "Current Net Income"
+msgstr "Entrate nette attuali"
+
+#: finance/views.py:144
+msgid "Current Pension"
+msgstr "Pensione attuale"
+
+#: finance/models.py:209
+msgid "Current Tenant"
+msgstr "Affittuario attuale"
+
+msgid "Current Total Wealth"
+msgstr "Patrimonio Totale Attuale"
+
+#: finance/models.py:188 finance/models.py:62 finance/models.py:96
+msgid "Current Value"
+msgstr "Aktueller Wert"
+
+msgid "Current income covers your goal!"
+msgstr "Il reddito attuale copre il tuo obiettivo!"
+
+msgid "Current share by asset class"
+msgstr "Quota attuale per classe di attività"
+
+msgid "Current shortfall compared to target pension"
+msgstr "Disavanzo attuale rispetto alla pensione target"
+
+msgid "Currently"
+msgstr "Attualmente"
+
+#: templates/finance/dashboard.html:181
+msgid "Customize colors and visibility for all dashboard components."
+msgstr "Personalizza colori e visibilità per tutti i componenti del dashboard."
+
+#: finance/views.py:1693 finance/views.py:1720 finance/views.py:1739 finance/views.py:1826 templates/base.html:308 templates/finance/dashboard.html:18 templates/finance/dashboard.html:5
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#: core/models.py:61
+msgid "Dashboard Configuration"
+msgstr "Configurazione Dashboard"
+
+msgid "Dashboard Customization"
+msgstr "Personalizzazione della dashboard"
+
+#: finance/models.py:129 finance/models.py:254 finance/models.py:83 templates/finance/partials/dashboard_table_dates.html:81
+msgid "Date"
+msgstr "Data"
+
+#: finance/models.py:101
+msgid "Date when you stop paying into this pension"
+msgstr "Data in cui si smette di versare i contributi per questa pensione"
+
+msgid "Datensicherung & Backup (Desktop & Server)"
+msgstr "Salvataggio e backup (Desktop e Server)"
+
+msgid "Datensicherung empfohlen!"
+msgstr "Backup consigliato!"
+
+#: templates/finance/dashboard.html:107 templates/finance/dashboard.html:113
+msgid "Decline Physical Assets"
+msgstr "Calo asset fisici (%)"
+
+msgid "Deduction percentage for health & nursing care insurance (~11.5%)"
+msgstr "Percentuale di detrazione per assicurazione sanitaria e assistenza (~11,5%)"
+
+msgid "Deductions by Property"
+msgstr "Deduzioni per Immobile"
+
+#: finance/models.py:133
+msgid "Default Category"
+msgstr "Categoria predefinita"
+
+#: core/models.py:55
+msgid "Default Inflation Rate (%)"
+msgstr "Tasso d'inflazione predefinito (%)"
+
+msgid "Default Pension Increase (%)"
+msgstr "Aumento pensione predefinito (%)"
+
+#: core/models.py:60
+msgid "Default Physical Asset Growth (%)"
+msgstr "Crescita beni materiali predefinita (%)"
+
+msgid "Default Real Estate Growth (%)"
+msgstr "Crescita immobiliare predefinita (%)"
+
+msgid "Default Salary Increase (%)"
+msgstr "Aumento salariale predefinito (%)"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Demand 5 Years"
+msgstr "Fabbisogno 5 Anni"
+
+#: finance/models.py:130 finance/models.py:294 finance/models.py:84
+msgid "Description"
+msgstr "Descrizione"
+
+msgid "Deselect All"
+msgstr "Deseleziona tutto"
+
+#: templates/core/profile.html:149
+msgid "Design Harmony"
+msgstr "Armonia di design"
+
+#: templates/core/help.html:59 templates/core/profile.html:144
+msgid "Design Studio"
+msgstr "Studio di design"
+
+msgid "Design-Stimmung"
+msgstr "Stile di design"
+
+#: templates/finance/partials/import_ready_pane.html:14
+msgid "Details / Notiz"
+msgstr "Dettagli / Nota"
+
+msgid "Development & AI-Assistance"
+msgstr "Sviluppo e assistenza IA"
+
+#: templates/finance/partials/import_ready_row.html:69 templates/finance/partials/import_ready_row.html:81
+msgid "Diesen zusammengefassten Posten wirklich verwerten?"
+msgstr "Applicare davvero questa voce riepilogata?"
+
+#: finance/views.py:1330
+msgid "Dieser Import wurde bereits angewendet."
+msgstr "Questa importazione è già stata applicata."
+
+msgid "Digital Wellness (Soft Pastell)"
+msgstr "Digital Wellness (Pastello tenue)"
+
+msgid "Directly linked to your"
+msgstr "Direttamente collegato ai tuoi"
+
+msgid "Disability Pension (€)"
+msgstr "Pensione di inabilità (€)"
+
+msgid "Disability Pension (€/mo. net)"
+msgstr "Pensione di inabilità (€/mese netto)"
+
+msgid "Disability Pension Net (€/month)"
+msgstr "Pensione di inabilità netta (€/mese)"
+
+msgid "Display Name"
+msgstr "Nome visualizzato"
+
+msgid "Dualtone (2-Farben-Harmonie)"
+msgstr "Dualtone (Armonia a 2 colori)"
+
+msgid "Due Components (<= 5 Yrs)"
+msgstr "Componenti in Scadenza (<= 5 Anni)"
+
+msgid "Dunkel (Dark UI)"
+msgstr "Scuro (Dark UI)"
+
+msgid "Duplicate selection & increment date"
+msgstr "Duplica selezione e incrementa data"
+
+msgid "Duration"
+msgstr "Durata"
+
+#: templates/core/help.html:176
+msgid "Dynamics (Pensions & Salary)"
+msgstr "Dinamiche (Pensioni e Stipendio)"
+
+msgid "Düster (Gedeckt)"
+msgstr "Cupo (Smorzato)"
+
+msgid "Each statutory pension contract is mapped individually with its earnings points and annual increases."
+msgstr "Ogni contratto di pensione pubblica viene mappato singolarmente con i relativi punti pensione e incrementi annuali."
+
+msgid "Eco-Futurism (Natur + Neon)"
+msgstr "Eco-Futurismo (Natura + Neon)"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Edit Cash Flow"
+msgstr "Modifica flusso di cassa"
+
+msgid "Edit directly in table"
+msgstr "Modifica direttamente nella tabella"
+
+msgid "Eigene Farbe ➔"
+msgstr "Colore personalizzato ➔"
+
+msgid "Einmal pro Monat"
+msgstr "Mensile"
+
+msgid "Einmal pro Woche"
+msgstr "Settimanale"
+
+#: templates/finance/import_filters.html:314 templates/finance/import_filters.html:319
+msgid "Einnahme?"
+msgstr "Entrata?"
+
+msgid "Einstellungen / NAS"
+msgstr "Impostazioni / NAS"
+
+#: templates/core/profile.html:77 templates/core/profile.html:81 templates/core/profile.html:86
+msgid "Email Address"
+msgstr "Indirizzo e-mail"
+
+#: templates/core/profile.html:171
+msgid "End"
+msgstr "Fine"
+
+#: finance/models.py:240 finance/models.py:45
+msgid "End Date"
+msgstr "Data di fine"
+
+msgid "End Date (Optional)"
+msgstr "Data di fine (Opzionale)"
+
+#: finance/views.py:666
+msgid "End of Cash Flow"
+msgstr "Fine flusso di cassa"
+
+#: finance/views.py:636
+msgid "End of Contribution"
+msgstr "Fine contributi"
+
+#: finance/views.py:623
+msgid "End of Interest Lock"
+msgstr "Fine tasso fisso"
+
+#: finance/views.py:618
+msgid "End of Loan"
+msgstr "Fine prestito"
+
+msgid "Enter a valid date."
+msgstr "Inserire una data valida."
+
+msgid "Enter new figures from your annual statements (record date) or contract amendments here."
+msgstr "Inserisci qui le nuove cifre dai tuoi estratti conto annuali o modifiche contrattuali."
+
+msgid "Enter your regular Income and Expenses in the Cash Flow section."
+msgstr " Inserisci le tue entrate e uscite regolari nella sezione Cash Flow."
+
+msgid "Entry Date"
+msgstr "Data inserimento"
+
+msgid "Entry Type"
+msgstr "Tipo di voce"
+
+#: templates/finance/partials/import_ready_row.html:43 templates/finance/partials/import_row.html:50
+msgid "Entspricht Plan"
+msgstr "Conforme al piano"
+
+#: templates/finance/import_review.html:293
+msgid "Erstellen"
+msgstr "Crea"
+
+#: finance/views.py:673 templates/finance/partials/dashboard_table_dates.html:84
+msgid "Event"
+msgstr "Evento"
+
+msgid "Event Impact"
+msgstr "Impatto dell'evento"
+
+#: finance/models.py:99
+msgid "Expected Monthly Payout"
+msgstr "Pagamento mensile previsto"
+
+msgid "Expected Monthly Payout (€)"
+msgstr "Erogazione mensile netta prevista (€)"
+
+msgid "Expected monthly net payout at retirement from this private/capital pension."
+msgstr "Erogazione mensile netta prevista al pensionamento da questa previdenza privata."
+
+#: finance/views.py:777
+msgid "Expense"
+msgstr "Uscite"
+
+#: finance/views.py:72
+msgid "Expense Evolution"
+msgstr "Evoluzione delle uscite"
+
+#: finance/views.py:97
+msgid "Expense Table"
+msgstr "Tabella uscite"
+
+msgid "Expenses"
+msgstr "Spese"
+
+msgid "Expenses today"
+msgstr "Spese oggi"
+
+msgid "Expert Knowledge Base"
+msgstr "Base di conoscenza esperta"
+
+msgid "Extra Prepayment"
+msgstr "Rimborso anticipato"
+
+#: finance/models.py:258
+msgid "Extra Repayment"
+msgstr "Rimborso extra"
+
+#: finance/models.py:242
+msgid "Extra Repayment Possible"
+msgstr "Rimborso extra possibile"
+
+#: finance/models.py:259
+msgid "Extra Repayments"
+msgstr "Rimborsi extra"
+
+msgid "Extrem & Puristisch"
+msgstr "Estremo & Purista"
+
+#: templates/finance/ai_status.html:41
+msgid "Fallback & Prognosen"
+msgstr "Fallback e previsioni"
+
+msgid "Fancy (Pastell & Leuchtend)"
+msgstr "Fancy (Pastello & Brillante)"
+
+#: templates/finance/import_review.html:287
+msgid "Farbe"
+msgstr "Colore"
+
+#: templates/finance/import_filters.html:270 templates/finance/import_filters.html:280 templates/finance/import_review.html:277
+msgid "Farbe (Standard: Grau)"
+msgstr "Colore (Standard: Grigio)"
+
+msgid "File"
+msgstr "File"
+
+msgid "Filter added successfully."
+msgstr "Filtro aggiunto con successo."
+
+msgid "Filter deleted."
+msgstr "Filtro eliminato."
+
+msgid "Filter updated successfully."
+msgstr "Filtro aggiornato con successo."
+
+msgid "First Name"
+msgstr "Nome"
+
+#: core/models.py:64
+msgid "Follow System Design"
+msgstr "Segui il design di sistema"
+
+msgid "Follow System Night Mode Settings"
+msgstr "Segui le impostazioni della modalità notte del sistema"
+
+msgid "Forecast Timeline (Monthly Net Payouts)"
+msgstr "Cronologia previsionale (Erogazioni nette mensili)"
+
+#: templates/core/help.html:168
+msgid "Formula:"
+msgstr "Formula:"
+
+msgid "Free surplus today"
+msgstr "Surplus disponibile oggi"
+
+#: finance/models.py:140 finance/models.py:49
+msgid "Frequency"
+msgstr "Frequenza"
+
+msgid "Frequently Asked Questions"
+msgstr "Domande frequenti"
+
+msgid "Full disability monthly net payout from statutory pension statement"
+msgstr "Erogazione netta mensile per inabilità totale dall'estratto conto previdenziale"
+
+#: templates/finance/partials/import_ready_pane.html:29 templates/finance/partials/import_ready_pane.html:36
+msgid "GESAMTSUMME:"
+msgstr "TOTALE:"
+
+msgid "Gap to target pension in retirement"
+msgstr "Divario rispetto alla pensione target"
+
+#: templates/finance/partials/import_filter_row.html:31 templates/finance/partials/import_mapping_pane.html:10 templates/finance/partials/import_mapping_pane.html:24 templates/finance/partials/import_mapping_pane.html:37 templates/finance/partials/import_mapping_pane.html:8 templates/finance/partials/import_mapping_pane.html:9
+#, python-format
+msgid "Gefilterte Ansicht: %(count)s offene Buchungen."
+msgstr "Vista filtrata: %(count)s movimenti aperti."
+
+#: templates/finance/partials/import_ready_row.html:39 templates/finance/partials/import_row.html:46
+msgid "Geplant:"
+msgstr "Pianificato:"
+
+msgid "Gesamtwert aktuell"
+msgstr "Patrimonio Totale Attuale"
 
 #: templates/core/help.html:204
 msgid "Glassmorphism"
 msgstr "Glassmorfismo"
 
+msgid "Glossary & Charts"
+msgstr "Glossario e grafici"
+
+msgid "Glossary of Dashboard Terms & Charts"
+msgstr "Glossario dei termini e dei grafici della dashboard"
+
+msgid "Go to your Profile and set your default currency and inflation rate."
+msgstr " Vai al tuo profilo e imposta la tua valuta e il tasso di inflazione predefiniti."
+
+msgid "Goals & Simulation"
+msgstr "Obiettivi e simulazione"
+
+#: core/forms.py:61 core/models.py:69
+msgid "Gradient End Color"
+msgstr "Colore di fine"
+
+#: core/forms.py:56 core/models.py:68
+msgid "Gradient Start Color"
+msgstr "Colore di inizio"
+
+msgid "Graustufen (Achromatisch)"
+msgstr "Scala di grigi (Acromatico)"
+
+msgid "Gross Payout"
+msgstr "Versamento lordo"
+
+msgid "Group Sum"
+msgstr "Somma di gruppo"
+
+msgid "Group by Category"
+msgstr "Raggruppa per categoria"
+
+msgid "Group by Frequency"
+msgstr "Raggruppa per frequenza"
+
+msgid "Group by Name"
+msgstr "Raggruppa per nome"
+
+msgid "Grouped by"
+msgstr "Raggruppato per"
+
+#: finance/models.py:236
+msgid "Growth Rate (%)"
+msgstr "Tasso di crescita (%)"
+
+#: templates/finance/dashboard.html:106 templates/finance/dashboard.html:99
+msgid "Growth Real Estate"
+msgstr "Crescita immobiliare (%)"
+
+msgid "Grundfarbe"
+msgstr "Colore di base"
+
+msgid "Größte Position"
+msgstr "Posizione Maggiore"
+
+#: templates/core/help.html:29
+msgid "HELP_AI_IMPORT_DESC"
+msgstr "Scopri come il nostro riconoscimento di pattern e la memoria appresa automatizzano l'inserimento dei dati mantenendo il controllo al 100%."
+
+#: templates/core/help.html:27
+msgid "HELP_AI_IMPORT_TITLE"
+msgstr "Importazione banca AI"
+
 #: templates/core/help.html:205
 msgid "HELP_DESIGN_GLASS_DESC"
-msgstr ""
-"Utilizziamo filtri e trasparenza per creare profondità. In questo modo il "
-"tuo design personalizzato brilla, mentre l'interfaccia rimane perfettamente "
-"leggibile."
+msgstr "Utilizziamo filtri e trasparenza per creare profondità. In questo modo il tuo design personalizzato brilla, mentre l'interfaccia rimane perfettamente leggibile."
 
-#: templates/core/help.html:207
-msgid "Pro Tip:"
-msgstr "Suggerimento professionale:"
+#: templates/core/help.html:203
+msgid "HELP_DESIGN_HARMONY_DESC"
+msgstr "Un'\"armonia\" non è solo un set di colori. È una relazione matematica (complementare, analoga ecc.) basata sulla tua scelta del colore primario."
 
 #: templates/core/help.html:208
 msgid "HELP_DESIGN_PROTIP_DESC"
-msgstr ""
-"Utilizza uno sfondo più scuro e colori primari vivaci per l'aspetto premium "
-"\"High-End\"."
+msgstr "Utilizza uno sfondo più scuro e colori primari vivaci per l'aspetto premium \"High-End\"."
+
+#: templates/core/help.html:12
+msgid "HELP_HEADER_SUBTEXT"
+msgstr "Sfondo sui calcoli, l'importazione bancaria e la configurazione del dashboard."
+
+#: templates/core/help.html:10
+msgid "HELP_HEADER_TITLE"
+msgstr "Aiuto e dettagli"
+
+msgid "HELP_INFLATION_RATE"
+msgstr "Il tasso d'inflazione annuo previsto. Questo riduce il valore reale (il potere d'acquisto) del tuo patrimonio futuro. Un valore del 2% è un valore di riferimento comune."
+
+msgid "HELP_INTEREST_BUFFER"
+msgstr "Un supplemento di rendimento globale su tutte le tue disponibilità liquide (conti e depositi). Se ad esempio hai l'1% di interessi su un conto e inserisci qui il 2%, questo conto sarà remunerato al 3%."
+
+msgid "HELP_PENSION_INCREASE"
+msgstr "L'adeguamento annuo dei tuoi assegni pensionistici. In Italia, questo valore si orienta spesso all'inflazione o allo sviluppo salariale."
+
+msgid "HELP_REAL_ESTATE_GROWTH"
+msgstr "L'aumento annuo previsto del valore dei tuoi immobili."
+
+msgid "HELP_SALARY_INCREASE"
+msgstr "L'aumento annuo medio del tuo stipendio lordo fino al pensionamento."
+
+#: templates/core/help.html:183
+msgid "HELP_SIM_30YEARS_DESC"
+msgstr "La pianificazione pensionistica è una maratona. Abbiamo scelto un orizzonte di 30 anni per rendere visibili gli effetti tardivi dell'inflazione e degli interessi, dove piccole differenze oggi portano a massicce lacune domani."
+
+#: templates/core/help.html:173
+msgid "HELP_SIM_COMPOUND_DESC"
+msgstr "Calcoliamo la crescita per ogni classe di asset separatamente. Una crescita del 5% su un patrimonio di 100.000 € viene calcolata mensilmente per riflettere accuratamente l'effetto dell'interesse composto su oltre 30 anni."
+
+#: templates/core/help.html:177
+msgid "HELP_SIM_DYNAMICS_DESC"
+msgstr "Se imposti una \"dinamica\" del 2%, il tuo reddito non rimane uguale. Cresce ogni anno simulando avanzamenti di carriera o adeguamenti contrattuali."
+
+msgid "HELP_TARGET_DATE"
+msgstr "La data di riferimento per la tua simulazione. Tutti i calcoli per interessi, fasi pensionistiche e perdite di potere d'acquisto iniziano da questo giorno."
+
+#: finance/models.py:153
+msgid "Has Plan Conflict"
+msgstr "Ha conflitto con il piano"
+
+msgid "Header Background"
+msgstr "Sfondo dell'intestazione"
+
+msgid "Header Background & Text"
+msgstr "Sfondo e testo dell'intestazione"
+
+msgid "Header Text Color"
+msgstr "Colore del testo dell'intestazione"
+
+#: templates/finance/dashboard.html:225
+msgid "Height"
+msgstr "Altezza"
+
+#: finance/views.py:951 templates/base.html:352
+msgid "Help"
+msgstr "Aiuto"
+
+#: templates/core/help.html:4
+msgid "Help & Knowledge Base"
+msgstr "Aiuto e base di conoscenza"
+
+#: finance/models.py:11
+msgid "Hex color code, e.g. #FF0000"
+msgstr "Codice colore esadecimale, es. #FF0000"
+
+msgid "Hide older years"
+msgstr "Nascondi anni precedenti"
+
+#: finance/models.py:64
+msgid "Higher promotional interest rate (e.g. for new customers)"
+msgstr "Tasso d'interesse promozionale più elevato (es. per i nuovi clienti)"
+
+msgid "Hintergrund"
+msgstr "Sfondo"
+
+#: templates/finance/ai_status.html:55
+msgid "Hinweis:"
+msgstr "Nota:"
+
+#: templates/finance/import_upload.html:23
+msgid "Hinweise zum Import"
+msgstr "Note sull'importazione"
+
+msgid "Historical Data"
+msgstr "Dati storici"
+
+msgid "How can we help you?"
+msgstr "Come possiamo aiutarvi?"
+
+msgid "How do I add a new recurring expense?"
+msgstr "Come posso aggiungere una nuova spesa ricorrente?"
+
+msgid "How is it calculated?"
+msgstr "Come viene calcolato?"
+
+msgid "If 'Indexed (Inflation Adjustment)' is activated, payouts increase annually by the configured pension adjustment rate upon retirement."
+msgstr "Se 'Indicizzato (Adeguamento all'inflazione)' è attivato, le erogazioni aumentano annualmente del tasso di adeguamento configurato a partire dal pensionamento."
+
+#: finance/models.py:145
+msgid "Ignore"
+msgstr "Ignora"
+
+#: templates/finance/partials/import_row.html:12
+msgid "Ignorieren"
+msgstr "Ignora"
+
+msgid "Immer Dunkel"
+msgstr "Sempre scuro"
+
+msgid "Immer Hell"
+msgstr "Sempre chiaro"
+
+msgid "Immobilie (Real Estate)"
+msgstr "Immobili"
+
+#: finance/models.py:121
+msgid "Import Batch"
+msgstr "Lotto di importazione"
+
+#: finance/models.py:122
+msgid "Import Batches"
+msgstr "Batch di importazione"
+
+#: finance/models.py:275 finance/models.py:276
+msgid "Import Filters"
+msgstr "Filtri di importazione"
+
+msgid "Import batch deleted."
+msgstr "Batch di importazione eliminato."
+
+#: finance/views.py:88
+msgid "Important Dates & Deadlines"
+msgstr "Date e scadenze importanti"
+
+#: finance/views.py:741
+msgid "Income"
+msgstr "Entrate"
+
+msgid "Income & Expenses"
+msgstr "Entrate e Uscite"
+
+#: finance/views.py:68
+msgid "Income & One-Time Effects"
+msgstr "Entrate ed effetti una tantum"
+
+#: finance/views.py:92
+msgid "Income Table"
+msgstr "Tabella entrate"
+
+msgid "Income vs Expenses"
+msgstr "Entrate vs Uscite"
+
+#: finance/models.py:100 finance/models.py:47
+msgid "Indexed (Inflation Adjustment)"
+msgstr "Indicizzato (Adeguamento all'inflazione)"
+
+msgid "Indexed to Inflation"
+msgstr "Indicizzato all'inflazione"
+
+#: templates/finance/partials/dashboard_charts.html:21
+msgid "Inflation"
+msgstr "Inflazione"
+
+#: templates/core/profile.html:114
+msgid "Inflation (%%)"
+msgstr "Inflazione (%%)"
+
+msgid "Inflation Adjustment"
+msgstr "Adeguamento all'inflazione"
+
+#: finance/views.py:76
+msgid "Inflation Monitor"
+msgstr "Monitor inflazione"
+
+#: templates/finance/dashboard.html:63 templates/finance/dashboard.html:69
+msgid "Inflation Rate"
+msgstr "Tasso di inflazione (%)"
+
+msgid "Information from the official statutory pension statement (DRV)"
+msgstr "Informazioni dalla comunicazione ufficiale della previdenza pubblica"
+
+#: finance/models.py:235
+msgid "Initial Loan Amount"
+msgstr "Importo iniziale del prestito"
+
+msgid "Initial Value"
+msgstr "Valore Iniziale"
+
+#: templates/finance/partials/dashboard_table_loan.html:80
+msgid "Installment"
+msgstr "Rata del prestito"
+
+#: finance/models.py:149
+msgid "Integration Count"
+msgstr "Conteggio integrazioni"
+
+msgid "Interactive Charts"
+msgstr "Grafici interattivi"
+
+#: templates/finance/partials/dashboard_table_loan.html:125 templates/finance/partials/dashboard_table_loan.html:66
+msgid "Interest"
+msgstr "Interesse"
+
+msgid "Interest Buffer"
+msgstr "Margine di rendimento"
+
+#: finance/models.py:237
+msgid "Interest Lock End Date"
+msgstr "Data fine tasso fisso"
+
+#, python-format
+msgid "Inv. Return Offset (%%)"
+msgstr "Offset rendimento (%%)"
+
+#: templates/finance/dashboard.html:86 templates/finance/dashboard.html:98
+msgid "Investment Return"
+msgstr "Rendimento investimenti (%)"
+
+msgid "Investment Return Buffer (%)"
+msgstr "Supplemento di rendimento (%)"
+
+#: finance/models.py:265 finance/models.py:268
+msgid "Is Active"
+msgstr "È attivo"
+
+#: finance/models.py:132 finance/models.py:267 finance/models.py:46
+msgid "Is Income"
+msgstr "È un'entrata"
+
+#: finance/models.py:139
+msgid "Is Recurring"
+msgstr "È ricorrente"
+
+#: finance/models.py:192 finance/models.py:213
+msgid "Is Sold"
+msgstr "È venduto"
+
+#: templates/finance/import_review.html:32 templates/finance/import_review.html:39 templates/finance/import_review.html:41 templates/finance/import_review.html:46 templates/finance/import_upload.html:17
+msgid "Jetzt importieren"
+msgstr "Importa ora"
+
+msgid "Jetzt in Sicherungsordner schreiben"
+msgstr "Salva ora nella cartella di backup"
+
+msgid "Jetzt sichern (Download)"
+msgstr "Esegui backup (Scarica)"
+
+#: templates/finance/import_processing.html:42
+msgid "KI analysiert Daten..."
+msgstr "L'AI sta analizzando i dati..."
+
+#: templates/finance/partials/import_row.html:31
+msgid "KI-Vertrauen"
+msgstr "Affidabilità IA"
+
+msgid "KPI-Karten, Kategorien & Diagramme automatisch an Design-Stimmung anpassen"
+msgstr "Armonizza automaticamente schede KPI, categorie e grafici con lo stile di design"
+
+#: templates/finance/ai_status.html:32 templates/finance/ai_status.html:47
+msgid "Kein Key gefunden"
+msgstr "Nessuna chiave trovata"
+
+#: templates/finance/ai_status.html:22 templates/finance/ai_status.html:26 templates/finance/ai_status.html:45
+msgid "Key Vorhanden"
+msgstr "Chiave presente"
+
+msgid "Klassisch & Modern"
+msgstr "Classico & Moderno"
+
+msgid "Klick auf Farbfeld kopiert HEX"
+msgstr "Clic sul colore per copiare HEX"
+
+msgid "Klick zum Kopieren"
+msgstr "Clic per copiare"
+
+msgid "Knallbunt (Lebhaft)"
+msgstr "Vivace (Colorato)"
+
+#: templates/finance/import_filters.html:180 templates/finance/import_filters.html:192
+msgid "Kopiert!"
+msgstr "Copiato!"
+
+#: finance/services.py:327
+msgid "Kredit"
+msgstr "Prestito"
+
+msgid "Kreditrate"
+msgstr "Rata del prestito"
+
+msgid "Label"
+msgstr "Etichetta"
+
+#: core/models.py:45 templates/core/profile.html:92
+msgid "Language"
+msgstr "Lingua"
+
+#: templates/finance/dashboard.html:250
+msgid "Large"
+msgstr "Grande"
+
+msgid "Largest Position"
+msgstr "Posizione Maggiore"
+
+msgid "Last Name"
+msgstr "Cognome"
+
+#: templates/core/about.html:47
+msgid "Lead Developer & Architect"
+msgstr "Sviluppatore capo e architetto"
+
+#: templates/core/help.html:30 templates/core/help.html:46 templates/core/help.html:62
+msgid "Learn More"
+msgstr "Scopri di più"
+
+msgid "Learned from your memory"
+msgstr "Appreso dalla tua memoria"
+
+msgid "Letzte Sicherung"
+msgstr "Ultimo backup"
+
+msgid "Life Stage: Accumulation & Growth"
+msgstr "Fase della vita: Accumulo e crescita"
+
+msgid "Life Stage: Retirement"
+msgstr "Fase della vita: Pensionamento"
+
+msgid "Life Stage: Transition"
+msgstr "Fase della vita: Transizione"
+
+#: finance/models.py:272
+msgid "Linked Cash Flow Source"
+msgstr "Fonte di flusso di cassa collegata"
+
+msgid "Liquid Assets"
+msgstr "Attività liquide e investimenti"
+
+msgid "Liquid Assets (Nominal)"
+msgstr "Liquidità (Nominale)"
+
+msgid "Liquid Assets (Real)"
+msgstr "Liquidità (Reale)"
+
+msgid "Liquidity & Pension"
+msgstr "Liquidità e pensione"
+
+#: finance/views.py:618 finance/views.py:623 finance/views.py:801
+msgid "Loan"
+msgstr "Prestito"
+
+#: finance/models.py:245
+msgid "Loan / Debt"
+msgstr "Prestito / Debito"
+
+#: finance/views.py:117
+msgid "Loan Balance Trend"
+msgstr "Andamento saldo prestito"
+
+#: finance/views.py:799
+msgid "Loan Installment"
+msgstr "Rata prestito"
+
+#: finance/views.py:113
+msgid "Loan Table"
+msgstr "Tabella prestiti"
+
+msgid "Loan installment"
+msgstr "Rata del prestito"
+
+msgid "Loan model"
+msgstr "Modello prestito"
+
+#: templates/finance/partials/dashboard_table_loan.html:122
+msgid "Loans"
+msgstr "Prestiti"
+
+msgid "Loans & Debts"
+msgstr "Prestiti e Debiti"
+
+#: finance/models.py:246
+msgid "Loans / Debts"
+msgstr "Prestiti / Debiti"
+
+#: finance/models.py:208
+msgid "Location"
+msgstr "Posizione"
+
+#: finance/models.py:190
+msgid "Location / Storage"
+msgstr "Posizione / Archiviazione"
+
+#: templates/base.html:365 templates/core/login.html:11 templates/core/login.html:17 templates/core/login.html:4
+msgid "Login"
+msgstr "Login"
+
+#: templates/base.html:360
+msgid "Logout"
+msgstr "Esci"
+
+msgid "Maintenance"
+msgstr "Manutenzione"
+
+#: finance/views.py:742 finance/views.py:778
+msgid "Manual"
+msgstr "Manuale"
+
+msgid "Market Value"
+msgstr "Valore di Mercato"
+
+#: finance/models.py:148
+msgid "Matched Terms (Notes)"
+msgstr "Termini corrispondenti (Note)"
+
+#: templates/core/help.html:166
+msgid "Mathematical Foundations"
+msgstr "Fondamenti matematici"
+
+msgid "Max. Sicherungen aufbewahren"
+msgstr "Numero max backup da conservare"
+
+#: templates/finance/dashboard.html:249
+msgid "Medium"
+msgstr "Medio"
+
+msgid "Modern (Ausgewogen)"
+msgstr "Moderno (Bilanciato)"
+
+msgid "Mon"
+msgstr "Mes."
+
+msgid "Monochrom (Ton-in-Ton)"
+msgstr "Monocromatico (Tono su tono)"
+
+#: finance/models.py:37
+msgid "Monthly"
+msgstr "Mensile"
+
+#: finance/models.py:212
+msgid "Monthly Ancillary Costs (Nebenkosten)"
+msgstr "Costi accessori mensili (spese condominiali)"
+
+#: finance/views.py:80
+msgid "Monthly Budget"
+msgstr "Budget mensile"
+
+msgid "Monthly Cashflow"
+msgstr "Flusso di Cassa Mensile"
+
+#: finance/models.py:95 finance/models.py:97
+msgid "Monthly Contribution"
+msgstr "Contributo mensile"
+
+#: finance/views.py:132
+msgid "Monthly Expenses"
+msgstr "Uscite mensili"
+
+msgid "Monthly Expenses (Inflation Adjusted)"
+msgstr "Spese mensili (Adeguate all'inflazione)"
+
+#: finance/views.py:128
+msgid "Monthly Income"
+msgstr "Entrate mensili"
+
+#: finance/models.py:238
+msgid "Monthly Installment"
+msgstr "Rata mensile"
+
+#: finance/models.py:211
+msgid "Monthly Maintenance/Mgmt Costs"
+msgstr "Costi mensili di manutenzione/gestione"
+
+msgid "Monthly Payout Projection Timeline"
+msgstr "Cronologia di proiezione delle erogazioni mensili"
+
+#: finance/models.py:210
+msgid "Monthly Rental Income (Net)"
+msgstr "Reddito mensile da affitto (netto)"
+
+#: finance/models.py:191
+msgid "Monthly Storage/Maintenance Costs"
+msgstr "Costi mensili di archiviazione/manutenzione"
+
+#: finance/models.py:69
+msgid "Monthly Withdrawal"
+msgstr "Prelievo mensile"
+
+msgid "Monthly expenses today"
+msgstr "Spese mensili oggi"
+
+msgid "Moody & Rich Tones"
+msgstr "Toni ricchi e profondi"
+
+#: finance/models.py:227 finance/models.py:228
+msgid "My Finances (Quick Entry)"
+msgstr "Le mie finanze (Inserimento rapido)"
+
+msgid "Nachtmodus"
+msgstr "Modalità notte"
+
+msgid "Nachtmodus aktivieren"
+msgstr "Attiva modalità notte"
+
+msgid "Neon (Leuchtend)"
+msgstr "Neon (Luminoso)"
+
+msgid "Net (€)"
+msgstr "Netto (€)"
+
+msgid "Net Equity"
+msgstr "Patrimonio Netto"
+
+msgid "Net Monthly Surplus"
+msgstr "Surplus netto mensile"
+
+msgid "Net Payout"
+msgstr "Versamento netto"
+
+msgid "Net Savings"
+msgstr "Risparmio netto"
+
+msgid "Net Worth (Nominal)"
+msgstr "Patrimonio netto (Nominale)"
+
+msgid "Net Worth (Real)"
+msgstr "Patrimonio netto (Reale)"
+
+msgid "Net Worth Development"
+msgstr "Sviluppo del patrimonio netto"
+
+#: finance/views.py:60
+msgid "Net Worth Forecast"
+msgstr "Previsione patrimonio netto"
+
+#: templates/finance/import_filters.html:172 templates/finance/import_filters.html:80
+msgid "Neuen Plan-Eintrag anlegen"
+msgstr "Crea nuova voce di piano"
+
+#: templates/finance/import_filters.html:281 templates/finance/import_filters.html:286 templates/finance/import_filters.html:304
+msgid "Neuer Plan-Eintrag"
+msgstr "Nuova voce di piano"
+
+msgid "New Cash Flow"
+msgstr "Nuovo flusso di cassa"
+
+msgid "New Loan"
+msgstr "Nuovo Prestito"
+
+msgid "New Pension Plan"
+msgstr "Nuovo piano pensionistico"
+
+msgid "New Property"
+msgstr "Nuova Proprietà"
+
+msgid "New Start Date"
+msgstr "Nuova data di inizio"
+
+msgid "Nie sichern (ich sichere bereits extern, z. B. am NAS)"
+msgstr "Mai (già salvato esternamente, es. NAS)"
+
+#: core/models.py:65
+msgid "Night Mode Colors"
+msgstr "Colori modalità notte"
+
+msgid "No"
+msgstr "Nein"
 
 #: templates/core/login.html:21
 msgid "No account yet? Sign up"
 msgstr "Non hai ancora un account? Registrati"
 
-#: templates/core/profile.html:4
-msgid "Profile & Design Studio"
-msgstr "Profilo e studio di design"
+msgid "No assets recorded yet."
+msgstr "Nessun asset ancora registrato."
 
-#: templates/core/profile.html:12
-msgid "Personalize your experience and your dashboard design."
-msgstr "Personalizza la tua esperienza e il design del tuo dashboard."
+msgid "No historical record dates captured yet."
+msgstr "Nessuna data di riferimento storica ancora registrata."
+
+msgid "No items found"
+msgstr "Nessun elemento trovato"
+
+msgid "No positions yet"
+msgstr "Nessuna posizione ancora"
+
+msgid "No snapshots yet"
+msgstr "Nessuna rilevazione ancora"
+
+#: templates/finance/partials/dashboard_summary.html:53 templates/finance/partials/dashboard_table_dates.html:137
+msgid "No upcoming important dates."
+msgstr "Nessuna data importante in arrivo."
+
+msgid "No urgent components due."
+msgstr "Nessun componente urgente in scadenza."
+
+#: finance/views.py:1309
+msgid "Noch keine Buchungen bereit."
+msgstr "Ancora nessuna transazione pronta."
+
+msgid "Nominal Net Worth"
+msgstr "Patrimonio netto nominale"
+
+msgid "Nominal Value"
+msgstr "Valore nominale"
+
+msgid "Note"
+msgstr "Nota"
+
+#: finance/models.py:241 finance/models.py:50
+msgid "Notes"
+msgstr "Note"
 
 #: templates/core/profile.html:23
 msgid "Notification"
 msgstr "Notifica"
 
-#: templates/core/profile.html:24
-msgid "Some fields could not be saved. Please check your input:"
-msgstr "Alcuni campi non sono stati salvati. Verifica il tuo input:"
+#: templates/finance/import_upload.html:88
+msgid "Offen"
+msgstr "Aperto"
+
+msgid "Older"
+msgstr "Precedente"
+
+#: finance/models.py:87
+msgid "One Time Event"
+msgstr "Evento una tantum"
+
+#: finance/models.py:88
+msgid "One Time Events"
+msgstr "Eventi una tantum"
+
+#: finance/views.py:850
+msgid "One-Time"
+msgstr "Una tantum"
+
+#: finance/views.py:109
+msgid "One-Time Event Table"
+msgstr "Tabella eventi una tantum"
+
+msgid "One-Time Events"
+msgstr "Eventi una tantum"
+
+msgid "One-time Prepayment (€)"
+msgstr "Rimborso una tantum (€)"
+
+msgid "Only one data point is available so far. Record historical key dates (snapshots) to visualize wealth growth over time."
+msgstr "È disponibile un solo punto dati finora. Registra le date storiche per visualizzare la crescita del patrimonio nel tempo."
+
+msgid "Optional notes..."
+msgstr "Note opzionali..."
+
+msgid "Order"
+msgstr "Ordine"
+
+msgid "Overview of all cash flows (manual entries, pensions, rental income, asset withdrawals, and loan payments)."
+msgstr "Panoramica di tutti i flussi di cassa (inserimenti manuali, pensioni, affitti, prelievi e prestiti)."
+
+msgid "Panel Background & Text"
+msgstr "Sfondo e testo del pannello"
+
+msgid "Partner Birth Date"
+msgstr "Data di nascita del partner"
+
+msgid "Partner Data (Person 2)"
+msgstr "Dati del partner (Persona 2)"
+
+msgid "Partner Name"
+msgstr "Nome del partner"
+
+msgid "Partner Retirement Age"
+msgstr "Età pensionabile del partner"
+
+#: finance/models.py:102
+msgid "Payout Start Date"
+msgstr "Data inizio pagamento"
+
+msgid "Payout figures are based on your recorded pension contracts in the"
+msgstr "Le cifre di erogazione si basano sui contratti pensionistici registrati nella"
+
+#: finance/models.py:158 finance/models.py:161
+msgid "Pending Transaction"
+msgstr "Transazione in sospeso"
+
+#: finance/models.py:162
+msgid "Pending Transactions"
+msgstr "Transazioni in sospeso"
+
+#: finance/models.py:105 finance/views.py:631 finance/views.py:636 finance/views.py:761 finance/views.py:763 finance/views.py:827 finance/views.py:829 finance/views.py:840
+msgid "Pension"
+msgstr "Pensione"
+
+msgid "Pension & Provision"
+msgstr "Pensione e previdenza"
+
+msgid "Pension (Contribution)"
+msgstr "Pensione (Contributo)"
+
+msgid "Pension (Payout)"
+msgstr "Pensione (Erogazione)"
+
+#: finance/views.py:136
+msgid "Pension Capital"
+msgstr "Capitale pensionistico"
+
+msgid "Pension Capital (Nominal)"
+msgstr "Capitale pensionistico (Nominale)"
+
+msgid "Pension Capital (Real)"
+msgstr "Capitale pensionistico (Reale)"
+
+msgid "Pension Components Breakdown"
+msgstr "Ripartizione dei componenti pensionistici"
+
+msgid "Pension Components Management"
+msgstr "Gestione dei componenti pensionistici"
+
+msgid "Pension Gap in Retirement"
+msgstr "Divario pensionistico in vecchiaia"
+
+#: templates/finance/dashboard.html:79 templates/finance/dashboard.html:85
+msgid "Pension Increase"
+msgstr "Aumento pensioni (%)"
+
+#: templates/core/profile.html:122
+msgid "Pension Increase (%%)"
+msgstr "Aumento pensioni (%%)"
+
+msgid "Pension Points"
+msgstr "Punti pensione"
+
+msgid "Pension Portfolio Breakdown (Individual Contracts)"
+msgstr "Ripartizione del portafoglio pensionistico (Singoli contratti)"
+
+msgid "Pension Surplus"
+msgstr "Surplus pensionistico"
+
+#: finance/views.py:105
+msgid "Pension Table"
+msgstr "Tabella pensioni"
+
+msgid "Pension flowing today"
+msgstr "Pensione erogata oggi"
+
+msgid "Pension in case of full reduction in earning capacity ('Wären Sie heute voll erwerbsgemindert...')"
+msgstr "Pensione in caso di totale inabilità lavorativa"
+
+msgid "Pension model"
+msgstr "Modello pensione"
+
+msgid "Pension payout"
+msgstr "Erogazione pensione"
+
+#: finance/models.py:106
+msgid "Pensions"
+msgstr "Pensioni"
+
+msgid "Percentage Adjustment (Optional)"
+msgstr "Regolazione percentuale (Opzionale)"
+
+#: templates/finance/partials/dashboard_table_simple.html:88
+msgid "Period"
+msgstr "Periodo"
+
+msgid "Personal Dashboard"
+msgstr "Dashboard personale"
+
+#: templates/core/about.html:23
+msgid "Personal Data Security"
+msgstr "Sicurezza dati personali"
+
+#: templates/core/profile.html:12
+msgid "Personalize your experience and your dashboard design."
+msgstr "Personalizza la tua esperienza e il design del tuo dashboard."
+
+#: finance/models.py:196 finance/views.py:652
+msgid "Physical Asset"
+msgstr "Asset fisico"
+
+msgid "Physical Asset (Costs)"
+msgstr "Bene materiale (Costi)"
+
+#: finance/models.py:197 finance/views.py:148
+msgid "Physical Assets"
+msgstr "Asset fisici"
+
+#: templates/core/profile.html:134
+msgid "Physical Assets (%%)"
+msgstr "Asset fisici (%%)"
+
+msgid "Physical Assets (Nominal)"
+msgstr "Beni materiali (Nominale)"
+
+msgid "Physical Assets (Real)"
+msgstr "Beni materiali (Reale)"
+
+msgid "Physical Assets Trend"
+msgstr "Andamento beni materiali"
+
+msgid "Physical asset model"
+msgstr "Modello bene materiale"
+
+msgid "Physical gold bars/coins, vehicles, art, watches & collectibles"
+msgstr "Lingotti/monete d’oro fisico, veicoli, arte, orologi e oggetti da collezione"
+
+msgid "Physische Sachwerte"
+msgstr "Beni Fisici"
+
+#: templates/finance/partials/import_ready_row.html:34 templates/finance/partials/import_ready_row.html:39 templates/finance/partials/import_row.html:46
+msgid "Plan-Abweichung!"
+msgstr "Scostamento piano!"
+
+#: templates/finance/import_filters.html:324
+msgid "Plan-Eintrag erstellen"
+msgstr "Crea voce di piano"
+
+#: templates/finance/partials/import_ready_row.html:24 templates/finance/partials/import_ready_row.html:25
+msgid "Plan-Konflikt"
+msgstr "Conflitto piano"
+
+#: finance/models.py:136
+msgid "Planned Amount"
+msgstr "Importo pianificato"
+
+#: finance/views.py:652 finance/views.py:659
+msgid "Planned Sale"
+msgstr "Vendita pianificata"
+
+msgid "Please wait, the data is being transferred to the server."
+msgstr "Attendere prego, i dati vengono trasferiti al server."
+
+msgid "Point Value"
+msgstr "Valore del punto"
+
+msgid "Point Value (€)"
+msgstr "Valore del punto (€)"
+
+msgid "Polished Brutalism (Kontrast)"
+msgstr "Brutalismo raffinato (Contrasto)"
+
+msgid "Portfolio"
+msgstr "Portafoglio"
+
+msgid "Position"
+msgstr "Posizione"
+
+msgid "Position Performance Overview"
+msgstr "Panoramica Rendimento per Posizione"
+
+#: finance/models.py:82
+msgid "Positive for income, negative for expense"
+msgstr "Positivo per le entrate, negativo per le uscite"
+
+msgid "Precious Metals (ETC / Account)"
+msgstr "Metalli Preziosi (ETC / Conto)"
+
+#: templates/core/profile.html:163
+msgid "Precision Studio (Manual Color Adjustment)"
+msgstr "Studio di precisione (Regolazione colori manuale)"
+
+msgid "Prepayment Date"
+msgstr "Data di rimborso"
+
+msgid "Prepayment contractually agreed"
+msgstr "Rimborso anticipato concordato"
+
+msgid "Previous Record Dates for this Contract"
+msgstr "Date di riferimento precedenti per questo contratto"
+
+msgid "Previous records will automatically be ended on"
+msgstr "I record precedenti termineranno automaticamente il"
+
+#: templates/core/profile.html:169
+msgid "Primary"
+msgstr "Primario"
+
+#: core/forms.py:66 core/models.py:71
+msgid "Primary Color"
+msgstr "Colore primario"
+
+msgid "Private Capital Value"
+msgstr "Valore del capitale privato"
+
+msgid "Private Contracts (Net Payout)"
+msgstr "Contratti privati (Erogazione netta)"
+
+#: finance/views.py:184
+msgid "Private Pension"
+msgstr "Pensione privata"
+
+msgid "Private Pension Capital"
+msgstr "Capitale di previdenza privata"
+
+#: templates/core/help.html:207
+msgid "Pro Tip:"
+msgstr "Suggerimento professionale:"
+
+#: finance/models.py:181
+msgid "Processed Transaction Hash"
+msgstr "Hash transazione elaborata"
+
+#: finance/models.py:182
+msgid "Processed Transaction Hashes"
+msgstr "Hash transazioni elaborate"
+
+msgid "Profile"
+msgstr "Profilo"
 
 #: templates/core/profile.html:41
 msgid "Profile & Basic Data"
 msgstr "Profilo e dati base"
 
-#: templates/core/profile.html:51
-msgid "Username (Login)"
-msgstr "Nome utente (Login)"
+#: templates/core/profile.html:4
+msgid "Profile & Design Studio"
+msgstr "Profilo e studio di design"
 
 #: templates/core/profile.html:69
 msgid "Profile Picture"
 msgstr "Immagine del profilo"
 
-#: templates/core/profile.html:77 templates/core/profile.html:81
-#: templates/core/profile.html:86
-msgid "Email Address"
-msgstr "Indirizzo e-mail"
+#: core/views.py:40
+msgid "Profile updated successfully!"
+msgstr "Profilo aggiornato con successo!"
 
-#: templates/core/profile.html:105
-msgid "Sim. Max Age"
-msgstr "Sim. Età massima"
+msgid "Projected Monthly Net Payout"
+msgstr "Erogazione netta mensile prevista"
 
-#: templates/core/profile.html:114
-msgid "Inflation (%%)"
-msgstr "Inflazione (%%)"
+msgid "Projected Net Monthly Pension (€)"
+msgstr "Pensione di vecchiaia netta prevista (€/mese)"
+
+msgid "Projected Net Pension"
+msgstr "Pensione netta proiettata"
+
+msgid "Projected Target Pension ("
+msgstr "Pensione target proiettata ("
+
+msgid "Projected expenses ("
+msgstr "Spese proiettate ("
+
+msgid "Projected regular old-age pension ('Sollten bis zum Rentenbeginn Beiträge gezahlt werden...')"
+msgstr "Pensione di vecchiaia ordinaria prevista"
+
+msgid "Projects your desired amount into the future using the annual inflation rate stored in your profile (e.g. 2.0%) to show the real purchasing power gap."
+msgstr "Proietta l'importo desiderato nel futuro utilizzando il tasso di inflazione annuale memorizzato nel profilo (es. 2,0%) per mostrare l'effettivo divario di potere d'acquisto."
+
+msgid "Property"
+msgstr "Immobile"
+
+#: finance/models.py:205 finance/models.py:206
+msgid "Property Value"
+msgstr "Valore proprietà"
+
+#: finance/models.py:234
+msgid "Provider / Bank"
+msgstr "Fornitore / Banca"
+
+msgid "Provider / Name"
+msgstr "Fornitore / Nome"
+
+msgid "Purchasing Power Loss"
+msgstr "Perdita di potere d'acquisto"
+
+msgid "Quick Start"
+msgstr "Avvio rapido"
+
+msgid "Quick Start Guide"
+msgstr "Guida introduttiva"
+
+#: finance/models.py:158
+msgid "Raw Row Fingerprints"
+msgstr "Impronte digitali riga grezza"
+
+#: finance/models.py:217 finance/views.py:152 finance/views.py:659
+msgid "Real Estate"
+msgstr "Immobile"
+
+msgid "Real Estate & Loans"
+msgstr "Immobili e Prestiti"
+
+#: templates/core/profile.html:130
+msgid "Real Estate (%%)"
+msgstr "Immobiliare (%%)"
+
+msgid "Real Estate (Costs)"
+msgstr "Immobile (Costi)"
+
+msgid "Real Estate (Nominal)"
+msgstr "Immobili (Nominale)"
+
+msgid "Real Estate (Real)"
+msgstr "Immobili (Reale)"
+
+msgid "Real Estate (Rent)"
+msgstr "Immobile (Affitto)"
+
+msgid "Real Estate Portfolio"
+msgstr "Portafoglio Immobiliare"
+
+msgid "Real Estate Trend"
+msgstr "Andamento immobili"
+
+#: finance/models.py:218
+msgid "Real Estates"
+msgstr "Immobili"
+
+msgid "Real Net Worth"
+msgstr "Patrimonio netto reale"
+
+msgid "Real Value (Purchasing Power)"
+msgstr "Valore reale (Potere d'acquisto)"
+
+#: templates/core/help.html:168
+msgid "Real Value = Nominal Value / (1 + Inflation)^Years"
+msgstr "Valore Reale = Valore Nominale / (1 + Inflazione)^Anni"
+
+msgid "Real estate model"
+msgstr "Modello immobiliare"
+
+#: templates/core/profile.html:150
+msgid "Real-time Live Preview"
+msgstr "Anteprima live in tempo reale"
+
+msgid "Really delete filter?"
+msgstr "Eliminare davvero il filtro?"
+
+msgid "Really delete this record date?"
+msgstr "Vuoi davvero eliminare questa data di riferimento?"
+
+msgid "Record Date"
+msgstr "Data di riferimento"
+
+msgid "Record Dates"
+msgstr "Date di riferimento"
+
+msgid "Record Key Date"
+msgstr "Registra Data Chiave"
+
+msgid "Record Prepayment"
+msgstr "Registra Rimborso Anticipato"
+
+msgid "Refinancing Stress Test"
+msgstr "Stress Test Rifinanziamento"
+
+msgid "Regular before:"
+msgstr "Regolare prima:"
+
+msgid "Rental income"
+msgstr "Canone di locazione"
+
+msgid "Represents your desired amount (from individual contracts or your profile settings)."
+msgstr "Rappresenta l'importo desiderato (dai singoli contratti o dalle impostazioni del profilo)."
+
+msgid "Reset Filters"
+msgstr "Reimposta filtri"
+
+msgid "Reset all search, sorting and grouping settings"
+msgstr "Reimposta tutte le impostazioni di ricerca, ordinamento e raggruppamento"
+
+#: templates/finance/dashboard.html:127
+msgid "Reset to Defaults"
+msgstr "Ripristina predefiniti"
+
+msgid "Retirement"
+msgstr "Pensione"
+
+msgid "Retirement Coverage (Current)"
+msgstr "Copertura pensionistica (Attuale)"
+
+msgid "Retirement Gap (Current)"
+msgstr "Divario pensionistico (Attuale)"
+
+msgid "Retirement Payout & Dates"
+msgstr "Erogazione & Date di pensionamento"
+
+msgid "Retirement Planning"
+msgstr "Pianificazione pensionistica"
+
+#: templates/finance/partials/dashboard_charts.html:21
+msgid "Return Offset"
+msgstr "Offset rendimento"
+
+msgid "SUMMARY_DESC_ASSETS"
+msgstr "Capitale liquido totale (conti, azioni, contanti) alla data scelta. <br><br>Gestisci in: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Asset</a>."
+
+msgid "SUMMARY_DESC_CURRENT_PENSION"
+msgstr "La pensione mensile che ricevi effettivamente secondo la simulazione alla data di riferimento (corretta per l'inflazione)."
+
+msgid "SUMMARY_DESC_DEBTS"
+msgstr "Il tuo carico debitorio totale (saldo rimanente) alla data scelta. <br><br>Gestisci in: <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Prestiti</a>."
+
+msgid "SUMMARY_DESC_EXPENSES"
+msgstr "Spese mensili totali, inclusa l'inflazione simulata. <br><br>Gestisci in: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Flussi di uscite</a>."
+
+msgid "SUMMARY_DESC_INCOME"
+msgstr "Reddito netto mensile totale (stipendio, affitto, ecc.). <br><br>Gestisci in: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Flussi di entrate</a>."
+
+msgid "SUMMARY_DESC_PENSION"
+msgstr "Valore attuale o valore di riscatto di tutti i tuoi diritti pensionistici. <br><br>Gestisci in: <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensioni</a>."
+
+msgid "SUMMARY_DESC_PHYSICAL_ASSETS"
+msgstr "Valore totale dei tuoi asset fisici come oro o veicoli. <br><br>Gestisci in: <a href=\"/admin/finance/physicalasset/\" target=\"_blank\" class=\"alert-link\">Asset fisici</a>."
+
+msgid "SUMMARY_DESC_REAL_ESTATE"
+msgstr "Valore di mercato dei tuoi immobili alla data scelta. <br><br>Gestisci in: <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Immobili</a>."
+
+msgid "SUMMARY_DESC_TARGET_PENSION"
+msgstr "Somma delle pensioni mensili che ti aspetti nominalmente (senza inflazione) in base ai tuoi contratti. Il tuo obiettivo."
+
+msgid "SUMMARY_DESC_TOTAL_WEALTH"
+msgstr "Il tuo patrimonio netto: somma di tutti i valori (liquidi, pensioni, immobili, beni materiali) meno tutti i prestiti."
+
+#: templates/finance/partials/import_row.html:91
+msgid "Sachwert (Physical Asset)"
+msgstr "Valore dei beni fisici (%)"
+
+#: templates/finance/partials/dashboard_charts.html:21
+msgid "Salary"
+msgstr "Stipendio"
+
+#: templates/finance/dashboard.html:70 templates/finance/dashboard.html:78
+msgid "Salary Increase"
+msgstr "Aumento stipendio (%)"
 
 #: templates/core/profile.html:118
 #, python-format
 msgid "Salary Increase (%%)"
 msgstr "Aumento stipendio (%%)"
 
-#: templates/core/profile.html:122
-msgid "Pension Increase (%%)"
-msgstr "Aumento pensioni (%%)"
+msgid "Salary Increase (%)"
+msgstr "Aumento salariale (%)"
 
-#: templates/core/profile.html:130
-msgid "Real Estate (%%)"
-msgstr "Immobiliare (%%)"
+#: finance/models.py:193 finance/models.py:214
+msgid "Sale Date"
+msgstr "Data di vendita"
 
-#: templates/core/profile.html:134
-msgid "Physical Assets (%%)"
-msgstr "Asset fisici (%%)"
+#: templates/finance/dashboard.html:261
+msgid "Save Changes"
+msgstr "Salva modifiche"
 
-#: templates/core/profile.html:149
-msgid "Design Harmony"
-msgstr "Armonia di design"
+#: templates/core/profile.html:192
+msgid "Save Changes & Design"
+msgstr "Salva modifiche e design"
 
-#: templates/core/profile.html:150
-msgid "Real-time Live Preview"
-msgstr "Anteprima live in tempo reale"
+msgid "Save Entry"
+msgstr "Salva voce"
+
+msgid "Saved Reserves"
+msgstr "Riserve Accumulate"
+
+#: finance/views.py:789
+msgid "Savings"
+msgstr "Risparmio"
+
+msgid "Savings contribution"
+msgstr "Quota di risparmio"
+
+msgid "Schnellvorlagen (Farbharmonien)"
+msgstr "Modelli rapidi (Armonie di colore)"
+
+#: finance/models.py:264
+msgid "Search Query"
+msgstr "Query di ricerca"
+
+msgid "Search Terms"
+msgstr "Termini di ricerca"
+
+msgid "Search by name, category, note..."
+msgstr "Cerca per nome, categoria, nota..."
+
+#: core/forms.py:71 core/models.py:72
+msgid "Secondary Color"
+msgstr "Colore secondario"
+
+msgid "Select All"
+msgstr "Seleziona tutto"
+
+msgid "Select Manual Entries to Adjust"
+msgstr "Seleziona voci manuali da regolare"
 
 #: templates/core/profile.html:153
 msgid "Select a Color Harmony"
 msgstr "Seleziona un'armonia di colore"
 
-#: templates/core/profile.html:163
-msgid "Precision Studio (Manual Color Adjustment)"
-msgstr "Studio di precisione (Regolazione colori manuale)"
+msgid "Select active manual cash flow entries to adjust for the new year. Original records will automatically receive an end date (e.g. 31.12.), and new copied records will start on your chosen date."
+msgstr "Seleziona le voci manuali attive da regolare per il nuovo anno. I record originali riceveranno una data di fine e le copie inizieranno alla data scelta."
 
-#: templates/core/profile.html:169
-msgid "Primary"
-msgstr "Primario"
+msgid "Semantische Farbharmonie (8 Zustände für Karten, Kategorien & Charts)"
+msgstr "Armonia cromatica semantica (8 stati per schede, categorie e grafici)"
 
-#: templates/core/profile.html:170
-msgid "Start"
-msgstr "Inizio"
+#: finance/models.py:264
+msgid "Separated by semicolon, e.g. EDEKA;REWE"
+msgstr "Separato da punto e virgola, es. EDEKA;REWE"
 
-#: templates/core/profile.html:171
-msgid "End"
-msgstr "Fine"
+msgid "Seriös (Business & Ruhig)"
+msgstr "Serio (Business & Calmo)"
 
-#: templates/core/profile.html:172
-msgid "Background"
-msgstr "Sfondo"
+#: templates/base.html:314 templates/core/profile.html:11
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Shows the percentage share of each individual contract in your accumulated monthly net pension entitlements on the retirement date."
+msgstr "Mostra la percentuale di ciascun singolo contratto rispetto ai diritti pensionistici netti mensili accumulati alla data di pensionamento."
+
+msgid "Sicherung jetzt als ZIP herunterladen"
+msgstr "Scarica backup ZIP ora"
+
+msgid "Sicherungs-Häufigkeit"
+msgstr "Frequenza di backup"
+
+msgid "Sicherungs-Ordnerpfad"
+msgstr "Percorso cartella di backup"
 
 #: templates/core/profile.html:173
 msgid "Sidebar BG"
 msgstr "Sfondo barra laterale"
 
-#: templates/core/profile.html:174
-msgid "Type"
-msgstr "Tipo"
+#: core/forms.py:86 core/models.py:75
+msgid "Sidebar Background"
+msgstr "Sfondo barra laterale"
 
-#: templates/core/profile.html:175
-msgid "Tab. Header BG"
-msgstr "Sfondo intestazione tabella"
+#: templates/base.html:366 templates/core/signup.html:11 templates/core/signup.html:17 templates/core/signup.html:4
+msgid "Sign Up"
+msgstr "Registrati"
 
-#: templates/core/profile.html:176
-msgid "Tab. Header Text"
-msgstr "Testo intestazione tabella"
+#: templates/core/profile.html:105
+msgid "Sim. Max Age"
+msgstr "Sim. Età massima"
+
+msgid "Sim. Start Date"
+msgstr "Data inizio sim."
+
+msgid "Simulate What-If Prepayment"
+msgstr "Simula rimborso anticipato"
+
+msgid "Simulation"
+msgstr "Simulazione"
+
+msgid "Simulation Parameters"
+msgstr "Parametri di simulazione"
+
+msgid "Simulations & Calculators"
+msgstr "Simulazioni e calcolatori"
+
+#: finance/admin.py:102 finance/admin.py:67 finance/forms.py:6 finance/forms.py:7 finance/import_services.py:258 finance/import_services.py:329 finance/models.py:10 finance/models.py:187 finance/models.py:233 finance/models.py:42 finance/models.py:61 finance/models.py:81 finance/models.py:9 templates/finance/import_filters.html:276 templates/finance/import_filters.html:310 templates/finance/import_review.html:283 templates/finance/partials/dashboard_table_simple.html:74
+msgid "Slug"
+msgstr "Slug"
+
+#: templates/finance/dashboard.html:248
+msgid "Small"
+msgstr "Piccolo"
+
+#: templates/core/profile.html:24
+msgid "Some fields could not be saved. Please check your input:"
+msgstr "Alcuni campi non sono stati salvati. Verifica il tuo input:"
+
+#: finance/services.py:255
+msgid "Sparen"
+msgstr "Risparmio"
+
+#: templates/core/profile.html:170
+msgid "Start"
+msgstr "Inizio"
+
+#: finance/models.py:239 finance/models.py:44
+msgid "Start Date"
+msgstr "Data di inizio"
+
+#: finance/views.py:631
+msgid "Start of Payout"
+msgstr "Inizio pagamento"
+
+#: finance/views.py:183
+msgid "State Pension"
+msgstr "Pensione statale"
+
+msgid "Status"
+msgstr "Stato"
+
+msgid "Statutory Contracts"
+msgstr "Contratti pubblici"
+
+msgid "Statutory Pension"
+msgstr "Pensione pubblica"
+
+msgid "Statutory Pension (Current)"
+msgstr "Pensione pubblica (Attuale)"
+
+msgid "Statutory Pension (Net)"
+msgstr "Pensione pubblica (Netta)"
+
+msgid "Statutory Pension (Points & Deductions)"
+msgstr "Pensione pubblica (Punti & Detrazioni)"
+
+msgid "Statutory Pension Points"
+msgstr "Punti di pensione pubblica"
+
+msgid "Storage costs"
+msgstr "Costi di deposito"
+
+#: templates/finance/import_review.html:70
+msgid "Suchen & Gruppieren (z.B. Aldi)..."
+msgstr "Cerca e raggruppa (es. Aldi)..."
+
+msgid "Sum Interest"
+msgstr "Costi degli interessi (previsti)"
+
+#: templates/finance/dashboard.html:185
+msgid "Summary Cards"
+msgstr "Schede di riepilogo"
+
+msgid "Summary Widgets"
+msgstr "Widget di riepilogo"
+
+#: templates/finance/partials/import_ready_pane.html:15
+msgid "Summe"
+msgstr "Somma"
+
+msgid "Sums up all monthly net payouts of contracts whose retirement age or payout start date is reached in the respective year."
+msgstr "Somma tutte le erogazioni nette mensili dei contratti la cui età pensionabile o data di inizio erogazione viene raggiunta nel rispettivo anno."
+
+msgid "Syndication"
+msgstr "Simulation"
+
+#: finance/models.py:12
+msgid "System Category"
+msgstr "Categoria di sistema"
+
+#: finance/models.py:25
+msgid "System categories cannot be deleted."
+msgstr "Le categorie di sistema non possono essere eliminate."
 
 #: templates/core/profile.html:177
 msgid "Tab. Body BG"
@@ -1149,1609 +2356,13 @@ msgstr "Testo corpo tabella"
 msgid "Tab. Border"
 msgstr "Bordo tabella"
 
-#: templates/core/profile.html:192
-msgid "Save Changes & Design"
-msgstr "Salva modifiche e design"
-
-#: templates/core/signup.html:21
-msgid "Already have an account? Login"
-msgstr "Hai già un account? Login"
-
-#: templates/finance/ai_status.html:22 templates/finance/ai_status.html:26
-#: templates/finance/ai_status.html:45
-msgid "Key Vorhanden"
-msgstr "Chiave presente"
-
-#: templates/finance/ai_status.html:32 templates/finance/ai_status.html:47
-msgid "Kein Key gefunden"
-msgstr "Nessuna chiave trovata"
-
-#: templates/finance/ai_status.html:41
-msgid "Fallback & Prognosen"
-msgstr "Fallback e previsioni"
-
-#: templates/finance/ai_status.html:55
-msgid "Hinweis:"
-msgstr "Nota:"
-
-#: templates/finance/ai_status.html:61 templates/finance/dashboard.html:22
-msgid "Configure Layout"
-msgstr "Configura layout"
-
-#: templates/finance/dashboard.html:52
-msgid "Changes here are temporary. Update your profile for permanent settings."
-msgstr ""
-"Le modifiche qui sono temporanee. Aggiorna il profilo per impostazioni "
-"permanenti."
-
-#: templates/finance/dashboard.html:62
-msgid "Target Date"
-msgstr "Data obiettivo"
-
-#: templates/finance/dashboard.html:63 templates/finance/dashboard.html:69
-msgid "Inflation Rate"
-msgstr "Tasso di inflazione (%)"
-
-#: templates/finance/dashboard.html:70 templates/finance/dashboard.html:78
-msgid "Salary Increase"
-msgstr "Aumento stipendio (%)"
-
-#: templates/finance/dashboard.html:79 templates/finance/dashboard.html:85
-msgid "Pension Increase"
-msgstr "Aumento pensioni (%)"
-
-#: templates/finance/dashboard.html:86 templates/finance/dashboard.html:98
-msgid "Investment Return"
-msgstr "Rendimento investimenti (%)"
-
-#: templates/finance/dashboard.html:99 templates/finance/dashboard.html:106
-msgid "Growth Real Estate"
-msgstr "Crescita immobiliare (%)"
-
-#: templates/finance/dashboard.html:107 templates/finance/dashboard.html:113
-msgid "Decline Physical Assets"
-msgstr "Calo asset fisici (%)"
-
-#: templates/finance/dashboard.html:127
-msgid "Reset to Defaults"
-msgstr "Ripristina predefiniti"
-
-#: templates/finance/dashboard.html:169
-msgid "Configure Dashboard"
-msgstr "Configura dashboard"
-
-#: templates/finance/dashboard.html:181
-msgid "Customize colors and visibility for all dashboard components."
-msgstr "Personalizza colori e visibilità per tutti i componenti del dashboard."
-
-#: templates/finance/dashboard.html:185
-msgid "Summary Cards"
-msgstr "Schede di riepilogo"
-
-#: templates/finance/dashboard.html:190
-msgid "Widget"
-msgstr "Widget"
-
-#: templates/finance/dashboard.html:191 templates/finance/dashboard.html:222
-msgid "Visible"
-msgstr "Visibile"
-
-#: templates/finance/dashboard.html:192
-msgid "Colors"
-msgstr "Colori"
-
-#: templates/finance/dashboard.html:217
-msgid "Charts & Widgets"
-msgstr "Grafici e widget"
-
-#: templates/finance/dashboard.html:223
-msgid "Chart"
-msgstr "Grafico"
-
-#: templates/finance/dashboard.html:224
-msgid "Width"
-msgstr "Larghezza"
-
-#: templates/finance/dashboard.html:225
-msgid "Height"
-msgstr "Altezza"
-
-#: templates/finance/dashboard.html:248
-msgid "Small"
-msgstr "Piccolo"
-
-#: templates/finance/dashboard.html:249
-msgid "Medium"
-msgstr "Medio"
-
-#: templates/finance/dashboard.html:250
-msgid "Large"
-msgstr "Grande"
-
-#: templates/finance/dashboard.html:260
-msgid "Close"
-msgstr "Chiudi"
-
-#: templates/finance/dashboard.html:261
-msgid "Save Changes"
-msgstr "Salva modifiche"
-
-#: templates/finance/dashboard.html:331
-msgid "Verstanden"
-msgstr "Capito"
-
-#: templates/finance/import_filters.html:8
-#: templates/finance/import_filters.html:9
-#: templates/finance/import_filters.html:13
-#: templates/finance/import_filters.html:17
-#: templates/finance/import_processing.html:31
-#: templates/finance/import_filters.html:28
-#: templates/finance/import_filters.html:30
-msgid "Alles kopieren"
-msgstr "Copia tutto"
-
-#: templates/finance/import_filters.html:33
-#: templates/finance/import_filters.html:36
-#: templates/finance/import_filters.html:42
-#: templates/finance/import_filters.html:50
-#: templates/finance/import_filters.html:142
-#: templates/finance/import_filters.html:54
-#: templates/finance/import_filters.html:101
-#: templates/finance/import_filters.html:146
-#: templates/finance/partials/import_ready_pane.html:12
-#: templates/finance/import_filters.html:58
-#: templates/finance/import_filters.html:103
-#: templates/finance/import_filters.html:150
-#: templates/finance/partials/import_ready_pane.html:17
-#: templates/finance/import_filters.html:66
-#: templates/finance/import_filters.html:158
-#: templates/finance/partials/import_mapping_pane.html:62
-#: templates/finance/import_filters.html:72
-#: templates/finance/import_filters.html:164
-#: templates/finance/import_filters.html:75
-#: templates/finance/import_filters.html:167
-msgid "-- Kein Plan-Abgleich --"
-msgstr "-- Nessun confronto piano --"
-
-#: templates/finance/import_filters.html:80
-#: templates/finance/import_filters.html:172
-msgid "Neuen Plan-Eintrag anlegen"
-msgstr "Crea nuova voce di piano"
-
-#: templates/finance/import_filters.html:84
-#: templates/finance/import_filters.html:87
-#: templates/finance/import_filters.html:102
-#: templates/finance/import_filters.html:104
-#: templates/finance/import_upload.html:73
-#: templates/finance/partials/import_mapping_pane.html:6
-#: templates/finance/import_filters.html:113
-#: templates/finance/import_filters.html:137
-#: templates/finance/import_filters.html:179
-#: templates/finance/import_review.html:35
-#, python-format
-msgid "Abbrechen"
-msgstr "Annulla"
-
-#: templates/finance/import_filters.html:180
-#: templates/finance/import_filters.html:192
-msgid "Kopiert!"
-msgstr "Copiato!"
-
-#: templates/finance/import_filters.html:270
-#: templates/finance/import_review.html:277
-#: templates/finance/import_filters.html:280
-msgid "Farbe (Standard: Grau)"
-msgstr "Colore (Standard: Grigio)"
-
-#: templates/finance/import_filters.html:281
-#: templates/finance/import_filters.html:286
-#: templates/finance/import_filters.html:304
-msgid "Neuer Plan-Eintrag"
-msgstr "Nuova voce di piano"
-
-#: templates/finance/import_filters.html:314
-#: templates/finance/import_filters.html:319
-msgid "Einnahme?"
-msgstr "Entrata?"
-
-#: templates/finance/import_filters.html:324
-msgid "Plan-Eintrag erstellen"
-msgstr "Crea voce di piano"
-
-#: templates/finance/import_processing.html:25
-msgid "Analyse fehlgeschlagen"
-msgstr "Analisi fallita"
-
-#: templates/finance/import_processing.html:42
-msgid "KI analysiert Daten..."
-msgstr "L'AI sta analizzando i dati..."
-
-#: templates/finance/import_processing.html:48
-msgid "Analyse fertig – Buchungen ansehen"
-msgstr "Analisi completata - Visualizza transazioni"
-
-#: templates/finance/import_processing.html:57
-#: templates/finance/import_review.html:27
-msgid "Abstimmung & Import"
-msgstr "Riconciliazione e importazione"
-
-#: templates/finance/import_review.html:32
-#: templates/finance/import_upload.html:17
-#: templates/finance/import_review.html:39
-#: templates/finance/import_review.html:41
-#: templates/finance/import_review.html:46
-msgid "Jetzt importieren"
-msgstr "Importa ora"
-
-#: templates/finance/import_review.html:57
-msgid "1. Offene Posten (Noch zuordnen)"
-msgstr "1. Posizioni aperte (Da assegnare)"
-
-#: templates/finance/import_review.html:70
-msgid "Suchen & Gruppieren (z.B. Aldi)..."
-msgstr "Cerca e raggruppa (es. Aldi)..."
-
-#: templates/finance/import_review.html:79
-#: templates/finance/import_review.html:91
-#: templates/finance/import_review.html:98
-msgid "Alle anzeigen"
-msgstr "Mostra tutto"
-
-#: templates/finance/import_review.html:287
-msgid "Farbe"
-msgstr "Colore"
-
-#: templates/finance/import_review.html:293
-msgid "Erstellen"
-msgstr "Crea"
-
-#: templates/finance/import_upload.html:12
-msgid "Bankbuchungen importieren"
-msgstr "Importa transazioni bancarie"
-
-#: templates/finance/import_upload.html:23
-msgid "Hinweise zum Import"
-msgstr "Note sull'importazione"
-
-#: templates/finance/import_upload.html:39
-msgid "Analyse starten"
-msgstr "Avvia analisi"
-
-#: templates/finance/import_upload.html:48
-#: templates/finance/import_upload.html:49
-#: templates/finance/import_upload.html:58
-msgid "Bisherige Importe"
-msgstr "Importazioni precedenti"
-
-#: templates/finance/import_upload.html:62
-#: templates/finance/import_upload.html:70
-#: templates/finance/partials/import_mapping_pane.html:7
-#: templates/finance/import_upload.html:71
-#: templates/finance/import_upload.html:72
-#: templates/finance/import_upload.html:84
-msgid "Angewendet"
-msgstr "Applicato"
-
-#: templates/finance/import_upload.html:88
-msgid "Offen"
-msgstr "Aperto"
-
-#: templates/finance/import_upload.html:95
-#: templates/finance/import_upload.html:101
-#: templates/finance/partials/import_filter_row.html:30
-#: templates/finance/partials/import_ready_row.html:82
-#: templates/finance/import_upload.html:117
-msgid "Cache & Wartung"
-msgstr "Cache e manutenzione"
-
-#: templates/finance/partials/dashboard_charts.html:21
-msgid "Inflation"
-msgstr "Inflazione"
-
-#: templates/finance/partials/dashboard_charts.html:21
-msgid "Salary"
-msgstr "Stipendio"
-
-#: templates/finance/partials/dashboard_charts.html:21
-msgid "Return Offset"
-msgstr "Offset rendimento"
-
-#: templates/finance/partials/dashboard_summary.html:53
-#: templates/finance/partials/dashboard_table_dates.html:137
-msgid "No upcoming important dates."
-msgstr "Nessuna data importante in arrivo."
-
-#: templates/finance/partials/dashboard_table_loan.html:52
-#: templates/finance/partials/dashboard_table_loan.html:59
-msgid "Transfer"
-msgstr "Trasferimento"
-
-#: templates/finance/partials/dashboard_table_loan.html:66
-#: templates/finance/partials/dashboard_table_loan.html:125
-msgid "Interest"
-msgstr "Interesse"
-
-#: templates/finance/partials/dashboard_table_loan.html:73
-msgid "Balance"
-msgstr "Saldo residuo totale"
-
-#: templates/finance/partials/dashboard_table_loan.html:80
-msgid "Installment"
-msgstr "Rata del prestito"
-
-#: templates/finance/partials/dashboard_table_loan.html:122
-msgid "Loans"
-msgstr "Prestiti"
-
-#: templates/finance/partials/dashboard_table_loan.html:129
-msgid "Total Debt"
-msgstr "Debito totale"
-
-#: templates/finance/partials/dashboard_table_simple.html:81
-msgid "Category/Date"
-msgstr "Categoria/Data"
-
-#: templates/finance/partials/dashboard_table_simple.html:88
-msgid "Period"
-msgstr "Periodo"
-
-#: templates/finance/partials/dashboard_table_simple.html:88
-msgid "Year"
-msgstr "Annuale"
-
-#: templates/finance/partials/dashboard_table_simple.html:124
-msgid "Teaser"
-msgstr "Azione"
-
-#: templates/finance/partials/dashboard_table_simple.html:148
-msgid "Total"
-msgstr "Totale"
-
-#: templates/finance/partials/import_filter_row.html:15
-#: templates/finance/partials/import_filter_row.html:26
-msgid "Bearbeiten"
-msgstr ""
-
-#: templates/finance/partials/import_filter_row.html:31
-#: templates/finance/partials/import_mapping_pane.html:8
-#: templates/finance/partials/import_mapping_pane.html:9
-#: templates/finance/partials/import_mapping_pane.html:10
-#: templates/finance/partials/import_mapping_pane.html:24
-#: templates/finance/partials/import_mapping_pane.html:37
-#, python-format
-msgid "Gefilterte Ansicht: %(count)s offene Buchungen."
-msgstr ""
-
-#: templates/finance/partials/import_mapping_pane.html:45
-#: templates/finance/partials/import_mapping_pane.html:52
-#: templates/finance/partials/import_mapping_pane.html:57
-#: templates/finance/partials/import_mapping_pane.html:71
-#: templates/finance/partials/import_ready_pane.html:5
-msgid "2. Vorschau: Import-Bereit (Zusammengefasst)"
-msgstr ""
-
-#: templates/finance/partials/import_ready_pane.html:13
-msgid "Zeitraum"
-msgstr ""
-
-#: templates/finance/partials/import_ready_pane.html:14
-msgid "Details / Notiz"
-msgstr ""
-
-#: templates/finance/partials/import_ready_pane.html:15
-msgid "Summe"
-msgstr ""
-
-#: templates/finance/partials/import_ready_pane.html:16
-msgid "Anzahl"
-msgstr ""
-
-#: templates/finance/partials/import_ready_pane.html:29
-#: templates/finance/partials/import_ready_pane.html:36
-msgid "GESAMTSUMME:"
-msgstr ""
-
-#: templates/finance/partials/import_ready_row.html:24
-#: templates/finance/partials/import_ready_row.html:25
-msgid "Plan-Konflikt"
-msgstr ""
-
-#: templates/finance/partials/import_ready_row.html:34
-#: templates/finance/partials/import_ready_row.html:39
-#: templates/finance/partials/import_row.html:46
-msgid "Plan-Abweichung!"
-msgstr ""
-
-#: templates/finance/partials/import_ready_row.html:39
-#: templates/finance/partials/import_row.html:46
-msgid "Geplant:"
-msgstr ""
-
-#: templates/finance/partials/import_ready_row.html:43
-#: templates/finance/partials/import_row.html:50
-msgid "Entspricht Plan"
-msgstr ""
-
-#: templates/finance/partials/import_ready_row.html:69
-#: templates/finance/partials/import_ready_row.html:81
-msgid "Diesen zusammengefassten Posten wirklich verwerten?"
-msgstr ""
-
-#: templates/finance/partials/import_row.html:12
-msgid "Ignorieren"
-msgstr ""
-
-#: templates/finance/partials/import_row.html:31
-msgid "KI-Vertrauen"
-msgstr ""
-
-#: templates/finance/partials/import_row.html:36
-#: templates/finance/partials/import_row.html:69
-#: templates/finance/partials/import_row.html:82
-msgid "Zu Ausgabe machen"
-msgstr ""
-
-#: templates/finance/partials/import_row.html:82
-msgid "Zu Einnahme machen"
-msgstr ""
-
-#: templates/finance/partials/import_row.html:91
-msgid "Sachwert (Physical Asset)"
-msgstr "Valore dei beni fisici (%)"
-
-msgid "Immobilie (Real Estate)"
-msgstr "Immobili"
-
-msgid "Theme"
-msgstr "Design"
-
-msgid "Themes"
-msgstr "Designs"
-
-msgid "Total Pensions"
-msgstr "Pensioni totali"
-
-msgid "One-Time Events"
-msgstr "Eventi una tantum"
-
-msgid "Expenses"
-msgstr "Spese"
-
-msgid "Net Savings"
-msgstr "Risparmio netto"
-
-msgid "Nominal Value"
-msgstr "Valore nominale"
-
-msgid "Real Value (Purchasing Power)"
-msgstr "Valore reale (Potere d'acquisto)"
-
-msgid "Purchasing Power Loss"
-msgstr "Perdita di potere d'acquisto"
-
-msgid "Uncategorized"
-msgstr "Senza categoria"
-
-msgid "Profile"
-msgstr "Profilo"
-
-msgid "How can we help you?"
-msgstr "Come possiamo aiutarvi?"
-
-msgid " Find answers and tips to get the most out of your financial planning."
-msgstr ""
-" Trova risposte e consigli per ottenere il massimo dalla tua pianificazione "
-"finanziaria."
-
-msgid "Quick Start"
-msgstr "Avvio rapido"
-
-msgid "Personal Dashboard"
-msgstr "Dashboard personale"
-
-msgid "Calculations"
-msgstr "Simulazione"
-
-msgid "Frequently Asked Questions"
-msgstr "Domande frequenti"
-
-msgid "How do I add a new recurring expense?"
-msgstr "Come posso aggiungere una nuova spesa ricorrente?"
-
-msgid "What is the \"Inflation Monitor\"?"
-msgstr "Cos'è il \"Monitor dell'inflazione\"?"
-
-msgid "Quick Start Guide"
-msgstr "Guida introduttiva"
-
-msgid "Go to your Profile and set your default currency and inflation rate."
-msgstr ""
-" Vai al tuo profilo e imposta la tua valuta e il tasso di inflazione "
-"predefiniti."
-
-msgid "Add your current Assets (bank accounts, investments, real estate)."
-msgstr " Aggiungi i tuoi beni attuali (conti bancari, investimenti, immobili)."
-
-msgid "Enter your regular Income and Expenses in the Cash Flow section."
-msgstr " Inserisci le tue entrate e uscite regolari nella sezione Cash Flow."
-
-msgid "Check the Dashboard to see your 30-year financial forecast!"
-msgstr ""
-" Controlla la dashboard per vedere le tue previsioni finanziarie a 30 anni!"
-
-msgid "Dashboard Customization"
-msgstr "Personalizzazione della dashboard"
-
-msgid "Inflation Adjustment"
-msgstr "Adeguamento all'inflazione"
-
-#, python-format
-msgid "Inv. Return Offset (%%)"
-msgstr "Offset rendimento (%%)"
-
-msgid "Table Styling"
-msgstr "Stile della tabella"
-
-msgid "Header Background"
-msgstr "Sfondo dell'intestazione"
-
-msgid "Header Text Color"
-msgstr "Colore del testo dell'intestazione"
-
-msgid "Body Background"
-msgstr "Sfondo del corpo della tabella"
-
-msgid "Body Text Color"
-msgstr "Colore del testo del corpo della tabella"
-
-msgid "Header Background & Text"
-msgstr "Sfondo e testo dell'intestazione"
-
-msgid "Panel Background & Text"
-msgstr "Sfondo e testo del pannello"
-
-msgid "Group Sum"
-msgstr "Somma di gruppo"
-
-msgid "No items found"
-msgstr "Nessun elemento trovato"
-
-msgid "Syndication"
-msgstr "Simulation"
-
-msgid "Duration"
-msgstr "Durata"
-
-msgid "Enter a valid date."
-msgstr "Inserire una data valida."
-
-msgid "Order"
-msgstr "Ordine"
-
-msgid "Currently"
-msgstr "Attualmente"
-
-msgid "Yes"
-msgstr "Ja"
-
-msgid "No"
-msgstr "Nein"
-
-msgid "Mon"
-msgstr "Mes."
-
-msgid "Glossary & Charts"
-msgstr "Glossario e grafici"
-
-msgid "Glossary of Dashboard Terms & Charts"
-msgstr "Glossario dei termini e dei grafici della dashboard"
-
-msgid "Summary Widgets"
-msgstr "Widget di riepilogo"
-
-msgid "Your total active regular outgoing cash flow at the selected date."
-msgstr ""
-"Il tuo flusso di cassa in uscita regolare attivo totale alla data "
-"selezionata."
-
-msgid "Interactive Charts"
-msgstr "Grafici interattivi"
-
-msgid "Net Worth Development"
-msgstr "Sviluppo del patrimonio netto"
-
-msgid "Cash Flow Forecast"
-msgstr "Previsione del flusso di cassa"
-
-msgid "Wealth Breakdown"
-msgstr "Scomposizione del patrimonio"
-
-msgid "Income vs Expenses"
-msgstr "Entrate vs Uscite"
-
-msgid "Category Breakdown"
-msgstr "Scomposizione per categoria"
-
-msgid "Event Impact"
-msgstr "Impatto dell'evento"
-
-msgid "Liquid Assets"
-msgstr "Attività liquide e investimenti"
-
-msgid "Accumulated Cash"
-msgstr "Contanti accumulati"
-
-msgid "Kreditrate"
-msgstr "Rata del prestito"
-
-msgid "Sum Interest"
-msgstr "Costi degli interessi (previsti)"
-
-msgid "Total Interest"
-msgstr "Interessi totali"
-
-msgid "Real Net Worth"
-msgstr "Patrimonio netto reale"
-
-msgid "Nominal Net Worth"
-msgstr "Patrimonio netto nominale"
-
-msgid "Total Combined Assets"
-msgstr "Patrimonio totale"
-
-msgid "Salary Increase (%)"
-msgstr "Aumento salariale (%)"
-
-msgid "Expert Knowledge Base"
-msgstr "Base di conoscenza esperta"
-
-msgid "Net Worth (Nominal)"
-msgstr "Patrimonio netto (Nominale)"
-
-msgid "Net Worth (Real)"
-msgstr "Patrimonio netto (Reale)"
-
-msgid "Total Assets (Real)"
-msgstr "Patrimonio totale (Reale)"
-
-msgid "Real Estate (Nominal)"
-msgstr "Immobili (Nominale)"
-
-msgid "Real Estate (Real)"
-msgstr "Immobili (Reale)"
-
-msgid "Pension Capital (Nominal)"
-msgstr "Capitale pensionistico (Nominale)"
-
-msgid "Pension Capital (Real)"
-msgstr "Capitale pensionistico (Reale)"
-
-msgid "Liquid Assets (Nominal)"
-msgstr "Liquidità (Nominale)"
-
-msgid "Liquid Assets (Real)"
-msgstr "Liquidità (Reale)"
-
-msgid "Physical Assets (Nominal)"
-msgstr "Beni materiali (Nominale)"
-
-msgid "Physical Assets (Real)"
-msgstr "Beni materiali (Reale)"
-
-msgid "Historical Data"
-msgstr "Dati storici"
-
-msgid "Asset/Object"
-msgstr "Attività / Oggetto"
-
-msgid "Account / Asset"
-msgstr "Conto / Attività"
-
-msgid "Real Estate Trend"
-msgstr "Andamento immobili"
-
-msgid "Physical Assets Trend"
-msgstr "Andamento beni materiali"
-
-msgid "Liquidity & Pension"
-msgstr "Liquidità e pensione"
-
-msgid "Sim. Start Date"
-msgstr "Data inizio sim."
-
-msgid "The average annual increase in your gross salary until retirement."
-msgstr "L'aumento medio annuo dello stipendio lordo fino al pensionamento."
-
-msgid "WIDGET_DESC_EVENT_TABLE"
-msgstr "Elenco cronologico degli eventi finanziari una tantum configurati. <br><br>Modifica qui: <a href=\"/admin/finance/onetimeevent/\" target=\"_blank\" class=\"alert-link\">Eventi una tantum</a>."
-
-msgid "CHART_DESC_LOAN_EVOLUTION"
-msgstr "Visualizza la riduzione del tuo debito nel tempo man mano che ripaghi i tuoi prestiti. <br><br>Gestisci in: <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Prestiti</a>."
-
-msgid "CHART_DESC_REAL_ESTATE"
-msgstr "Mostra l'evoluzione del valore delle tue proprietà immobiliari nel tempo. <br><br>Gestisci in: <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Immobili</a>."
-
-msgid "CHART_DESC_PHYSICAL_ASSETS"
-msgstr "Visualizza la cronologia del valore dei tuoi asset fisici come oro o veicoli. <br><br>Gestisci in: <a href=\"/admin/finance/physicalasset/\" target=\"_blank\" class=\"alert-link\">Asset fisici</a>."
-
-msgid "CHART_DESC_LIQUID_PENSION"
-msgstr "Confronta la tua liquidità/investimenti disponibili con il capitale pensione accumulato. <br><br>Fonti: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Asset</a> e <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensioni</a>."
-
-msgid "SUMMARY_DESC_ASSETS"
-msgstr "Capitale liquido totale (conti, azioni, contanti) alla data scelta. <br><br>Gestisci in: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Asset</a>."
-
-msgid "SUMMARY_DESC_INCOME"
-msgstr "Reddito netto mensile totale (stipendio, affitto, ecc.). <br><br>Gestisci in: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Flussi di entrate</a>."
-
-msgid "SUMMARY_DESC_EXPENSES"
-msgstr "Spese mensili totali, inclusa l'inflazione simulata. <br><br>Gestisci in: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Flussi di uscite</a>."
-
-msgid "SUMMARY_DESC_PENSION"
-msgstr "Valore attuale o valore di riscatto di tutti i tuoi diritti pensionistici. <br><br>Gestisci in: <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensioni</a>."
-
-msgid "SUMMARY_DESC_TARGET_PENSION"
-msgstr ""
-"Somma delle pensioni mensili che ti aspetti nominalmente (senza inflazione) "
-"in base ai tuoi contratti. Il tuo obiettivo."
-
-msgid "SUMMARY_DESC_CURRENT_PENSION"
-msgstr ""
-"La pensione mensile che ricevi effettivamente secondo la simulazione alla "
-"data di riferimento (corretta per l'inflazione)."
-
-msgid "SUMMARY_DESC_PHYSICAL_ASSETS"
-msgstr "Valore totale dei tuoi asset fisici come oro o veicoli. <br><br>Gestisci in: <a href=\"/admin/finance/physicalasset/\" target=\"_blank\" class=\"alert-link\">Asset fisici</a>."
-
-msgid "SUMMARY_DESC_REAL_ESTATE"
-msgstr "Valore di mercato dei tuoi immobili alla data scelta. <br><br>Gestisci in: <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Immobili</a>."
-
-msgid "SUMMARY_DESC_TOTAL_WEALTH"
-msgstr ""
-"Il tuo patrimonio netto: somma di tutti i valori (liquidi, pensioni, "
-"immobili, beni materiali) meno tutti i prestiti."
-
-msgid "SUMMARY_DESC_DEBTS"
-msgstr "Il tuo carico debitorio totale (saldo rimanente) alla data scelta. <br><br>Gestisci in: <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Prestiti</a>."
-
-msgid "Follow System Night Mode Settings"
-msgstr "Segui le impostazioni della modalità notte del sistema"
-
-msgid "File"
-msgstr "File"
-
-msgid "Action"
-msgstr "Azione"
-
-msgid "Amount (€)"
-msgstr "Importo (€)"
-
-msgid "Search Terms"
-msgstr "Termini di ricerca"
-
-msgid "Transaction Text"
-msgstr "Testo della transazione"
-
-msgid "Assign Category"
-msgstr "Assegna categoria"
-
-msgid "Uploading file..."
-msgstr "Caricamento file..."
-
-msgid "Please wait, the data is being transferred to the server."
-msgstr "Attendere prego, i dati vengono trasferiti al server."
-
-msgid "Delete"
-msgstr "Elimina"
-
-msgid "Edit"
-msgstr "Modifica"
-
-msgid "Import batch deleted."
-msgstr "Batch di importazione eliminato."
-
-msgid "Automatically categorized by AI"
-msgstr "Categorizzato automaticamente dall'AI"
-
-msgid "Learned from your memory"
-msgstr "Appreso dalla tua memoria"
-
-msgid "Duplicate selection & increment date"
-msgstr "Duplica selezione e incrementa data"
-
-msgid "First Name"
-msgstr "Nome"
-
-msgid "Last Name"
-msgstr "Cognome"
-
-msgid "Display Name"
-msgstr "Nome visualizzato"
-
-msgid "Entry Date"
-msgstr "Data inserimento"
-
-msgid "Label"
-msgstr "Etichetta"
-
-msgid "Status"
-msgstr "Stato"
-
-msgid "Target Name"
-msgstr "Nome di destinazione"
-
-msgid "Really delete filter?"
-msgstr "Eliminare davvero il filtro?"
-
-msgid "Filter added successfully."
-msgstr "Filtro aggiunto con successo."
-
-msgid "Filter updated successfully."
-msgstr "Filtro aggiornato con successo."
-
-msgid "Filter deleted."
-msgstr "Filtro eliminato."
-
-msgid "Category / Source"
-msgstr "Categoria / Fonte"
-
-msgid "Group by Name"
-msgstr "Raggruppa per nome"
-
-msgid "Group by Category"
-msgstr "Raggruppa per categoria"
-
-msgid "Group by Frequency"
-msgstr "Raggruppa per frequenza"
-
-msgid "Reset Filters"
-msgstr "Reimposta filtri"
-
-msgid "Reset all search, sorting and grouping settings"
-msgstr "Reimposta tutte le impostazioni di ricerca, ordinamento e raggruppamento"
-
-msgid "Grouped by"
-msgstr "Raggruppato per"
-
-msgid "Type (Income/Expense)"
-msgstr "Tipo (Entrata/Uscita)"
-
-msgid "Auto-linked"
-msgstr "Collegato"
-
-msgid "Income & Expenses"
-msgstr "Entrate e Uscite"
-
-msgid "Overview of all cash flows (manual entries, pensions, rental income, asset withdrawals, and loan payments)."
-msgstr "Panoramica di tutti i flussi di cassa (inserimenti manuali, pensioni, affitti, prelievi e prestiti)."
-
-msgid "Select Manual Entries to Adjust"
-msgstr "Seleziona voci manuali da regolare"
-
-msgid "Select active manual cash flow entries to adjust for the new year. Original records will automatically receive an end date (e.g. 31.12.), and new copied records will start on your chosen date."
-msgstr "Seleziona le voci manuali attive da regolare per il nuovo anno. I record originali riceveranno una data di fine e le copie inizieranno alla data scelta."
-
-msgid "Edit Cash Flow"
-msgstr "Modifica flusso di cassa"
-
-msgid "New Cash Flow"
-msgstr "Nuovo flusso di cassa"
-
-msgid "Entry Type"
-msgstr "Tipo di voce"
-
-msgid "Amount (EUR)"
-msgstr "Importo (EUR)"
-
-msgid "-- Select Category --"
-msgstr "-- Seleziona categoria --"
-
-msgid "End Date (Optional)"
-msgstr "Data di fine (Opzionale)"
-
-msgid "e.g. Salary, Rent, Netflix"
-msgstr "es. Stipendio, Affitto, Netflix"
-
-msgid "Optional notes..."
-msgstr "Note opzionali..."
-
-msgid "Save Entry"
-msgstr "Salva voce"
-
-msgid "New Start Date"
-msgstr "Nuova data di inizio"
-
-msgid "Previous records will automatically be ended on"
-msgstr "I record precedenti termineranno automaticamente il"
-
-msgid "Percentage Adjustment (Optional)"
-msgstr "Regolazione percentuale (Opzionale)"
-
-msgid "e.g. +2.5 for salary raise or inflation adjustment."
-msgstr "es. +2.5 per aumento stipendio o inflazione."
-
-msgid "Deselect All"
-msgstr "Deseleziona tutto"
-
-msgid "Select All"
-msgstr "Seleziona tutto"
-
-msgid "Current Amount"
-msgstr "Importo attuale"
-
-msgid "Apply Adjustment"
-msgstr "Applica regolazione"
-
-msgid "Indexed to Inflation"
-msgstr "Indicizzato all'inflazione"
-
-msgid "Cancel"
-msgstr "Annulla"
-
-msgid "Development & AI-Assistance"
-msgstr "Sviluppo e assistenza IA"
-
-msgid "Created via Vibe Coding using Google Antigravity. Simulations and calculations serve informational purposes only and do not constitute financial advice."
-msgstr "Creato tramite Vibe Coding utilizzando Google Antigravity. Le simulazioni e i calcoli hanno scopo puramente informativo e non costituiscono consulenza finanziaria."
-
-msgid "Life Stage: Retirement"
-msgstr "Fase della vita: Pensionamento"
-
-msgid "Life Stage: Transition"
-msgstr "Fase della vita: Transizione"
-
-msgid "Life Stage: Accumulation & Growth"
-msgstr "Fase della vita: Accumulo e crescita"
-
-msgid "years"
-msgstr "anni"
-
-msgid "New Pension Plan"
-msgstr "Nuovo piano pensionistico"
-
-msgid "Statutory Pension (Current)"
-msgstr "Pensione pubblica (Attuale)"
-
-msgid "Statutory Pension (Net)"
-msgstr "Pensione pubblica (Netta)"
-
-msgid "Statutory Contracts"
-msgstr "Contratti pubblici"
-
-msgid "Private Contracts (Net Payout)"
-msgstr "Contratti privati (Erogazione netta)"
-
-msgid "Actual currently flowing pension payout"
-msgstr "Erogazione pensionistica effettivamente percepita oggi"
-
-msgid "All Contracts (Net Pension & Start)"
-msgstr "Tutti i contratti (Pensione netta & inizio)"
-
-msgid "Retirement Coverage (Current)"
-msgstr "Copertura pensionistica (Attuale)"
-
-msgid "Retirement Gap (Current)"
-msgstr "Divario pensionistico (Attuale)"
-
-msgid "Pension Surplus"
-msgstr "Surplus pensionistico"
-
-msgid "Pension Gap in Retirement"
-msgstr "Divario pensionistico in vecchiaia"
-
-msgid "Current shortfall compared to target pension"
-msgstr "Disavanzo attuale rispetto alla pensione target"
-
-msgid "Target payout reached in retirement!"
-msgstr "Erogazione target raggiunta in pensione!"
-
-msgid "Gap to target pension in retirement"
-msgstr "Divario rispetto alla pensione target"
-
-msgid "Pension flowing today"
-msgstr "Pensione erogata oggi"
-
-msgid "Free surplus today"
-msgstr "Surplus disponibile oggi"
-
-msgid "Target Pension (Today's purchasing power)"
-msgstr "Pensione target (Potere d'acquisto attuale)"
-
-msgid "Projected Target Pension ("
-msgstr "Pensione target proiettata ("
-
-msgid "Projected Net Pension"
-msgstr "Pensione netta proiettata"
-
-msgid "Update Pension Plan & Annual Statement"
-msgstr "Aggiorna piano pensionistico ed estratto conto annuale"
-
-msgid "Enter new figures from your annual statements (record date) or contract amendments here."
-msgstr "Inserisci qui le nuove cifre dai tuoi estratti conto annuali o modifiche contrattuali."
-
-msgid "Information from the official statutory pension statement (DRV)"
-msgstr "Informazioni dalla comunicazione ufficiale della previdenza pubblica"
-
-msgid "Disability Pension (€/mo. net)"
-msgstr "Pensione di inabilità (€/mese netto)"
-
-msgid "Target net pension for this individual contract"
-msgstr "Pensione netta target per questo singolo contratto"
-
-msgid "Previous Record Dates for this Contract"
-msgstr "Date di riferimento precedenti per questo contratto"
-
-msgid "Record Date"
-msgstr "Data di riferimento"
-
-msgid "Disability Pension (€)"
-msgstr "Pensione di inabilità (€)"
-
-msgid "Capital (€)"
-msgstr "Capitale (€)"
-
-msgid "Really delete this record date?"
-msgstr "Vuoi davvero eliminare questa data di riferimento?"
-
-msgid "No historical record dates captured yet."
-msgstr "Nessuna data di riferimento storica ancora registrata."
-
-msgid "Forecast Timeline (Monthly Net Payouts)"
-msgstr "Cronologia previsionale (Erogazioni nette mensili)"
-
-msgid "Where does the data come from?"
-msgstr "Da dove provengono i dati?"
-
-msgid "Payout figures are based on your recorded pension contracts in the"
-msgstr "Le cifre di erogazione si basano sui contratti pensionistici registrati nella"
-
-msgid "Active Pension Contracts Table"
-msgstr "Tabella contratti pensionistici attivi"
-
-msgid "How is it calculated?"
-msgstr "Come viene calcolato?"
-
-msgid "Sums up all monthly net payouts of contracts whose retirement age or payout start date is reached in the respective year."
-msgstr "Somma tutte le erogazioni nette mensili dei contratti la cui età pensionabile o data di inizio erogazione viene raggiunta nel rispettivo anno."
-
-msgid "Adjustment Rate / Dynamics"
-msgstr "Tasso di adeguamento / Dinamica"
-
-msgid "If 'Indexed (Inflation Adjustment)' is activated, payouts increase annually by the configured pension adjustment rate upon retirement."
-msgstr "Se 'Indicizzato (Adeguamento all'inflazione)' è attivato, le erogazioni aumentano annualmente del tasso di adeguamento configurato a partire dal pensionamento."
-
-msgid "Target Net Pension (Today's Purchasing Power)"
-msgstr "Pensione netta target (Potere d'acquisto attuale)"
-
-msgid "Represents your desired amount (from individual contracts or your profile settings)."
-msgstr "Rappresenta l'importo desiderato (dai singoli contratti o dalle impostazioni del profilo)."
-
-msgid "Target Net Pension (Inflation-adjusted)"
-msgstr "Pensione netta target (Adeguata all'inflazione)"
-
-msgid "Projects your desired amount into the future using the annual inflation rate stored in your profile (e.g. 2.0%) to show the real purchasing power gap."
-msgstr "Proietta l'importo desiderato nel futuro utilizzando il tasso di inflazione annuale memorizzato nel profilo (es. 2,0%) per mostrare l'effettivo divario di potere d'acquisto."
-
-msgid "Capital & Pension Points Progression"
-msgstr "Evoluzione di capitale e punti pensione"
-
-msgid "The curves combine historical snapshots (recorded via 'Record Historical Date') with future projections from your"
-msgstr "Le curve combinano istantanee storiche con proiezioni future dei tuoi"
-
-msgid "active contracts"
-msgstr "contratti attivi"
-
-msgid "Calculation & Logic"
-msgstr "Calcolo & logica"
-
-msgid "Private Pension Capital"
-msgstr "Capitale di previdenza privata"
-
-msgid "Accumulates monthly savings contributions until contributions end. Lump-sum payouts remain in total wealth."
-msgstr "Accumula i contributi di risparmio mensili fino alla fine dei versamenti. Le erogazioni forfettarie restano nel patrimonio totale."
-
-msgid "Statutory Pension Points"
-msgstr "Punti di pensione pubblica"
-
-msgid "Each statutory pension contract is mapped individually with its earnings points and annual increases."
-msgstr "Ogni contratto di pensione pubblica viene mappato singolarmente con i relativi punti pensione e incrementi annuali."
-
-msgid "Pension Components Breakdown"
-msgstr "Ripartizione dei componenti pensionistici"
-
-msgid "Shows the percentage share of each individual contract in your accumulated monthly net pension entitlements on the retirement date."
-msgstr "Mostra la percentuale di ciascun singolo contratto rispetto ai diritti pensionistici netti mensili accumulati alla data di pensionamento."
-
-msgid "Directly linked to your"
-msgstr "Direttamente collegato ai tuoi"
-
-msgid "pension contracts"
-msgstr "contratti pensionistici"
-
-msgid "Active Pension Contracts & Entitlements"
-msgstr "Contratti pensionistici attivi e diritti"
-
-msgid "Pension Components Management"
-msgstr "Gestione dei componenti pensionistici"
-
-msgid "All your statutory and private pension contracts are managed here. Each entry forms the foundation for calculations across all charts above."
-msgstr "Tutti i tuoi contratti di previdenza pubblica e privata sono gestiti qui. Ogni voce costituisce la base per i calcoli di tutti i grafici sopra."
-
-msgid "Statutory Pension"
-msgstr "Pensione pubblica"
-
-msgid "Calculated from earnings points × current pension value minus health & long-term care insurance contributions (~11.5%)."
-msgstr "Calcolato dai punti pensione × valore attuale della pensione meno contributi per assicurazione sanitaria e assistenza (~11,5%)."
-
-msgid "Contains capital value, monthly savings rate, and expected payouts."
-msgstr "Contiene valore del capitale, tasso di risparmio mensile ed erogazioni previste."
-
-msgid "Retirement Planning"
-msgstr "Pianificazione pensionistica"
-
-msgid "Hide older years"
-msgstr "Nascondi anni precedenti"
-
-msgid "Older"
-msgstr "Precedente"
-
-msgid "open"
-msgstr "aperto"
-
-msgid "Savings contribution"
-msgstr "Quota di risparmio"
-
-msgid "Pension & Provision"
-msgstr "Pensione e previdenza"
-
-msgid "Pension model"
-msgstr "Modello pensione"
-
-msgid "Pension (Contribution)"
-msgstr "Pensione (Contributo)"
-
-msgid "Pension payout"
-msgstr "Erogazione pensione"
-
-msgid "Pension (Payout)"
-msgstr "Pensione (Erogazione)"
-
-msgid "Rental income"
-msgstr "Canone di locazione"
-
-msgid "Maintenance"
-msgstr "Manutenzione"
-
-msgid "Real estate model"
-msgstr "Modello immobiliare"
-
-msgid "Real Estate (Rent)"
-msgstr "Immobile (Affitto)"
-
-msgid "Real Estate (Costs)"
-msgstr "Immobile (Costi)"
-
-msgid "Asset withdrawal"
-msgstr "Prelievo patrimoniale"
-
-msgid "Withdrawal model"
-msgstr "Modello prelievo"
-
-msgid "Storage costs"
-msgstr "Costi di deposito"
-
-msgid "Physical asset model"
-msgstr "Modello bene materiale"
-
-msgid "Physical Asset (Costs)"
-msgstr "Bene materiale (Costi)"
-
-msgid "Loan installment"
-msgstr "Rata del prestito"
-
-msgid "Loan model"
-msgstr "Modello prestito"
-
-msgid "from"
-msgstr "da"
-
-msgid "until"
-msgstr "fino a"
-
-msgid "Partner Data (Person 2)"
-msgstr "Dati del partner (Persona 2)"
-
-msgid "Partner Birth Date"
-msgstr "Data di nascita del partner"
-
-msgid "Partner Retirement Age"
-msgstr "Età pensionabile del partner"
-
-msgid "Goals & Simulation"
-msgstr "Obiettivi e simulazione"
-
-msgid "Total Target Net Pension in Retirement (€/mo.)"
-msgstr "Pensione netta target complessiva in pensione (€/mese)"
-
-msgid "year"
-msgstr "anno"
-
-msgid "Net Monthly Surplus"
-msgstr "Surplus netto mensile"
-
-msgid "Search by name, category, note..."
-msgstr "Cerca per nome, categoria, nota..."
-
-msgid "All Categories"
-msgstr "Tutte le categorie"
-
-msgid "Current"
-msgstr "Attuale"
-
-msgid "All Years"
-msgstr "Tutti gli anni"
-
-msgid "Partner Name"
-msgstr "Nome del partner"
-
-msgid "month net"
-msgstr "mese netto"
-
-msgid "Current Net Income"
-msgstr "Entrate nette attuali"
-
-msgid "Current income covers your goal!"
-msgstr "Il reddito attuale copre il tuo obiettivo!"
-
-msgid "Monthly expenses today"
-msgstr "Spese mensili oggi"
-
-msgid "Expenses today"
-msgstr "Spese oggi"
-
-msgid "Projected expenses ("
-msgstr "Spese proiettate ("
-
-msgid "% inflation)"
-msgstr "% infl.)"
-
-msgid "Record Dates"
-msgstr "Date di riferimento"
-
-msgid "Point Value (€)"
-msgstr "Valore del punto (€)"
-
-msgid "Net (€)"
-msgstr "Netto (€)"
-
-msgid "Note"
-msgstr "Nota"
-
-msgid "Edit directly in table"
-msgstr "Modifica direttamente nella tabella"
-
-msgid "Monthly Payout Projection Timeline"
-msgstr "Cronologia di proiezione delle erogazioni mensili"
-
-msgid "Capital & Pension Points Development"
-msgstr "Evoluzione del capitale e dei punti pensione"
-
-msgid "Pension Portfolio Breakdown (Individual Contracts)"
-msgstr "Ripartizione del portafoglio pensionistico (Singoli contratti)"
-
-msgid "Projected Monthly Net Payout"
-msgstr "Erogazione netta mensile prevista"
-
-msgid "Target Payout (Today's Purchasing Power)"
-msgstr "Erogazione target (Potere d'acquisto odierno)"
-
-msgid "Target Payout (Inflation Adjusted)"
-msgstr "Erogazione target (Adeguata all'inflazione)"
-
-msgid "Monthly Expenses (Inflation Adjusted)"
-msgstr "Spese mensili (Adeguate all'inflazione)"
-
-msgid "Retirement"
-msgstr "Pensione"
-
-msgid "Private Capital Value"
-msgstr "Valore del capitale privato"
-
-msgid "Breakdown by Contract"
-msgstr "Ripartizione per contratto"
-
-msgid "Active Pension Contracts & Provisions"
-msgstr "Contratti e diritti previdenziali attivi"
-
-msgid "Provider / Name"
-msgstr "Fornitore / Nome"
-
-msgid "Capital Value"
-msgstr "Valore del capitale"
-
-msgid "Pension Points"
-msgstr "Punti pensione"
-
-msgid "Point Value"
-msgstr "Valore del punto"
-
-msgid "Gross Payout"
-msgstr "Versamento lordo"
-
-msgid "Net Payout"
-msgstr "Versamento netto"
-
-msgid "Actions"
-msgstr "Azioni"
-
-msgid "Disability Pension Net (€/month)"
-msgstr "Pensione di inabilità netta (€/mese)"
-
-msgid "Full disability monthly net payout from statutory pension statement"
-msgstr "Erogazione netta mensile per inabilità totale dall'estratto conto previdenziale"
-
-msgid "Deduction percentage for health & nursing care insurance (~11.5%)"
-msgstr "Percentuale di detrazione per assicurazione sanitaria e assistenza (~11,5%)"
-
-msgid "Pension in case of full reduction in earning capacity ('Wären Sie heute voll erwerbsgemindert...')"
-msgstr "Pensione in caso di totale inabilità lavorativa"
-
-msgid "Projected regular old-age pension ('Sollten bis zum Rentenbeginn Beiträge gezahlt werden...')"
-msgstr "Pensione di vecchiaia ordinaria prevista"
-
-msgid "Capital & Contributions"
-msgstr "Capitale & Contributi"
-
-msgid "Statutory Pension (Points & Deductions)"
-msgstr "Pensione pubblica (Punti & Detrazioni)"
-
-msgid "Retirement Payout & Dates"
-msgstr "Erogazione & Date di pensionamento"
-
-msgid "Projected Net Monthly Pension (€)"
-msgstr "Pensione di vecchiaia netta prevista (€/mese)"
-
-msgid "Expected Monthly Payout (€)"
-msgstr "Erogazione mensile netta prevista (€)"
-
-msgid "Expected monthly net payout at retirement from this private/capital pension."
-msgstr "Erogazione mensile netta prevista al pensionamento da questa previdenza privata."
-
-msgid "Real Estate & Loans"
-msgstr "Immobili e Prestiti"
-
-msgid "New Loan"
-msgstr "Nuovo Prestito"
-
-msgid "New Property"
-msgstr "Nuova Proprietà"
-
-msgid "Record Prepayment"
-msgstr "Registra Rimborso Anticipato"
-
-msgid "Total Property Value"
-msgstr "Valore Totale degli Immobili"
-
-msgid "Total Remaining Debt"
-msgstr "Debito Residuo Totale"
-
-msgid "Net Equity"
-msgstr "Patrimonio Netto"
-
-msgid "Monthly Cashflow"
-msgstr "Flusso di Cassa Mensile"
-
-msgid "Real Estate Portfolio"
-msgstr "Portafoglio Immobiliare"
-
-msgid "Loans & Debts"
-msgstr "Prestiti e Debiti"
-
-msgid "Market Value"
-msgstr "Valore di Mercato"
-
-msgid "Amortization Schedule"
-msgstr "Piano di Ammortamento"
-
-msgid "Refinancing Stress Test"
-msgstr "Stress Test Rifinanziamento"
-
-msgid "Due Components (<= 5 Yrs)"
-msgstr "Componenti in Scadenza (<= 5 Anni)"
-
-msgid "No urgent components due."
-msgstr "Nessun componente urgente in scadenza."
-
-msgid "Coverage Details"
-msgstr "Dettagli Copertura"
-
-msgid "Saved Reserves"
-msgstr "Riserve Accumulate"
-
-msgid "Demand 5 Years"
-msgstr "Fabbisogno 5 Anni"
-
-msgid "Deductions by Property"
-msgstr "Deduzioni per Immobile"
-
-msgid "Tax Result by Property"
-msgstr "Risultato Fiscale per Immobile"
-
-msgid "Tax Estimation Basis"
-msgstr "Base di Stima Fiscale"
-
-msgid "Property"
-msgstr "Immobile"
-
-msgid "Transactions"
-msgstr "Movimenti"
-
-msgid "Portfolio"
-msgstr "Portafoglio"
-
-msgid "Tagmodus"
-msgstr "Modalità giorno"
-
-msgid "Nachtmodus"
-msgstr "Modalità notte"
-
-msgid "Tagmodus aktivieren"
-msgstr "Attiva modalità giorno"
-
-msgid "Nachtmodus aktivieren"
-msgstr "Attiva modalità notte"
-
-msgid "Simulation"
-msgstr "Simulazione"
-
-msgid "Update Simulation"
-msgstr "Aggiorna simulazione"
-
-msgid "Simulation Parameters"
-msgstr "Parametri di simulazione"
-
-msgid "Simulations & Calculators"
-msgstr "Simulazioni e calcolatori"
-
-msgid "Simulate What-If Prepayment"
-msgstr "Simula rimborso anticipato"
-
-msgid "What-If Prepayment Simulator"
-msgstr "Simulatore rimborso anticipato"
-
-msgid "Extra Prepayment"
-msgstr "Rimborso anticipato"
-
-msgid "One-time Prepayment (€)"
-msgstr "Rimborso una tantum (€)"
-
-msgid "Annual Prepayment (€ p.a.)"
-msgstr "Rimborso annuale (€ p.a.)"
-
-msgid "Annual Prepayment Limit (% p.a.)"
-msgstr "Limite rimborso anticipato (% p.a.)"
-
-msgid "Prepayment Date"
-msgstr "Data di rimborso"
-
-msgid "Prepayment contractually agreed"
-msgstr "Rimborso anticipato concordato"
-
-msgid "Calculate in real time how much interest and how many years of loan term you save with extra prepayments."
-msgstr "Calcola in tempo reale quanti interessi e quanti anni di mutuo risparmi con i rimborsi anticipati."
-
-msgid "Sicherungs-Häufigkeit"
-msgstr "Frequenza di backup"
-
-msgid "Sicherungs-Ordnerpfad"
-msgstr "Percorso cartella di backup"
-
-msgid "Letzte Sicherung"
-msgstr "Ultimo backup"
-
-msgid "Max. Sicherungen aufbewahren"
-msgstr "Numero max backup da conservare"
-
-msgid "Nie sichern (ich sichere bereits extern, z. B. am NAS)"
-msgstr "Mai (già salvato esternamente, es. NAS)"
-
-msgid "Täglich"
-msgstr "Giornaliero"
-
-msgid "Einmal pro Woche"
-msgstr "Settimanale"
-
-msgid "Einmal pro Monat"
-msgstr "Mensile"
-
-msgid "Datensicherung empfohlen!"
-msgstr "Backup consigliato!"
-
-msgid "Jetzt sichern (Download)"
-msgstr "Esegui backup (Scarica)"
-
-msgid "Einstellungen / NAS"
-msgstr "Impostazioni / NAS"
-
-msgid "7 Tage ausblenden"
-msgstr "Nascondi per 7 giorni"
-
-msgid "Datensicherung & Backup (Desktop & Server)"
-msgstr "Salvataggio e backup (Desktop e Server)"
-
-msgid "Sicherung jetzt als ZIP herunterladen"
-msgstr "Scarica backup ZIP ora"
-
-msgid "Jetzt in Sicherungsordner schreiben"
-msgstr "Salva ora nella cartella di backup"
-
-msgid "Total interest drops from"
-msgstr "Gli interessi totali scendono da"
-
-msgid "approx."
-msgstr "circa"
-
-msgid "Regular before:"
-msgstr "Regolare prima:"
-
-msgid "to"
-msgstr "a"
-
-msgid "Crypto & ETCs"
-msgstr "Cripto ed ETC"
-
-msgid "Precious Metals (ETC / Account)"
-msgstr "Metalli Preziosi (ETC / Conto)"
-
-msgid "Physical gold bars/coins, vehicles, art, watches & collectibles"
-msgstr "Lingotti/monete d’oro fisico, veicoli, arte, orologi e oggetti da collezione"
-
-msgid "Current Total Wealth"
-msgstr "Patrimonio Totale Attuale"
-
-msgid "Across all asset classes"
-msgstr "Su tutte le classi di attività"
-
-msgid "Total Performance"
-msgstr "Rendimento Totale"
-
-msgid "since first record"
-msgstr "dalla prima rilevazione"
-
-msgid "Best Performer"
-msgstr "Miglior Rendimento"
-
-msgid "No positions yet"
-msgstr "Nessuna posizione ancora"
-
-msgid "Largest Position"
-msgstr "Posizione Maggiore"
-
-msgid "Only one data point is available so far. Record historical key dates (snapshots) to visualize wealth growth over time."
-msgstr "È disponibile un solo punto dati finora. Registra le date storiche per visualizzare la crescita del patrimonio nel tempo."
-
-msgid "Record Key Date"
-msgstr "Registra Data Chiave"
-
-msgid "Current share by asset class"
-msgstr "Quota attuale per classe di attività"
-
-msgid "Position Performance Overview"
-msgstr "Panoramica Rendimento per Posizione"
-
-msgid "Position"
-msgstr "Posizione"
-
-msgid "Initial Value"
-msgstr "Valore Iniziale"
-
-msgid "Change"
-msgstr "Variazione"
-
-msgid "No snapshots yet"
-msgstr "Nessuna rilevazione ancora"
-
-msgid "No assets recorded yet."
-msgstr "Nessun asset ancora registrato."
+#: templates/core/profile.html:175
+msgid "Tab. Header BG"
+msgstr "Sfondo intestazione tabella"
+
+#: templates/core/profile.html:176
+msgid "Tab. Header Text"
+msgstr "Testo intestazione tabella"
 
 msgid "Tab: Verlauf & Performance"
 msgstr "Scheda: Andamento e Performance"
@@ -2759,146 +2370,375 @@ msgstr "Scheda: Andamento e Performance"
 msgid "Tab: Verlauf & Performance (KPI-Karten)"
 msgstr "Scheda: Andamento e Performance (Schede KPI)"
 
-msgid "Gesamtwert aktuell"
-msgstr "Patrimonio Totale Attuale"
+#: core/forms.py:101 core/forms.py:106
+msgid "Table Body BG"
+msgstr "Sfondo corpo tabella"
 
-msgid "Wertentwicklung"
-msgstr "Rendimento"
+#: core/models.py:80 core/models.py:81
+msgid "Table Body Background"
+msgstr "Sfondo corpo tabella"
 
-msgid "Best-Performer"
-msgstr "Miglior Rendimento"
+#: core/forms.py:111 core/models.py:82
+msgid "Table Body Text"
+msgstr "Testo corpo tabella"
 
-msgid "Größte Position"
-msgstr "Posizione Maggiore"
+#: core/forms.py:116
+msgid "Table Border"
+msgstr "Bordo tabella"
 
-msgid "Physische Sachwerte"
-msgstr "Beni Fisici"
+#: core/models.py:83
+msgid "Table Border Color"
+msgstr "Colore bordo tabella"
 
-msgid "Grundfarbe"
-msgstr "Colore di base"
+#: core/forms.py:91
+msgid "Table Header BG"
+msgstr "Sfondo intestazione tabella"
 
-msgid "Verlauf / Dualtone 2"
-msgstr "Gradiente / Dualtone 2"
+#: core/models.py:78
+msgid "Table Header Background"
+msgstr "Sfondo intestazione tabella"
 
-msgid "Design-Stimmung"
-msgstr "Stile di design"
+#: core/forms.py:96 core/models.py:79
+msgid "Table Header Text"
+msgstr "Testo intestazione tabella"
 
-msgid "Klassisch & Modern"
-msgstr "Classico & Moderno"
+msgid "Table Styling"
+msgstr "Stile della tabella"
 
-msgid "Modern (Ausgewogen)"
-msgstr "Moderno (Bilanciato)"
+msgid "Tagmodus"
+msgstr "Modalità giorno"
 
-msgid "Dualtone (2-Farben-Harmonie)"
-msgstr "Dualtone (Armonia a 2 colori)"
+msgid "Tagmodus aktivieren"
+msgstr "Attiva modalità giorno"
 
-msgid "Seriös (Business & Ruhig)"
-msgstr "Serio (Business & Calmo)"
+#: templates/finance/dashboard.html:62
+msgid "Target Date"
+msgstr "Data obiettivo"
 
-msgid "Dunkel (Dark UI)"
-msgstr "Scuro (Dark UI)"
+#: finance/views.py:140
+msgid "Target Monthly Pension"
+msgstr "Obiettivo pensione mensile"
 
-msgid "Polished Brutalism (Kontrast)"
-msgstr "Brutalismo raffinato (Contrasto)"
+msgid "Target Name"
+msgstr "Nome di destinazione"
+
+msgid "Target Net Pension (Inflation-adjusted)"
+msgstr "Pensione netta target (Adeguata all'inflazione)"
+
+msgid "Target Net Pension (Today's Purchasing Power)"
+msgstr "Pensione netta target (Potere d'acquisto attuale)"
+
+msgid "Target Payout (Inflation Adjusted)"
+msgstr "Erogazione target (Adeguata all'inflazione)"
+
+msgid "Target Payout (Today's Purchasing Power)"
+msgstr "Erogazione target (Potere d'acquisto odierno)"
+
+msgid "Target Pension (Today's purchasing power)"
+msgstr "Pensione target (Potere d'acquisto attuale)"
+
+msgid "Target net pension for this individual contract"
+msgstr "Pensione netta target per questo singolo contratto"
+
+msgid "Target payout reached in retirement!"
+msgstr "Erogazione target raggiunta in pensione!"
+
+msgid "Tax Estimation Basis"
+msgstr "Base di Stima Fiscale"
+
+msgid "Tax Result by Property"
+msgstr "Risultato Fiscale per Immobile"
+
+#: templates/finance/partials/dashboard_table_simple.html:124
+msgid "Teaser"
+msgstr "Azione"
+
+#: finance/models.py:64
+msgid "Teaser Interest Rate (%)"
+msgstr "Tasso di interesse promozionale (%)"
+
+#: finance/views.py:644
+msgid "Teaser Rate Expires"
+msgstr "Scadenza tasso promozionale"
+
+#: finance/models.py:65
+msgid "Teaser Rate Expiry Date"
+msgstr "Data di scadenza tasso promozionale"
+
+#: core/forms.py:81 core/models.py:74
+msgid "Text Color"
+msgstr "Colore del testo"
+
+#: templates/core/help.html:198
+msgid "The Design Philosophy"
+msgstr "La filosofia del design"
+
+msgid "The average annual increase in your gross salary until retirement."
+msgstr "L'aumento medio annuo dello stipendio lordo fino al pensionamento."
+
+msgid "The curves combine historical snapshots (recorded via 'Record Historical Date') with future projections from your"
+msgstr "Le curve combinano istantanee storiche con proiezioni future dei tuoi"
+
+msgid "Theme"
+msgstr "Design"
+
+msgid "Themes"
+msgstr "Designs"
+
+#: templates/base.html:336
+msgid "Toggle Night Mode"
+msgstr "Attiva/disattiva modalità notte"
+
+#: templates/finance/partials/dashboard_table_simple.html:148
+msgid "Total"
+msgstr "Totale"
+
+msgid "Total Assets (Real)"
+msgstr "Patrimonio totale (Reale)"
+
+msgid "Total Combined Assets"
+msgstr "Patrimonio totale"
+
+#: templates/finance/partials/dashboard_table_loan.html:129
+msgid "Total Debt"
+msgstr "Debito totale"
+
+#: finance/views.py:160
+msgid "Total Debts"
+msgstr "Debiti totali"
+
+msgid "Total Interest"
+msgstr "Interessi totali"
+
+msgid "Total Pensions"
+msgstr "Pensioni totali"
+
+msgid "Total Performance"
+msgstr "Rendimento Totale"
+
+msgid "Total Property Value"
+msgstr "Valore Totale degli Immobili"
+
+msgid "Total Remaining Debt"
+msgstr "Debito Residuo Totale"
+
+msgid "Total Target Net Pension in Retirement (€/mo.)"
+msgstr "Pensione netta target complessiva in pensione (€/mese)"
+
+#: finance/views.py:156
+msgid "Total Wealth"
+msgstr "Patrimonio totale"
+
+msgid "Total interest drops from"
+msgstr "Gli interessi totali scendono da"
+
+#: finance/models.py:150
+msgid "Transaction Signature"
+msgstr "Firma transazione"
+
+msgid "Transaction Text"
+msgstr "Testo della transazione"
+
+msgid "Transactions"
+msgstr "Movimenti"
+
+#: templates/finance/partials/dashboard_table_loan.html:52 templates/finance/partials/dashboard_table_loan.html:59
+msgid "Transfer"
+msgstr "Trasferimento"
 
 msgid "Trend & Ästhetik"
 msgstr "Trend & Estetica"
 
-msgid "Digital Wellness (Soft Pastell)"
-msgstr "Digital Wellness (Pastello tenue)"
+#: templates/core/profile.html:174
+msgid "Type"
+msgstr "Tipo"
 
-msgid "Eco-Futurism (Natur + Neon)"
-msgstr "Eco-Futurismo (Natura + Neon)"
+msgid "Type (Income/Expense)"
+msgstr "Tipo (Entrata/Uscita)"
 
-msgid "Moody & Rich Tones"
-msgstr "Toni ricchi e profondi"
+msgid "Täglich"
+msgstr "Giornaliero"
 
-msgid "Fancy (Pastell & Leuchtend)"
-msgstr "Fancy (Pastello & Brillante)"
+msgid "Uncategorized"
+msgstr "Senza categoria"
+
+msgid "Update Pension Plan & Annual Statement"
+msgstr "Aggiorna piano pensionistico ed estratto conto annuale"
+
+msgid "Update Simulation"
+msgstr "Aggiorna simulazione"
+
+msgid "Uploading file..."
+msgstr "Caricamento file..."
+
+#: core/models.py:87
+msgid "User Profile"
+msgstr "Profilo utente"
+
+#: core/models.py:88
+msgid "User Profiles"
+msgstr "Profili utente"
+
+#: templates/core/profile.html:51
+msgid "Username (Login)"
+msgstr "Nome utente (Login)"
+
+msgid "Verlauf / Dualtone 2"
+msgstr "Gradiente / Dualtone 2"
+
+#: templates/finance/dashboard.html:331
+msgid "Verstanden"
+msgstr "Capito"
 
 msgid "Vintage (Warm & Retro)"
 msgstr "Vintage (Caldo & Retrò)"
 
-msgid "Extrem & Puristisch"
-msgstr "Estremo & Purista"
+#: templates/finance/dashboard.html:191 templates/finance/dashboard.html:222
+msgid "Visible"
+msgstr "Visibile"
 
-msgid "Knallbunt (Lebhaft)"
-msgstr "Vivace (Colorato)"
+msgid "WIDGET_DESC_ASSET_TABLE"
+msgstr "Inventario dei tuoi conti e depositi che mostra il saldo simulato, incluso l'effetto degli interessi composti. <br><br>Modifica qui: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Asset</a>."
 
-msgid "Neon (Leuchtend)"
-msgstr "Neon (Luminoso)"
+msgid "WIDGET_DESC_EVENT_TABLE"
+msgstr "Elenco cronologico degli eventi finanziari una tantum configurati. <br><br>Modifica qui: <a href=\"/admin/finance/onetimeevent/\" target=\"_blank\" class=\"alert-link\">Eventi una tantum</a>."
 
-msgid "Düster (Gedeckt)"
-msgstr "Cupo (Smorzato)"
+msgid "WIDGET_DESC_EXPENSE_TABLE"
+msgstr "Elenco dettagliato delle tue uscite mensili alla data di riferimento scelta. <br><br>Modifica qui: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Uscite</a>."
+
+msgid "WIDGET_DESC_INCOME_TABLE"
+msgstr "Elenco dettagliato delle tue entrate mensili alla data di riferimento scelta. <br><br>Modifica qui: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Entrate</a>."
+
+msgid "WIDGET_DESC_LOAN_TABLE"
+msgstr "Stato attuale dei tuoi prestiti, incluso il saldo rimanente e i costi degli interessi. <br><br>Modifica qui: <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Prestiti</a>."
+
+msgid "WIDGET_DESC_ONETIME_TABLE"
+msgstr "Prossimi eventi finanziari una tantum."
+
+msgid "WIDGET_DESC_PENSION_TABLE"
+msgstr "Panoramica dei tuoi contratti pensionistici e delle relative erogazioni mensili previste a partire dal pensionamento. <br><br>Modifica qui: <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensioni</a>."
+
+msgid "WIDGET_DESC_UPCOMING_DATES"
+msgstr "Un calendario automatico che mostra quando scadono prestiti, assicurazioni o pagamenti una tantum."
 
 msgid "Warme Neutraltöne & Erde"
 msgstr "Neutri caldi & Terra"
 
-msgid "Monochrom (Ton-in-Ton)"
-msgstr "Monocromatico (Tono su tono)"
+msgid "Wealth Breakdown"
+msgstr "Scomposizione del patrimonio"
 
-msgid "Graustufen (Achromatisch)"
-msgstr "Scala di grigi (Acromatico)"
+msgid "Wertentwicklung"
+msgstr "Rendimento"
 
-msgid "Hintergrund"
-msgstr "Sfondo"
+msgid "What is the \"Inflation Monitor\"?"
+msgstr "Cos'è il \"Monitor dell'inflazione\"?"
 
-msgid "Auto (zur Stimmung)"
-msgstr "Auto (secondo lo stile)"
+msgid "What-If Prepayment Simulator"
+msgstr "Simulatore rimborso anticipato"
 
-msgid "Immer Hell"
-msgstr "Sempre chiaro"
+msgid "Where does the data come from?"
+msgstr "Da dove provengono i dati?"
 
-msgid "Immer Dunkel"
-msgstr "Sempre scuro"
+#: templates/core/help.html:182
+msgid "Why 30 Years?"
+msgstr "Perché 30 anni?"
 
-msgid "Eigene Farbe ➔"
-msgstr "Colore personalizzato ➔"
+#: templates/core/help.html:81
+msgid "Why does my net worth decrease although my cash flow is positive?"
+msgstr "Perché il mio patrimonio netto diminuisce anche se il mio flusso di cassa è positivo?"
 
-msgid "Basisverlauf"
-msgstr "Gradiente di base"
+#: templates/finance/dashboard.html:190
+msgid "Widget"
+msgstr "Widget"
 
-msgid "KPI-Karten, Kategorien & Diagramme automatisch an Design-Stimmung anpassen"
-msgstr "Armonizza automaticamente schede KPI, categorie e grafici con lo stile di design"
+#: templates/finance/dashboard.html:224
+msgid "Width"
+msgstr "Larghezza"
 
-msgid "Semantische Farbharmonie (8 Zustände für Karten, Kategorien & Charts)"
-msgstr "Armonia cromatica semantica (8 stati per schede, categorie e grafici)"
+#: finance/views.py:750
+msgid "Withdrawal"
+msgstr "Prelievo"
 
-msgid "Klick auf Farbfeld kopiert HEX"
-msgstr "Clic sul colore per copiare HEX"
+#: finance/models.py:70
+msgid "Withdrawal Start Date"
+msgstr "Data di inizio prelievo"
 
-msgid "Schnellvorlagen (Farbharmonien)"
-msgstr "Modelli rapidi (Armonie di colore)"
+msgid "Withdrawal model"
+msgstr "Modello prelievo"
 
-msgid "1. OK / Ampel Grün"
-msgstr "1. OK / Verde semaforo"
+#: templates/finance/partials/dashboard_table_simple.html:88
+msgid "Year"
+msgstr "Annuale"
 
-msgid "2. Positiv / Info"
-msgstr "2. Positivo / Info"
+#: finance/models.py:38
+msgid "Yearly"
+msgstr "Annuale"
 
-msgid "3. Mittel / Achtung"
-msgstr "3. Medio / Attenzione"
+msgid "Yes"
+msgstr "Ja"
 
-msgid "4. Warnung"
-msgstr "4. Avviso"
+msgid "Your total active regular outgoing cash flow at the selected date."
+msgstr "Il tuo flusso di cassa in uscita regolare attivo totale alla data selezionata."
 
-msgid "5. Schlecht / Negativ"
-msgstr "5. Negativo / Critico"
+#: templates/finance/partials/import_ready_pane.html:13
+msgid "Zeitraum"
+msgstr "Periodo"
 
-msgid "6. Gefahr / Kritisch"
-msgstr "6. Pericolo / Critico"
+#: templates/finance/partials/import_row.html:36 templates/finance/partials/import_row.html:69 templates/finance/partials/import_row.html:82
+msgid "Zu Ausgabe machen"
+msgstr "Converti in spesa"
 
-msgid "7. Neutral / Inaktiv"
-msgstr "7. Neutro / Inattivo"
+#: templates/finance/partials/import_row.html:82
+msgid "Zu Einnahme machen"
+msgstr "Converti in entrata"
 
-msgid "8. Fokus / Highlight"
-msgstr "8. Focus / Evidenza"
+msgid "active contracts"
+msgstr "contratti attivi"
 
-msgid "✓ Stabil"
-msgstr "✓ Stabile"
+msgid "approx."
+msgstr "circa"
+
+msgid "e.g. +2.5 for salary raise or inflation adjustment."
+msgstr "es. +2.5 per aumento stipendio o inflazione."
+
+msgid "e.g. Salary, Rent, Netflix"
+msgstr "es. Stipendio, Affitto, Netflix"
+
+msgid "from"
+msgstr "da"
+
+msgid "month net"
+msgstr "mese netto"
+
+msgid "open"
+msgstr "aperto"
+
+msgid "pension contracts"
+msgstr "contratti pensionistici"
+
+msgid "since first record"
+msgstr "dalla prima rilevazione"
+
+msgid "to"
+msgstr "a"
+
+msgid "until"
+msgstr "fino a"
+
+msgid "year"
+msgstr "anno"
+
+msgid "years"
+msgstr "anni"
+
+msgid "• Inaktiv"
+msgstr "• Inattivo"
 
 msgid "ℹ Info"
 msgstr "ℹ Info"
+
+msgid "★ Fokus"
+msgstr "★ Focus"
 
 msgid "⚠ Achtung"
 msgstr "⚠ Attenzione"
@@ -2906,17 +2746,11 @@ msgstr "⚠ Attenzione"
 msgid "⚡ Warnung"
 msgstr "⚡ Avviso"
 
+msgid "✓ Stabil"
+msgstr "✓ Stabile"
+
 msgid "✕ Fehler"
 msgstr "✕ Errore"
 
 msgid "🛑 Gefahr"
 msgstr "🛑 Pericolo"
-
-msgid "• Inaktiv"
-msgstr "• Inattivo"
-
-msgid "★ Fokus"
-msgstr "★ Focus"
-
-msgid "Klick zum Kopieren"
-msgstr "Clic per copiare"

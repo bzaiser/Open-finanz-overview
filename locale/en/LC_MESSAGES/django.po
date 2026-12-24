@@ -6,1199 +6,30 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-28 22:00+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-msgid "HELP_TARGET_DATE"
-msgstr "The target date for your financial simulation."
-
-msgid "HELP_INFLATION_RATE"
-msgstr ""
-"The expected annual inflation rate that reduces the purchasing power of your "
-"assets."
-
-msgid "HELP_SALARY_INCREASE"
-msgstr ""
-"The average annual percentage by which your gross salary is expected to grow."
-
-msgid "HELP_PENSION_INCREASE"
-msgstr "The annual adjustment rate for your pension benefits."
-
-msgid "HELP_INTEREST_BUFFER"
-msgstr ""
-"A global return premium applied to all your liquid assets (accounts and "
-"investments)."
-
-msgid "HELP_REAL_ESTATE_GROWTH"
-msgstr "The expected annual value increase of your real estate properties."
-
-#: finance/models.py:47 finance/models.py:100 finance/models.py:65
-#: finance/views.py:118 templates/core/about.html:12
-#: templates/core/about.html:15 templates/core/about.html:24
-#: templates/core/about.html:34 templates/core/about.html:50
-#: templates/core/help.html:10
-msgid "HELP_HEADER_TITLE"
-msgstr "Help & Details"
-
-#: templates/core/help.html:12
-msgid "HELP_HEADER_SUBTEXT"
-msgstr "Find answers and tips to get the most out of your financial planning."
-
-#: templates/core/help.html:27
-msgid "HELP_AI_IMPORT_TITLE"
-msgstr "AI-Assisted Bank Import"
-
-#: templates/core/help.html:29
-msgid "HELP_AI_IMPORT_DESC"
-msgstr ""
-"Learn how our pattern recognition and learned memory automate your data "
-"entry while maintaining 100% control."
-
-#: templates/core/help.html:45 templates/core/help.html:61
-#: templates/core/help.html:86 templates/core/help.html:112
-#: templates/core/help.html:137 templates/core/help.html:141
-#: templates/core/help.html:145 templates/core/help.html:149
-#: templates/core/help.html:173
-msgid "HELP_SIM_COMPOUND_DESC"
-msgstr ""
-"We calculate growth for each asset class individually. A 5% growth on a 100k "
-"asset is calculated monthly to account for the compound effect over 30+ "
-"years."
-
-#: templates/core/help.html:177
-msgid "HELP_SIM_DYNAMICS_DESC"
-msgstr ""
-"If you set a 2% \"Dynamics\" rate, your income doesn't stay level. It grows "
-"every year, simulating career growth or contract-based indexing."
-
-#: templates/core/help.html:183
-msgid "HELP_SIM_30YEARS_DESC"
-msgstr ""
-"Retirement planning is a marathon. We chose a 30-year horizon to visualize "
-"the late-stage effects of inflation and interest."
-
-#: templates/core/help.html:203
-msgid "HELP_DESIGN_HARMONY_DESC"
-msgstr ""
-"A \"Harmony\" isn't just a set of colors. It's a mathematical relationship "
-"based on your Primary Color choice."
-
-#: templates/core/help.html:205
-msgid "HELP_DESIGN_GLASS_DESC"
-msgstr ""
-"We use backdrop filters and translucency to create depth. This allows your "
-"personalized brand color to shine through."
-
-#: templates/core/help.html:208
-msgid "HELP_DESIGN_PROTIP_DESC"
-msgstr ""
-"Use a Darker background and high-vibrancy primary colors for the absolute "
-"premium \"High-End\" look."
-
-#: templates/finance/import_filters.html:84
-#: templates/finance/import_filters.html:87
-#: templates/finance/import_filters.html:102
-#: templates/finance/import_filters.html:104
-#: templates/finance/import_upload.html:73
-#: templates/finance/partials/import_mapping_pane.html:6
-#: templates/finance/import_filters.html:113
-#: templates/finance/import_filters.html:137
-#: templates/finance/import_filters.html:179
-#: templates/finance/import_review.html:35
-#, python-format
-msgid "Abbrechen"
-msgstr "Cancel"
-
-#: templates/finance/import_filters.html:180
-#: templates/finance/import_filters.html:192
-msgid "Kopiert!"
-msgstr "Copied!"
-
-#: templates/finance/import_processing.html:48
-msgid "Analyse fertig – Buchungen ansehen"
-msgstr "Analysis complete – View transactions"
-
-#: templates/finance/import_processing.html:57
-#: templates/finance/import_review.html:27
-msgid "Abstimmung & Import"
-msgstr "Reconciliation & Import"
-
-#: templates/finance/import_review.html:28
-#: templates/finance/import_upload.html:23
-msgid "Hinweise zum Import"
-msgstr "Import notes"
-
-#: templates/finance/import_upload.html:48
-#: templates/finance/import_upload.html:49
-#: templates/finance/import_upload.html:58
-msgid "Bisherige Importe"
-msgstr "Previous imports"
-
-#: templates/finance/partials/import_filter_row.html:15
-#: templates/finance/partials/import_filter_row.html:26
-msgid "Bearbeiten"
-msgstr "Edit"
-
-#: templates/finance/partials/import_filter_row.html:31
-#: templates/finance/partials/import_mapping_pane.html:8
-#: templates/finance/partials/import_mapping_pane.html:9
-#: templates/finance/partials/import_mapping_pane.html:10
-#: templates/finance/partials/import_mapping_pane.html:24
-#: templates/finance/partials/import_mapping_pane.html:37
-#, python-format
-msgid "Gefilterte Ansicht: %(count)s offene Buchungen."
-msgstr "Filtered view: %(count)s open transactions."
-
-#: templates/finance/partials/import_mapping_pane.html:45
-#: templates/finance/partials/import_mapping_pane.html:52
-#: templates/finance/partials/import_mapping_pane.html:57
-#: templates/finance/partials/import_mapping_pane.html:71
-#: templates/finance/partials/import_ready_pane.html:5
-msgid "2. Vorschau: Import-Bereit (Zusammengefasst)"
-msgstr "2. Preview: Ready to Import (Summarized)"
-
-#: templates/finance/partials/dashboard_table_simple.html:88
-#: templates/finance/partials/import_ready_pane.html:13
-msgid "Period"
-msgstr "Period"
-
-#: templates/finance/partials/import_ready_pane.html:15
-msgid "Summe"
-msgstr "Sum"
-
-#: templates/finance/partials/import_ready_pane.html:16
-msgid "Anzahl"
-msgstr "Count"
-
-#: templates/finance/partials/import_ready_row.html:24
-#: templates/finance/partials/import_ready_row.html:25
-msgid "Plan-Konflikt"
-msgstr "Plan Conflict"
-
-#: templates/finance/partials/import_ready_row.html:34
-#: templates/finance/partials/import_ready_row.html:39
-#: templates/finance/partials/import_row.html:46
-msgid "Plan-Abweichung!"
-msgstr "Plan Deviation!"
-
-#: templates/finance/partials/import_ready_row.html:43
-#: templates/finance/partials/import_row.html:50
-msgid "Entspricht Plan"
-msgstr "Matches Plan"
-
-#: templates/finance/partials/import_row.html:12
-msgid "Ignorieren"
-msgstr "Ignore"
-
-msgid "CHART_DESC_NET_WORTH"
-msgstr "This chart projects your total wealth until the end of life, including assets, pensions, and real estate, minus debts. <br><br>Sources: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a>, <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a> and <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Real Estate</a>."
-
-msgid "CHART_DESC_CASH_FLOW"
-msgstr "Compares monthly income vs. expenses to show annual surplus or deficit. <br><br>Source: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Cash Flows</a>."
-
-msgid "CHART_DESC_INCOME_EVOLUTION"
-msgstr "Shows the development of your income over decades, including salary steps and pension transition. <br><br>Sources: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Income</a> and <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a>."
-
-msgid "CHART_DESC_EXPENSE_EVOLUTION"
-msgstr "Visualizes how fixed and living costs change due to inflation and loan repayments. <br><br>Sources: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Expenses</a> and <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Loans</a>."
-
-msgid "CHART_DESC_INFLATION_MONITOR"
-msgstr ""
-"A warning system for your purchasing power, showing the future value of "
-"today's savings."
-
-msgid "CHART_DESC_BUDGET_PIE"
-msgstr "Percentage distribution of your expenses in the selected simulation year. <br><br>Edit in <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Expenses</a>."
-
-msgid "CHART_DESC_ASSET_ALLOCATION"
-msgstr "Shows the diversification of your wealth across liquid assets, real estate, and physical assets. <br><br>Data from <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a>."
-
-msgid "WIDGET_DESC_UPCOMING_DATES"
-msgstr ""
-"An automatic calendar showing when loans expire, insurances end, or one-time "
-"payments are due."
-
-msgid "WIDGET_DESC_INCOME_TABLE"
-msgstr "Detailed list of your monthly inflows at the selected reference date. <br><br>Edit here: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Income</a>."
-
-msgid "WIDGET_DESC_EXPENSE_TABLE"
-msgstr "Detailed list of your monthly outflows at the selected reference date. <br><br>Edit here: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Expenses</a>."
-
-msgid "WIDGET_DESC_ASSET_TABLE"
-msgstr "Inventory of your accounts and portfolios showing the simulated balance including compound interest. <br><br>Edit here: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a>."
-
-msgid "WIDGET_DESC_PENSION_TABLE"
-msgstr "Overview of your pension contracts and their projected monthly payouts from retirement. <br><br>Edit here: <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a>."
-
-msgid "WIDGET_DESC_EVENT_TABLE"
-msgstr "Chronological list of configured one-time financial events. <br><br>Edit here: <a href=\"/admin/finance/onetimeevent/\" target=\"_blank\" class=\"alert-link\">One-Time Events</a>."
-
-msgid "WIDGET_DESC_LOAN_TABLE"
-msgstr "Current status of your loans, including remaining balance and interest costs. <br><br>Edit here: <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Loans</a>."
-
-msgid "CHART_DESC_LOAN_EVOLUTION"
-msgstr "Visualizes the reduction of your debt over time as you repay your loans. <br><br>Manage in <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Loans</a>."
-
-msgid "CHART_DESC_REAL_ESTATE"
-msgstr "Shows the value development of your real estate properties over time. <br><br>Manage in <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Real Estate</a>."
-
-msgid "CHART_DESC_PHYSICAL_ASSETS"
-msgstr "Visualizes the value history of your physical assets like gold or vehicles. <br><br>Manage in <a href=\"/admin/finance/physicalasset/\" target=\"_blank\" class=\"alert-link\">Physical Assets</a>."
-
-msgid "CHART_DESC_LIQUID_PENSION"
-msgstr "Compares your available cash/investments with your accumulated pension capital. <br><br>Sources: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a> and <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a>."
-
-msgid "SUMMARY_DESC_ASSETS"
-msgstr "Total liquid capital (accounts, stocks, cash) at the selected date. <br><br>Manage in <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a>."
-
-msgid "SUMMARY_DESC_INCOME"
-msgstr "Total monthly net income (salary, rent, etc.). <br><br>Manage in <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Cash Flows (Income)</a>."
-
-msgid "SUMMARY_DESC_EXPENSES"
-msgstr "Total monthly expenses including simulated inflation. <br><br>Manage in <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Cash Flows (Expenses)</a>."
-
-msgid "SUMMARY_DESC_PENSION"
-msgstr "Current present value or surrender value of all your pension entitlements. <br><br>Manage in <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a>."
-
-msgid "SUMMARY_DESC_TARGET_PENSION"
-msgstr ""
-"Sum of monthly pensions you expect nominally (without inflation) based on "
-"your contracts."
-
-msgid "SUMMARY_DESC_CURRENT_PENSION"
-msgstr ""
-"The monthly pension you actually receive according to the simulation at the "
-"reference date (inflation-adjusted)."
-
-msgid "SUMMARY_DESC_PHYSICAL_ASSETS"
-msgstr "Total value of your physical assets like gold or vehicles. <br><br>Manage in <a href=\"/admin/finance/physicalasset/\" target=\"_blank\" class=\"alert-link\">Physical Assets</a>."
-
-msgid "SUMMARY_DESC_REAL_ESTATE"
-msgstr "Market value of your real estate at the selected date. <br><br>Manage in <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Real Estate</a>."
-
-msgid "SUMMARY_DESC_TOTAL_WEALTH"
-msgstr "Your net worth: sum of all assets minus all debts."
-
-msgid "SUMMARY_DESC_DEBTS"
-msgstr "Your total debt load (remaining balance) at the selected date. <br><br>Manage in <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Loans</a>."
-
-msgid "Display Name"
-msgstr "Name"
-
-msgid "Entry Date"
-msgstr "Date"
-
-msgid "Historical Data"
-msgstr "Historical Data"
-
-
-msgid "Acquisition Date"
-msgstr "Acquisition Date"
-
-msgid "Contribution Start Date"
-msgstr "Contribution Start Date"
-
-msgid "Category / Source"
-msgstr "Category / Source"
-
-msgid "Group by Name"
-msgstr "Group by Name"
-
-msgid "Group by Category"
-msgstr "Group by Category"
-
-msgid "Group by Frequency"
-msgstr "Group by Frequency"
-
-msgid "Reset Filters"
-msgstr "Reset Filters"
-
-msgid "Reset all search, sorting and grouping settings"
-msgstr "Reset all search, sorting and grouping settings"
-
-msgid "Grouped by"
-msgstr "Grouped by"
-
-msgid "Type (Income/Expense)"
-msgstr "Type (Income/Expense)"
-
-msgid "Auto-linked"
-msgstr "Auto-linked"
-
-msgid "Overview of all cash flows (manual entries, pensions, rental income, asset withdrawals, and loan payments)."
-msgstr "Overview of all cash flows (manual entries, pensions, rental income, asset withdrawals, and loan payments)."
-
-msgid "Select Manual Entries to Adjust"
-msgstr "Select Manual Entries to Adjust"
-
-msgid "Select active manual cash flow entries to adjust for the new year. Original records will automatically receive an end date (e.g. 31.12.), and new copied records will start on your chosen date."
-msgstr "Select active manual cash flow entries to adjust for the new year. Original records will automatically receive an end date (e.g. 31.12.), and new copied records will start on your chosen date."
-
-msgid "Annual Adjustment Wizard"
-msgstr "Annual Adjustment Wizard"
-
-msgid "New Entry"
-msgstr "New Entry"
-
-msgid "Net Monthly Surplus"
-msgstr "Net Monthly Surplus"
-
-msgid "Search by name, category, note..."
-msgstr "Search by name, category, note..."
-
-msgid "All Categories"
-msgstr "All Categories"
-
-msgid "Current"
-msgstr "Current"
-
-msgid "All Years"
-msgstr "All Years"
-
-msgid "year"
-msgstr "year"
-
-msgid "Expand All"
-msgstr "Expand All"
-
-msgid "Collapse All"
-msgstr "Collapse All"
-
-msgid "Filter by Year"
-msgstr "Filter by Year"
-
-msgid "Remove grouping"
-msgstr "Remove grouping"
-
-msgid "Edit source model"
-msgstr "Edit source model"
-
-msgid "Income & Expenses"
-msgstr "Income & Expenses"
-
-msgid "Validity Period"
-msgstr "Validity Period"
-
-msgid "Frequency"
-msgstr "Frequency"
-
-msgid "Monthly Amount"
-msgstr "Monthly Amount"
-
-msgid "Original Amount"
-msgstr "Original Amount"
-
-msgid "Actions"
-msgstr "Actions"
-
-msgid "Sort by Name"
-msgstr "Sort by Name"
-
-msgid "Sort by Category"
-msgstr "Sort by Category"
-
-msgid "Sort by Period"
-msgstr "Sort by Period"
-
-msgid "Sort by Frequency"
-msgstr "Sort by Frequency"
-
-msgid "Sort by Monthly Amount"
-msgstr "Sort by Monthly Amount"
-
-msgid "Sort by Original Amount"
-msgstr "Sort by Original Amount"
-
-msgid "Monthly"
-msgstr "Monthly"
-
-msgid "Amount"
-msgstr "Amount"
-
-msgid "M"
-msgstr "M"
-
-msgid "J"
-msgstr "Y"
-
-msgid "Edit in module"
-msgstr "Edit in module"
-
-msgid "Edit Cash Flow"
-msgstr "Edit Cash Flow"
-
-msgid "New Cash Flow"
-msgstr "New Cash Flow"
-
-msgid "Entry Type"
-msgstr "Entry Type"
-
-msgid "Amount (EUR)"
-msgstr "Amount (EUR)"
-
-msgid "-- Select Category --"
-msgstr "-- Select Category --"
-
-msgid "End Date (Optional)"
-msgstr "End Date (Optional)"
-
-msgid "e.g. Salary, Rent, Netflix"
-msgstr "e.g. Salary, Rent, Netflix"
-
-msgid "Optional notes..."
-msgstr "Optional notes..."
-
-msgid "Save Entry"
-msgstr "Save Entry"
-
-msgid "New Start Date"
-msgstr "New Start Date"
-
-msgid "Previous records will automatically be ended on"
-msgstr "Previous records will automatically be ended on"
-
-msgid "Percentage Adjustment (Optional)"
-msgstr "Percentage Adjustment (Optional)"
-
-msgid "e.g. +2.5 for salary raise or inflation adjustment."
-msgstr "e.g. +2.5 for salary raise or inflation adjustment."
-
-msgid "Deselect All"
-msgstr "Deselect All"
-
-msgid "Select All"
-msgstr "Select All"
-
-msgid "Current Amount"
-msgstr "Current Amount"
-
-msgid "Apply Adjustment"
-msgstr "Apply Adjustment"
-
-msgid "Indexed to Inflation"
-msgstr "Indexed to Inflation"
-
-msgid "Cancel"
-msgstr "Cancel"
-
-msgid "Development & AI-Assistance"
-msgstr "Development & AI Assistance"
-
-msgid "Created via Vibe Coding using Google Antigravity. Simulations and calculations serve informational purposes only and do not constitute financial advice."
-msgstr "Created via Vibe Coding using Google Antigravity. Simulations and calculations serve informational purposes only and do not constitute financial advice."
-
-msgid "Life Stage: Retirement"
-msgstr "Life Stage: Retirement"
-
-msgid "Life Stage: Transition"
-msgstr "Life Stage: Transition"
-
-msgid "Life Stage: Accumulation & Growth"
-msgstr "Life Stage: Accumulation & Growth"
-
-msgid "years"
-msgstr "years"
-
-msgid "New Pension Plan"
-msgstr "New Pension Plan"
-
-msgid "Statutory Pension (Current)"
-msgstr "Statutory Pension (Current)"
-
-msgid "Statutory Pension (Net)"
-msgstr "Statutory Pension (Net)"
-
-msgid "Statutory Contracts"
-msgstr "Statutory Contracts"
-
-msgid "Private Contracts (Net Payout)"
-msgstr "Private Contracts (Net Payout)"
-
-msgid "Actual currently flowing pension payout"
-msgstr "Actual currently flowing pension payout"
-
-msgid "All Contracts (Net Pension & Start)"
-msgstr "All Contracts (Net Pension & Start)"
-
-msgid "Retirement Coverage (Current)"
-msgstr "Retirement Coverage (Current)"
-
-msgid "Retirement Gap (Current)"
-msgstr "Retirement Gap (Current)"
-
-msgid "Pension Surplus"
-msgstr "Pension Surplus"
-
-msgid "Pension Gap in Retirement"
-msgstr "Pension Gap in Retirement"
-
-msgid "Current shortfall compared to target pension"
-msgstr "Current shortfall compared to target pension"
-
-msgid "Target payout reached in retirement!"
-msgstr "Target payout reached in retirement!"
-
-msgid "Gap to target pension in retirement"
-msgstr "Gap to target pension in retirement"
-
-msgid "Pension flowing today"
-msgstr "Pension flowing today"
-
-msgid "Free surplus today"
-msgstr "Free surplus today"
-
-msgid "Target Pension (Today's purchasing power)"
-msgstr "Target Pension (Today's purchasing power)"
-
-msgid "Projected Target Pension ("
-msgstr "Projected Target Pension ("
-
-msgid "Projected Net Pension"
-msgstr "Projected Net Pension"
-
-msgid "Update Pension Plan & Annual Statement"
-msgstr "Update Pension Plan & Annual Statement"
-
-msgid "Enter new figures from your annual statements (record date) or contract amendments here."
-msgstr "Enter new figures from your annual statements (record date) or contract amendments here."
-
-msgid "Information from the official statutory pension statement (DRV)"
-msgstr "Information from the official statutory pension statement (DRV)"
-
-msgid "Disability Pension (€/mo. net)"
-msgstr "Disability Pension (€/mo. net)"
-
-msgid "Target net pension for this individual contract"
-msgstr "Target net pension for this individual contract"
-
-msgid "Previous Record Dates for this Contract"
-msgstr "Previous Record Dates for this Contract"
-
-msgid "Record Date"
-msgstr "Record Date"
-
-msgid "Disability Pension (€)"
-msgstr "Disability Pension (€)"
-
-msgid "Capital (€)"
-msgstr "Capital (€)"
-
-msgid "Really delete this record date?"
-msgstr "Really delete this record date?"
-
-msgid "Delete"
-msgstr "Delete"
-
-msgid "No historical record dates captured yet."
-msgstr "No historical record dates captured yet."
-
-msgid "Forecast Timeline (Monthly Net Payouts)"
-msgstr "Forecast Timeline (Monthly Net Payouts)"
-
-msgid "Where does the data come from?"
-msgstr "Where does the data come from?"
-
-msgid "Payout figures are based on your recorded pension contracts in the"
-msgstr "Payout figures are based on your recorded pension contracts in the"
-
-msgid "Active Pension Contracts Table"
-msgstr "Active Pension Contracts Table"
-
-msgid "How is it calculated?"
-msgstr "How is it calculated?"
-
-msgid "Sums up all monthly net payouts of contracts whose retirement age or payout start date is reached in the respective year."
-msgstr "Sums up all monthly net payouts of contracts whose retirement age or payout start date is reached in the respective year."
-
-msgid "Adjustment Rate / Dynamics"
-msgstr "Adjustment Rate / Dynamics"
-
-msgid "If 'Indexed (Inflation Adjustment)' is activated, payouts increase annually by the configured pension adjustment rate upon retirement."
-msgstr "If 'Indexed (Inflation Adjustment)' is activated, payouts increase annually by the configured pension adjustment rate upon retirement."
-
-msgid "Target Net Pension (Today's Purchasing Power)"
-msgstr "Target Net Pension (Today's Purchasing Power)"
-
-msgid "Represents your desired amount (from individual contracts or your profile settings)."
-msgstr "Represents your desired amount (from individual contracts or your profile settings)."
-
-msgid "Target Net Pension (Inflation-adjusted)"
-msgstr "Target Net Pension (Inflation-adjusted)"
-
-msgid "Projects your desired amount into the future using the annual inflation rate stored in your profile (e.g. 2.0%) to show the real purchasing power gap."
-msgstr "Projects your desired amount into the future using the annual inflation rate stored in your profile (e.g. 2.0%) to show the real purchasing power gap."
-
-msgid "Capital & Pension Points Progression"
-msgstr "Capital & Pension Points Progression"
-
-msgid "The curves combine historical snapshots (recorded via 'Record Historical Date') with future projections from your"
-msgstr "The curves combine historical snapshots (recorded via 'Record Historical Date') with future projections from your"
-
-msgid "active contracts"
-msgstr "active contracts"
-
-msgid "Calculation & Logic"
-msgstr "Calculation & Logic"
-
-msgid "Private Pension Capital"
-msgstr "Private Pension Capital"
-
-msgid "Accumulates monthly savings contributions until contributions end. Lump-sum payouts remain in total wealth."
-msgstr "Accumulates monthly savings contributions until contributions end. Lump-sum payouts remain in total wealth."
-
-msgid "Statutory Pension Points"
-msgstr "Statutory Pension Points"
-
-msgid "Each statutory pension contract is mapped individually with its earnings points and annual increases."
-msgstr "Each statutory pension contract is mapped individually with its earnings points and annual increases."
-
-msgid "Pension Components Breakdown"
-msgstr "Pension Components Breakdown"
-
-msgid "Shows the percentage share of each individual contract in your accumulated monthly net pension entitlements on the retirement date."
-msgstr "Shows the percentage share of each individual contract in your accumulated monthly net pension entitlements on the retirement date."
-
-msgid "Directly linked to your"
-msgstr "Directly linked to your"
-
-msgid "pension contracts"
-msgstr "pension contracts"
-
-msgid "Active Pension Contracts & Entitlements"
-msgstr "Active Pension Contracts & Entitlements"
-
-msgid "Pension Components Management"
-msgstr "Pension Components Management"
-
-msgid "All your statutory and private pension contracts are managed here. Each entry forms the foundation for calculations across all charts above."
-msgstr "All your statutory and private pension contracts are managed here. Each entry forms the foundation for calculations across all charts above."
-
-msgid "Statutory Pension"
-msgstr "Statutory Pension"
-
-msgid "Calculated from earnings points × current pension value minus health & long-term care insurance contributions (~11.5%)."
-msgstr "Calculated from earnings points × current pension value minus health & long-term care insurance contributions (~11.5%)."
-
-msgid "Private Pension"
-msgstr "Private Pension"
-
-msgid "Contains capital value, monthly savings rate, and expected payouts."
-msgstr "Contains capital value, monthly savings rate, and expected payouts."
-
-msgid "Retirement Planning"
-msgstr "Retirement Planning"
-
-msgid "Hide older years"
-msgstr "Hide older years"
-
-msgid "Older"
-msgstr "Older"
-
-msgid "open"
-msgstr "open"
-
-msgid "Manual"
-msgstr "Manual"
-
-msgid "Savings contribution"
-msgstr "Savings contribution"
-
-msgid "Pension & Provision"
-msgstr "Pension & Provision"
-
-msgid "Pension model"
-msgstr "Pension model"
-
-msgid "Pension (Contribution)"
-msgstr "Pension (Contribution)"
-
-msgid "Pension payout"
-msgstr "Pension payout"
-
-msgid "Pension (Payout)"
-msgstr "Pension (Payout)"
-
-msgid "Rental income"
-msgstr "Rental income"
-
-msgid "Maintenance"
-msgstr "Maintenance"
-
-msgid "Real estate model"
-msgstr "Real estate model"
-
-msgid "Real Estate (Rent)"
-msgstr "Real Estate (Rent)"
-
-msgid "Real Estate (Costs)"
-msgstr "Real Estate (Costs)"
-
-msgid "Withdrawal"
-msgstr "Withdrawal"
-
-msgid "Asset withdrawal"
-msgstr "Asset withdrawal"
-
-msgid "Withdrawal model"
-msgstr "Withdrawal model"
-
-msgid "Storage costs"
-msgstr "Storage costs"
-
-msgid "Physical asset model"
-msgstr "Physical asset model"
-
-msgid "Physical Asset (Costs)"
-msgstr "Physical Asset (Costs)"
-
-msgid "Loan installment"
-msgstr "Loan installment"
-
-msgid "Loan model"
-msgstr "Loan model"
-
-msgid "from"
-msgstr "from"
-
-msgid "until"
-msgstr "until"
-
-msgid "Partner Data (Person 2)"
-msgstr "Partner Data (Person 2)"
-
-msgid "Partner Birth Date"
-msgstr "Partner Birth Date"
-
-msgid "Partner Retirement Age"
-msgstr "Partner Retirement Age"
-
-msgid "Goals & Simulation"
-msgstr "Goals & Simulation"
-
-msgid "Total Target Net Pension in Retirement (€/mo.)"
-msgstr "Total Target Net Pension in Retirement (€/mo.)"
-
-msgid "Partner Name"
-msgstr "Partner Name"
-
-msgid "Nominal Value"
-msgstr "Nominal Value"
-
-msgid "Real Value (Purchasing Power)"
-msgstr "Real Value (Purchasing Power)"
-
-msgid "Purchasing Power Loss"
-msgstr "Purchasing Power Loss"
-
-msgid "month net"
-msgstr "month net"
-
-msgid "Current Net Income"
-msgstr "Current Net Income"
-
-msgid "Current income covers your goal!"
-msgstr "Current income covers your goal!"
-
-msgid "Monthly expenses today"
-msgstr "Monthly expenses today"
-
-msgid "Expenses today"
-msgstr "Expenses today"
-
-msgid "Projected expenses ("
-msgstr "Projected expenses ("
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 
 msgid "% inflation)"
 msgstr "% inflation)"
 
-msgid "Record Dates"
-msgstr "Record Dates"
-
-msgid "Point Value (€)"
-msgstr "Point Value (€)"
-
-msgid "Net (€)"
-msgstr "Net (€)"
-
-msgid "Note"
-msgstr "Note"
-
-msgid "Action"
-msgstr "Action"
-
-msgid "Edit directly in table"
-msgstr "Edit directly in table"
-
-msgid "Monthly Payout Projection Timeline"
-msgstr "Monthly Payout Projection Timeline"
-
-msgid "Capital & Pension Points Development"
-msgstr "Capital & Pension Points Development"
-
-msgid "Pension Portfolio Breakdown (Individual Contracts)"
-msgstr "Pension Portfolio Breakdown (Individual Contracts)"
-
-msgid "Projected Monthly Net Payout"
-msgstr "Projected Monthly Net Payout"
-
-msgid "Target Payout (Today's Purchasing Power)"
-msgstr "Target Payout (Today's Purchasing Power)"
-
-msgid "Target Payout (Inflation Adjusted)"
-msgstr "Target Payout (Inflation Adjusted)"
-
-msgid "Monthly Expenses (Inflation Adjusted)"
-msgstr "Monthly Expenses (Inflation Adjusted)"
-
-msgid "Retirement"
-msgstr "Retirement"
-
-msgid "Private Capital Value"
-msgstr "Private Capital Value"
-
-msgid "Breakdown by Contract"
-msgstr "Breakdown by Contract"
-
-msgid "Due Components (<= 5 Yrs)"
-msgstr "Due Components (<= 5 Yrs)"
-
-msgid "No urgent components due."
-msgstr "No urgent components due."
-
-msgid "Coverage Details"
-msgstr "Coverage Details"
-
-msgid "Saved Reserves"
-msgstr "Saved Reserves"
-
-msgid "Demand 5 Years"
-msgstr "Demand 5 Years"
-
-msgid "Deductions by Property"
-msgstr "Deductions by Property"
-
-msgid "Tax Result by Property"
-msgstr "Tax Result by Property"
-
-msgid "Tax Estimation Basis"
-msgstr "Tax Estimation Basis"
-
-msgid "Property"
-msgstr "Property"
-
-msgid "Transactions"
-msgstr "Transactions"
-
-msgid "Portfolio"
-msgstr "Portfolio"
-
-msgid "Tagmodus"
-msgstr "Light Mode"
-
-msgid "Nachtmodus"
-msgstr "Dark Mode"
-
-msgid "Tagmodus aktivieren"
-msgstr "Switch to light mode"
-
-msgid "Nachtmodus aktivieren"
-msgstr "Switch to dark mode"
-
-msgid "Simulation"
-msgstr "Simulation"
-
-msgid "Update Simulation"
-msgstr "Update Simulation"
-
-msgid "Simulation Parameters"
-msgstr "Simulation Parameters"
-
-msgid "Simulations & Calculators"
-msgstr "Simulations & Calculators"
-
-msgid "Simulate What-If Prepayment"
-msgstr "Simulate What-If Prepayment"
-
-msgid "What-If Prepayment Simulator"
-msgstr "What-If Prepayment Simulator"
-
-msgid "Extra Prepayment"
-msgstr "Extra Prepayment"
-
-msgid "Record Prepayment"
-msgstr "Record Prepayment"
-
-msgid "One-time Prepayment (€)"
-msgstr "One-time Prepayment (€)"
-
-msgid "Annual Prepayment (€ p.a.)"
-msgstr "Annual Prepayment (€ p.a.)"
-
-msgid "Annual Prepayment Limit (% p.a.)"
-msgstr "Annual Prepayment Limit (% p.a.)"
-
-msgid "Prepayment Date"
-msgstr "Prepayment Date"
-
-msgid "Prepayment contractually agreed"
-msgstr "Prepayment contractually agreed"
-
-msgid "Calculate in real time how much interest and how many years of loan term you save with extra prepayments."
-msgstr "Calculate in real time how much interest and how many years of loan term you save with extra prepayments."
-
-msgid "Sicherungs-Häufigkeit"
-msgstr "Backup Frequency"
-
-msgid "Sicherungs-Ordnerpfad"
-msgstr "Backup Directory Path"
-
-msgid "Letzte Sicherung"
-msgstr "Last Backup"
-
-msgid "Max. Sicherungen aufbewahren"
-msgstr "Keep Max Backups"
-
-msgid "Nie sichern (ich sichere bereits extern, z. B. am NAS)"
-msgstr "Never (already backed up externally, e.g. NAS)"
-
-msgid "Täglich"
-msgstr "Daily"
-
-msgid "Einmal pro Woche"
-msgstr "Once a week"
-
-msgid "Einmal pro Monat"
-msgstr "Once a month"
-
-msgid "Datensicherung empfohlen!"
-msgstr "Backup recommended!"
-
-msgid "Jetzt sichern (Download)"
-msgstr "Backup now (Download)"
-
-msgid "Einstellungen / NAS"
-msgstr "Settings / NAS"
-
-msgid "7 Tage ausblenden"
-msgstr "Hide for 7 days"
-
-msgid "Datensicherung & Backup (Desktop & Server)"
-msgstr "Data Backup (Desktop & Server)"
-
-msgid "Sicherung jetzt als ZIP herunterladen"
-msgstr "Download backup ZIP now"
-
-msgid "Jetzt in Sicherungsordner schreiben"
-msgstr "Save to backup folder now"
-
-msgid "Total interest drops from"
-msgstr "Total interest drops from"
-
-msgid "approx."
-msgstr "approx."
-
-msgid "Regular before:"
-msgstr "Regular before:"
-
-msgid "to"
-msgstr "to"
-
-msgid "Crypto & ETCs"
-msgstr "Crypto & ETCs"
-
-msgid "Physical Assets"
-msgstr "Physical Assets"
-
-msgid "Precious Metals (ETC / Account)"
-msgstr "Precious Metals (ETC / Account)"
-
-msgid "Physical gold bars/coins, vehicles, art, watches & collectibles"
-msgstr "Physical gold bars/coins, vehicles, art, watches & collectibles"
-
-msgid "Current Total Wealth"
-msgstr "Current Total Wealth"
-
-msgid "Across all asset classes"
-msgstr "Across all asset classes"
-
-msgid "Total Performance"
-msgstr "Total Performance"
-
-msgid "since first record"
-msgstr "since first record"
-
-msgid "Best Performer"
-msgstr "Best Performer"
-
-msgid "No positions yet"
-msgstr "No positions yet"
-
-msgid "Largest Position"
-msgstr "Largest Position"
-
-msgid "Only one data point is available so far. Record historical key dates (snapshots) to visualize wealth growth over time."
-msgstr "Only one data point is available so far. Record historical key dates (snapshots) to visualize wealth growth over time."
-
-msgid "Record Key Date"
-msgstr "Record Key Date"
-
-msgid "Asset Allocation"
-msgstr "Asset Allocation"
-
-msgid "Current share by asset class"
-msgstr "Current share by asset class"
-
-msgid "Position Performance Overview"
-msgstr "Position Performance Overview"
-
-msgid "Position"
-msgstr "Position"
-
-msgid "Initial Value"
-msgstr "Initial Value"
-
-msgid "Current Value"
-msgstr "Current Value"
-
-msgid "Change"
-msgstr "Change"
-
-msgid "No snapshots yet"
-msgstr "No snapshots yet"
-
-msgid "No assets recorded yet."
-msgstr "No assets recorded yet."
-
-msgid "Tab: Verlauf & Performance"
-msgstr "Tab: Timeline & Performance"
-
-msgid "Tab: Verlauf & Performance (KPI-Karten)"
-msgstr "Tab: Timeline & Performance (KPI Cards)"
-
-msgid "Gesamtwert aktuell"
-msgstr "Current Total Wealth"
-
-msgid "Wertentwicklung"
-msgstr "Performance"
-
-msgid "Best-Performer"
-msgstr "Best Performer"
-
-msgid "Größte Position"
-msgstr "Largest Position"
-
-msgid "Physische Sachwerte"
-msgstr "Physical Assets"
-
-msgid "Grundfarbe"
-msgstr "Base Color"
-
-msgid "Verlauf / Dualtone 2"
-msgstr "Gradient / Dualtone 2"
-
-msgid "Design-Stimmung"
-msgstr "Design Mood"
-
-msgid "Klassisch & Modern"
-msgstr "Classic & Modern"
-
-msgid "Modern (Ausgewogen)"
-msgstr "Modern (Balanced)"
-
-msgid "Dualtone (2-Farben-Harmonie)"
-msgstr "Dualtone (2-Color Harmony)"
-
-msgid "Seriös (Business & Ruhig)"
-msgstr "Serious (Business & Calm)"
-
-msgid "Dunkel (Dark UI)"
-msgstr "Dark (Dark UI)"
-
-msgid "Polished Brutalism (Kontrast)"
-msgstr "Polished Brutalism (High Contrast)"
-
-msgid "Trend & Ästhetik"
-msgstr "Trend & Aesthetics"
-
-msgid "Digital Wellness (Soft Pastell)"
-msgstr "Digital Wellness (Soft Pastel)"
-
-msgid "Eco-Futurism (Natur + Neon)"
-msgstr "Eco-Futurism (Nature + Neon)"
-
-msgid "Moody & Rich Tones"
-msgstr "Moody & Rich Tones"
-
-msgid "Fancy (Pastell & Leuchtend)"
-msgstr "Fancy (Pastel & Vibrant)"
-
-msgid "Vintage (Warm & Retro)"
-msgstr "Vintage (Warm & Retro)"
-
-msgid "Extrem & Puristisch"
-msgstr "Extreme & Purist"
-
-msgid "Knallbunt (Lebhaft)"
-msgstr "Vivid (Colorful)"
-
-msgid "Neon (Leuchtend)"
-msgstr "Neon (Glowing)"
-
-msgid "Düster (Gedeckt)"
-msgstr "Somber (Muted Dark)"
-
-msgid "Warme Neutraltöne & Erde"
-msgstr "Warm Neutrals & Earth"
-
-msgid "Monochrom (Ton-in-Ton)"
-msgstr "Monochrome (Tone-on-Tone)"
-
-msgid "Graustufen (Achromatisch)"
-msgstr "Grayscale (Achromatic)"
-
-msgid "Hintergrund"
-msgstr "Background"
-
-msgid "Auto (zur Stimmung)"
-msgstr "Auto (Match Mood)"
-
-msgid "Immer Hell"
-msgstr "Always Light"
-
-msgid "Immer Dunkel"
-msgstr "Always Dark"
-
-msgid "Eigene Farbe ➔"
-msgstr "Custom Color ➔"
-
-msgid "Basisverlauf"
-msgstr "Base Gradient"
-
-msgid "KPI-Karten, Kategorien & Diagramme automatisch an Design-Stimmung anpassen"
-msgstr "Automatically harmonize KPI cards, categories & charts with design mood"
-
-msgid "Semantische Farbharmonie (8 Zustände für Karten, Kategorien & Charts)"
-msgstr "Semantic Color Harmony (8 States for Cards, Categories & Charts)"
-
-msgid "Klick auf Farbfeld kopiert HEX"
-msgstr "Click swatch to copy HEX"
-
-msgid "Schnellvorlagen (Farbharmonien)"
-msgstr "Quick Presets (Color Harmonies)"
+msgid "-- Select Category --"
+msgstr "-- Select Category --"
 
 msgid "1. OK / Ampel Grün"
 msgstr "1. OK / Traffic Green"
 
 msgid "2. Positiv / Info"
 msgstr "2. Positive / Info"
+
+#: templates/finance/partials/import_mapping_pane.html:45 templates/finance/partials/import_mapping_pane.html:52 templates/finance/partials/import_mapping_pane.html:57 templates/finance/partials/import_mapping_pane.html:71 templates/finance/partials/import_ready_pane.html:5
+msgid "2. Vorschau: Import-Bereit (Zusammengefasst)"
+msgstr "2. Preview: Ready to Import (Summarized)"
 
 msgid "3. Mittel / Achtung"
 msgstr "3. Medium / Caution"
@@ -1212,17 +43,1124 @@ msgstr "5. Bad / Negative"
 msgid "6. Gefahr / Kritisch"
 msgstr "6. Danger / Critical"
 
+msgid "7 Tage ausblenden"
+msgstr "Hide for 7 days"
+
 msgid "7. Neutral / Inaktiv"
 msgstr "7. Neutral / Inactive"
 
 msgid "8. Fokus / Highlight"
 msgstr "8. Focus / Highlight"
 
-msgid "✓ Stabil"
-msgstr "✓ Stable"
+#: templates/finance/import_filters.html:102 templates/finance/import_filters.html:104 templates/finance/import_filters.html:113 templates/finance/import_filters.html:137 templates/finance/import_filters.html:179 templates/finance/import_filters.html:84 templates/finance/import_filters.html:87 templates/finance/import_review.html:35 templates/finance/import_upload.html:73 templates/finance/partials/import_mapping_pane.html:6
+#, python-format
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#: templates/finance/import_processing.html:57 templates/finance/import_review.html:27
+msgid "Abstimmung & Import"
+msgstr "Reconciliation & Import"
+
+msgid "Accumulates monthly savings contributions until contributions end. Lump-sum payouts remain in total wealth."
+msgstr "Accumulates monthly savings contributions until contributions end. Lump-sum payouts remain in total wealth."
+
+msgid "Acquisition Date"
+msgstr "Acquisition Date"
+
+msgid "Across all asset classes"
+msgstr "Across all asset classes"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Active Pension Contracts & Entitlements"
+msgstr "Active Pension Contracts & Entitlements"
+
+msgid "Active Pension Contracts Table"
+msgstr "Active Pension Contracts Table"
+
+msgid "Actual currently flowing pension payout"
+msgstr "Actual currently flowing pension payout"
+
+msgid "Adjustment Rate / Dynamics"
+msgstr "Adjustment Rate / Dynamics"
+
+msgid "All Categories"
+msgstr "All Categories"
+
+msgid "All Contracts (Net Pension & Start)"
+msgstr "All Contracts (Net Pension & Start)"
+
+msgid "All Years"
+msgstr "All Years"
+
+msgid "All your statutory and private pension contracts are managed here. Each entry forms the foundation for calculations across all charts above."
+msgstr "All your statutory and private pension contracts are managed here. Each entry forms the foundation for calculations across all charts above."
+
+msgid "Amount"
+msgstr "Amount"
+
+msgid "Amount (EUR)"
+msgstr "Amount (EUR)"
+
+#: templates/finance/import_processing.html:48
+msgid "Analyse fertig – Buchungen ansehen"
+msgstr "Analysis complete – View transactions"
+
+msgid "Annual Adjustment Wizard"
+msgstr "Annual Adjustment Wizard"
+
+msgid "Annual Prepayment (€ p.a.)"
+msgstr "Annual Prepayment (€ p.a.)"
+
+msgid "Annual Prepayment Limit (% p.a.)"
+msgstr "Annual Prepayment Limit (% p.a.)"
+
+#: templates/finance/partials/import_ready_pane.html:16
+msgid "Anzahl"
+msgstr "Count"
+
+msgid "Apply Adjustment"
+msgstr "Apply Adjustment"
+
+msgid "Asset Allocation"
+msgstr "Asset Allocation"
+
+msgid "Asset withdrawal"
+msgstr "Asset withdrawal"
+
+msgid "Auto (zur Stimmung)"
+msgstr "Auto (Match Mood)"
+
+msgid "Auto-linked"
+msgstr "Auto-linked"
+
+msgid "Basisverlauf"
+msgstr "Base Gradient"
+
+#: templates/finance/partials/import_filter_row.html:15 templates/finance/partials/import_filter_row.html:26
+msgid "Bearbeiten"
+msgstr "Edit"
+
+msgid "Best Performer"
+msgstr "Best Performer"
+
+msgid "Best-Performer"
+msgstr "Best Performer"
+
+#: templates/finance/import_upload.html:48 templates/finance/import_upload.html:49 templates/finance/import_upload.html:58
+msgid "Bisherige Importe"
+msgstr "Previous imports"
+
+msgid "Breakdown by Contract"
+msgstr "Breakdown by Contract"
+
+msgid "CHART_DESC_ASSET_ALLOCATION"
+msgstr "Shows the diversification of your wealth across liquid assets, real estate, and physical assets. <br><br>Data from <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a>."
+
+msgid "CHART_DESC_BUDGET_PIE"
+msgstr "Percentage distribution of your expenses in the selected simulation year. <br><br>Edit in <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Expenses</a>."
+
+msgid "CHART_DESC_CASH_FLOW"
+msgstr "Compares monthly income vs. expenses to show annual surplus or deficit. <br><br>Source: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Cash Flows</a>."
+
+msgid "CHART_DESC_EXPENSE_EVOLUTION"
+msgstr "Visualizes how fixed and living costs change due to inflation and loan repayments. <br><br>Sources: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Expenses</a> and <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Loans</a>."
+
+msgid "CHART_DESC_INCOME_EVOLUTION"
+msgstr "Shows the development of your income over decades, including salary steps and pension transition. <br><br>Sources: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Income</a> and <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a>."
+
+msgid "CHART_DESC_INFLATION_MONITOR"
+msgstr "A warning system for your purchasing power, showing the future value of today's savings."
+
+msgid "CHART_DESC_LIQUID_PENSION"
+msgstr "Compares your available cash/investments with your accumulated pension capital. <br><br>Sources: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a> and <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a>."
+
+msgid "CHART_DESC_LOAN_EVOLUTION"
+msgstr "Visualizes the reduction of your debt over time as you repay your loans. <br><br>Manage in <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Loans</a>."
+
+msgid "CHART_DESC_NET_WORTH"
+msgstr "This chart projects your total wealth until the end of life, including assets, pensions, and real estate, minus debts. <br><br>Sources: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a>, <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a> and <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Real Estate</a>."
+
+msgid "CHART_DESC_PHYSICAL_ASSETS"
+msgstr "Visualizes the value history of your physical assets like gold or vehicles. <br><br>Manage in <a href=\"/admin/finance/physicalasset/\" target=\"_blank\" class=\"alert-link\">Physical Assets</a>."
+
+msgid "CHART_DESC_REAL_ESTATE"
+msgstr "Shows the value development of your real estate properties over time. <br><br>Manage in <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Real Estate</a>."
+
+msgid "Calculate in real time how much interest and how many years of loan term you save with extra prepayments."
+msgstr "Calculate in real time how much interest and how many years of loan term you save with extra prepayments."
+
+msgid "Calculated from earnings points × current pension value minus health & long-term care insurance contributions (~11.5%)."
+msgstr "Calculated from earnings points × current pension value minus health & long-term care insurance contributions (~11.5%)."
+
+msgid "Calculation & Logic"
+msgstr "Calculation & Logic"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Capital & Pension Points Development"
+msgstr "Capital & Pension Points Development"
+
+msgid "Capital & Pension Points Progression"
+msgstr "Capital & Pension Points Progression"
+
+msgid "Capital (€)"
+msgstr "Capital (€)"
+
+msgid "Category / Source"
+msgstr "Category / Source"
+
+msgid "Change"
+msgstr "Change"
+
+msgid "Collapse All"
+msgstr "Collapse All"
+
+msgid "Contains capital value, monthly savings rate, and expected payouts."
+msgstr "Contains capital value, monthly savings rate, and expected payouts."
+
+msgid "Contribution Start Date"
+msgstr "Contribution Start Date"
+
+msgid "Coverage Details"
+msgstr "Coverage Details"
+
+msgid "Created via Vibe Coding using Google Antigravity. Simulations and calculations serve informational purposes only and do not constitute financial advice."
+msgstr "Created via Vibe Coding using Google Antigravity. Simulations and calculations serve informational purposes only and do not constitute financial advice."
+
+msgid "Crypto & ETCs"
+msgstr "Crypto & ETCs"
+
+msgid "Current"
+msgstr "Current"
+
+msgid "Current Amount"
+msgstr "Current Amount"
+
+msgid "Current Net Income"
+msgstr "Current Net Income"
+
+msgid "Current Total Wealth"
+msgstr "Current Total Wealth"
+
+msgid "Current Value"
+msgstr "Current Value"
+
+msgid "Current income covers your goal!"
+msgstr "Current income covers your goal!"
+
+msgid "Current share by asset class"
+msgstr "Current share by asset class"
+
+msgid "Current shortfall compared to target pension"
+msgstr "Current shortfall compared to target pension"
+
+msgid "Datensicherung & Backup (Desktop & Server)"
+msgstr "Data Backup (Desktop & Server)"
+
+msgid "Datensicherung empfohlen!"
+msgstr "Backup recommended!"
+
+msgid "Deductions by Property"
+msgstr "Deductions by Property"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Demand 5 Years"
+msgstr "Demand 5 Years"
+
+msgid "Deselect All"
+msgstr "Deselect All"
+
+msgid "Design-Stimmung"
+msgstr "Design Mood"
+
+msgid "Development & AI-Assistance"
+msgstr "Development & AI Assistance"
+
+msgid "Digital Wellness (Soft Pastell)"
+msgstr "Digital Wellness (Soft Pastel)"
+
+msgid "Directly linked to your"
+msgstr "Directly linked to your"
+
+msgid "Disability Pension (€)"
+msgstr "Disability Pension (€)"
+
+msgid "Disability Pension (€/mo. net)"
+msgstr "Disability Pension (€/mo. net)"
+
+msgid "Display Name"
+msgstr "Name"
+
+msgid "Dualtone (2-Farben-Harmonie)"
+msgstr "Dualtone (2-Color Harmony)"
+
+msgid "Due Components (<= 5 Yrs)"
+msgstr "Due Components (<= 5 Yrs)"
+
+msgid "Dunkel (Dark UI)"
+msgstr "Dark (Dark UI)"
+
+msgid "Düster (Gedeckt)"
+msgstr "Somber (Muted Dark)"
+
+msgid "Each statutory pension contract is mapped individually with its earnings points and annual increases."
+msgstr "Each statutory pension contract is mapped individually with its earnings points and annual increases."
+
+msgid "Eco-Futurism (Natur + Neon)"
+msgstr "Eco-Futurism (Nature + Neon)"
+
+msgid "Edit Cash Flow"
+msgstr "Edit Cash Flow"
+
+msgid "Edit directly in table"
+msgstr "Edit directly in table"
+
+msgid "Edit in module"
+msgstr "Edit in module"
+
+msgid "Edit source model"
+msgstr "Edit source model"
+
+msgid "Eigene Farbe ➔"
+msgstr "Custom Color ➔"
+
+msgid "Einmal pro Monat"
+msgstr "Once a month"
+
+msgid "Einmal pro Woche"
+msgstr "Once a week"
+
+msgid "Einstellungen / NAS"
+msgstr "Settings / NAS"
+
+msgid "End Date (Optional)"
+msgstr "End Date (Optional)"
+
+msgid "Enter new figures from your annual statements (record date) or contract amendments here."
+msgstr "Enter new figures from your annual statements (record date) or contract amendments here."
+
+msgid "Entry Date"
+msgstr "Date"
+
+msgid "Entry Type"
+msgstr "Entry Type"
+
+#: templates/finance/partials/import_ready_row.html:43 templates/finance/partials/import_row.html:50
+msgid "Entspricht Plan"
+msgstr "Matches Plan"
+
+msgid "Expand All"
+msgstr "Expand All"
+
+msgid "Expenses today"
+msgstr "Expenses today"
+
+msgid "Extra Prepayment"
+msgstr "Extra Prepayment"
+
+msgid "Extrem & Puristisch"
+msgstr "Extreme & Purist"
+
+msgid "Fancy (Pastell & Leuchtend)"
+msgstr "Fancy (Pastel & Vibrant)"
+
+msgid "Filter by Year"
+msgstr "Filter by Year"
+
+msgid "Forecast Timeline (Monthly Net Payouts)"
+msgstr "Forecast Timeline (Monthly Net Payouts)"
+
+msgid "Free surplus today"
+msgstr "Free surplus today"
+
+msgid "Frequency"
+msgstr "Frequency"
+
+msgid "Gap to target pension in retirement"
+msgstr "Gap to target pension in retirement"
+
+#: templates/finance/partials/import_filter_row.html:31 templates/finance/partials/import_mapping_pane.html:10 templates/finance/partials/import_mapping_pane.html:24 templates/finance/partials/import_mapping_pane.html:37 templates/finance/partials/import_mapping_pane.html:8 templates/finance/partials/import_mapping_pane.html:9
+#, python-format
+msgid "Gefilterte Ansicht: %(count)s offene Buchungen."
+msgstr "Filtered view: %(count)s open transactions."
+
+msgid "Gesamtwert aktuell"
+msgstr "Current Total Wealth"
+
+msgid "Goals & Simulation"
+msgstr "Goals & Simulation"
+
+msgid "Graustufen (Achromatisch)"
+msgstr "Grayscale (Achromatic)"
+
+msgid "Group by Category"
+msgstr "Group by Category"
+
+msgid "Group by Frequency"
+msgstr "Group by Frequency"
+
+msgid "Group by Name"
+msgstr "Group by Name"
+
+msgid "Grouped by"
+msgstr "Grouped by"
+
+msgid "Grundfarbe"
+msgstr "Base Color"
+
+msgid "Größte Position"
+msgstr "Largest Position"
+
+#: templates/core/help.html:29
+msgid "HELP_AI_IMPORT_DESC"
+msgstr "Learn how our pattern recognition and learned memory automate your data entry while maintaining 100% control."
+
+#: templates/core/help.html:27
+msgid "HELP_AI_IMPORT_TITLE"
+msgstr "AI-Assisted Bank Import"
+
+#: templates/core/help.html:205
+msgid "HELP_DESIGN_GLASS_DESC"
+msgstr "We use backdrop filters and translucency to create depth. This allows your personalized brand color to shine through."
+
+#: templates/core/help.html:203
+msgid "HELP_DESIGN_HARMONY_DESC"
+msgstr "A \"Harmony\" isn't just a set of colors. It's a mathematical relationship based on your Primary Color choice."
+
+#: templates/core/help.html:208
+msgid "HELP_DESIGN_PROTIP_DESC"
+msgstr "Use a Darker background and high-vibrancy primary colors for the absolute premium \"High-End\" look."
+
+#: templates/core/help.html:12
+msgid "HELP_HEADER_SUBTEXT"
+msgstr "Find answers and tips to get the most out of your financial planning."
+
+#: finance/models.py:100 finance/models.py:47 finance/models.py:65 finance/views.py:118 templates/core/about.html:12 templates/core/about.html:15 templates/core/about.html:24 templates/core/about.html:34 templates/core/about.html:50 templates/core/help.html:10
+msgid "HELP_HEADER_TITLE"
+msgstr "Help & Details"
+
+msgid "HELP_INFLATION_RATE"
+msgstr "The expected annual inflation rate that reduces the purchasing power of your assets."
+
+msgid "HELP_INTEREST_BUFFER"
+msgstr "A global return premium applied to all your liquid assets (accounts and investments)."
+
+msgid "HELP_PENSION_INCREASE"
+msgstr "The annual adjustment rate for your pension benefits."
+
+msgid "HELP_REAL_ESTATE_GROWTH"
+msgstr "The expected annual value increase of your real estate properties."
+
+msgid "HELP_SALARY_INCREASE"
+msgstr "The average annual percentage by which your gross salary is expected to grow."
+
+#: templates/core/help.html:183
+msgid "HELP_SIM_30YEARS_DESC"
+msgstr "Retirement planning is a marathon. We chose a 30-year horizon to visualize the late-stage effects of inflation and interest."
+
+#: templates/core/help.html:112 templates/core/help.html:137 templates/core/help.html:141 templates/core/help.html:145 templates/core/help.html:149 templates/core/help.html:173 templates/core/help.html:45 templates/core/help.html:61 templates/core/help.html:86
+msgid "HELP_SIM_COMPOUND_DESC"
+msgstr "We calculate growth for each asset class individually. A 5% growth on a 100k asset is calculated monthly to account for the compound effect over 30+ years."
+
+#: templates/core/help.html:177
+msgid "HELP_SIM_DYNAMICS_DESC"
+msgstr "If you set a 2% \"Dynamics\" rate, your income doesn't stay level. It grows every year, simulating career growth or contract-based indexing."
+
+msgid "HELP_TARGET_DATE"
+msgstr "The target date for your financial simulation."
+
+msgid "Hide older years"
+msgstr "Hide older years"
+
+msgid "Hintergrund"
+msgstr "Background"
+
+#: templates/finance/import_review.html:28 templates/finance/import_upload.html:23
+msgid "Hinweise zum Import"
+msgstr "Import notes"
+
+msgid "Historical Data"
+msgstr "Historical Data"
+
+msgid "How is it calculated?"
+msgstr "How is it calculated?"
+
+msgid "If 'Indexed (Inflation Adjustment)' is activated, payouts increase annually by the configured pension adjustment rate upon retirement."
+msgstr "If 'Indexed (Inflation Adjustment)' is activated, payouts increase annually by the configured pension adjustment rate upon retirement."
+
+#: templates/finance/partials/import_row.html:12
+msgid "Ignorieren"
+msgstr "Ignore"
+
+msgid "Immer Dunkel"
+msgstr "Always Dark"
+
+msgid "Immer Hell"
+msgstr "Always Light"
+
+msgid "Income & Expenses"
+msgstr "Income & Expenses"
+
+msgid "Indexed to Inflation"
+msgstr "Indexed to Inflation"
+
+msgid "Information from the official statutory pension statement (DRV)"
+msgstr "Information from the official statutory pension statement (DRV)"
+
+msgid "Initial Value"
+msgstr "Initial Value"
+
+msgid "J"
+msgstr "Y"
+
+msgid "Jetzt in Sicherungsordner schreiben"
+msgstr "Save to backup folder now"
+
+msgid "Jetzt sichern (Download)"
+msgstr "Backup now (Download)"
+
+msgid "KPI-Karten, Kategorien & Diagramme automatisch an Design-Stimmung anpassen"
+msgstr "Automatically harmonize KPI cards, categories & charts with design mood"
+
+msgid "Klassisch & Modern"
+msgstr "Classic & Modern"
+
+msgid "Klick auf Farbfeld kopiert HEX"
+msgstr "Click swatch to copy HEX"
+
+msgid "Klick zum Kopieren"
+msgstr "Click to copy"
+
+msgid "Knallbunt (Lebhaft)"
+msgstr "Vivid (Colorful)"
+
+#: templates/finance/import_filters.html:180 templates/finance/import_filters.html:192
+msgid "Kopiert!"
+msgstr "Copied!"
+
+msgid "Largest Position"
+msgstr "Largest Position"
+
+msgid "Letzte Sicherung"
+msgstr "Last Backup"
+
+msgid "Life Stage: Accumulation & Growth"
+msgstr "Life Stage: Accumulation & Growth"
+
+msgid "Life Stage: Retirement"
+msgstr "Life Stage: Retirement"
+
+msgid "Life Stage: Transition"
+msgstr "Life Stage: Transition"
+
+msgid "Loan installment"
+msgstr "Loan installment"
+
+msgid "Loan model"
+msgstr "Loan model"
+
+msgid "M"
+msgstr "M"
+
+msgid "Maintenance"
+msgstr "Maintenance"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Max. Sicherungen aufbewahren"
+msgstr "Keep Max Backups"
+
+msgid "Modern (Ausgewogen)"
+msgstr "Modern (Balanced)"
+
+msgid "Monochrom (Ton-in-Ton)"
+msgstr "Monochrome (Tone-on-Tone)"
+
+msgid "Monthly"
+msgstr "Monthly"
+
+msgid "Monthly Amount"
+msgstr "Monthly Amount"
+
+msgid "Monthly Expenses (Inflation Adjusted)"
+msgstr "Monthly Expenses (Inflation Adjusted)"
+
+msgid "Monthly Payout Projection Timeline"
+msgstr "Monthly Payout Projection Timeline"
+
+msgid "Monthly expenses today"
+msgstr "Monthly expenses today"
+
+msgid "Moody & Rich Tones"
+msgstr "Moody & Rich Tones"
+
+msgid "Nachtmodus"
+msgstr "Dark Mode"
+
+msgid "Nachtmodus aktivieren"
+msgstr "Switch to dark mode"
+
+msgid "Neon (Leuchtend)"
+msgstr "Neon (Glowing)"
+
+msgid "Net (€)"
+msgstr "Net (€)"
+
+msgid "Net Monthly Surplus"
+msgstr "Net Monthly Surplus"
+
+msgid "New Cash Flow"
+msgstr "New Cash Flow"
+
+msgid "New Entry"
+msgstr "New Entry"
+
+msgid "New Pension Plan"
+msgstr "New Pension Plan"
+
+msgid "New Start Date"
+msgstr "New Start Date"
+
+msgid "Nie sichern (ich sichere bereits extern, z. B. am NAS)"
+msgstr "Never (already backed up externally, e.g. NAS)"
+
+msgid "No assets recorded yet."
+msgstr "No assets recorded yet."
+
+msgid "No historical record dates captured yet."
+msgstr "No historical record dates captured yet."
+
+msgid "No positions yet"
+msgstr "No positions yet"
+
+msgid "No snapshots yet"
+msgstr "No snapshots yet"
+
+msgid "No urgent components due."
+msgstr "No urgent components due."
+
+msgid "Nominal Value"
+msgstr "Nominal Value"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Older"
+msgstr "Older"
+
+msgid "One-time Prepayment (€)"
+msgstr "One-time Prepayment (€)"
+
+msgid "Only one data point is available so far. Record historical key dates (snapshots) to visualize wealth growth over time."
+msgstr "Only one data point is available so far. Record historical key dates (snapshots) to visualize wealth growth over time."
+
+msgid "Optional notes..."
+msgstr "Optional notes..."
+
+msgid "Original Amount"
+msgstr "Original Amount"
+
+msgid "Overview of all cash flows (manual entries, pensions, rental income, asset withdrawals, and loan payments)."
+msgstr "Overview of all cash flows (manual entries, pensions, rental income, asset withdrawals, and loan payments)."
+
+msgid "Partner Birth Date"
+msgstr "Partner Birth Date"
+
+msgid "Partner Data (Person 2)"
+msgstr "Partner Data (Person 2)"
+
+msgid "Partner Name"
+msgstr "Partner Name"
+
+msgid "Partner Retirement Age"
+msgstr "Partner Retirement Age"
+
+msgid "Payout figures are based on your recorded pension contracts in the"
+msgstr "Payout figures are based on your recorded pension contracts in the"
+
+msgid "Pension & Provision"
+msgstr "Pension & Provision"
+
+msgid "Pension (Contribution)"
+msgstr "Pension (Contribution)"
+
+msgid "Pension (Payout)"
+msgstr "Pension (Payout)"
+
+msgid "Pension Components Breakdown"
+msgstr "Pension Components Breakdown"
+
+msgid "Pension Components Management"
+msgstr "Pension Components Management"
+
+msgid "Pension Gap in Retirement"
+msgstr "Pension Gap in Retirement"
+
+msgid "Pension Portfolio Breakdown (Individual Contracts)"
+msgstr "Pension Portfolio Breakdown (Individual Contracts)"
+
+msgid "Pension Surplus"
+msgstr "Pension Surplus"
+
+msgid "Pension flowing today"
+msgstr "Pension flowing today"
+
+msgid "Pension model"
+msgstr "Pension model"
+
+msgid "Pension payout"
+msgstr "Pension payout"
+
+msgid "Percentage Adjustment (Optional)"
+msgstr "Percentage Adjustment (Optional)"
+
+#: templates/finance/partials/dashboard_table_simple.html:88 templates/finance/partials/import_ready_pane.html:13
+msgid "Period"
+msgstr "Period"
+
+msgid "Physical Asset (Costs)"
+msgstr "Physical Asset (Costs)"
+
+msgid "Physical Assets"
+msgstr "Physical Assets"
+
+msgid "Physical asset model"
+msgstr "Physical asset model"
+
+msgid "Physical gold bars/coins, vehicles, art, watches & collectibles"
+msgstr "Physical gold bars/coins, vehicles, art, watches & collectibles"
+
+msgid "Physische Sachwerte"
+msgstr "Physical Assets"
+
+#: templates/finance/partials/import_ready_row.html:34 templates/finance/partials/import_ready_row.html:39 templates/finance/partials/import_row.html:46
+msgid "Plan-Abweichung!"
+msgstr "Plan Deviation!"
+
+#: templates/finance/partials/import_ready_row.html:24 templates/finance/partials/import_ready_row.html:25
+msgid "Plan-Konflikt"
+msgstr "Plan Conflict"
+
+msgid "Point Value (€)"
+msgstr "Point Value (€)"
+
+msgid "Polished Brutalism (Kontrast)"
+msgstr "Polished Brutalism (High Contrast)"
+
+msgid "Portfolio"
+msgstr "Portfolio"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Position Performance Overview"
+msgstr "Position Performance Overview"
+
+msgid "Precious Metals (ETC / Account)"
+msgstr "Precious Metals (ETC / Account)"
+
+msgid "Prepayment Date"
+msgstr "Prepayment Date"
+
+msgid "Prepayment contractually agreed"
+msgstr "Prepayment contractually agreed"
+
+msgid "Previous Record Dates for this Contract"
+msgstr "Previous Record Dates for this Contract"
+
+msgid "Previous records will automatically be ended on"
+msgstr "Previous records will automatically be ended on"
+
+msgid "Private Capital Value"
+msgstr "Private Capital Value"
+
+msgid "Private Contracts (Net Payout)"
+msgstr "Private Contracts (Net Payout)"
+
+msgid "Private Pension"
+msgstr "Private Pension"
+
+msgid "Private Pension Capital"
+msgstr "Private Pension Capital"
+
+msgid "Projected Monthly Net Payout"
+msgstr "Projected Monthly Net Payout"
+
+msgid "Projected Net Pension"
+msgstr "Projected Net Pension"
+
+msgid "Projected Target Pension ("
+msgstr "Projected Target Pension ("
+
+msgid "Projected expenses ("
+msgstr "Projected expenses ("
+
+msgid "Projects your desired amount into the future using the annual inflation rate stored in your profile (e.g. 2.0%) to show the real purchasing power gap."
+msgstr "Projects your desired amount into the future using the annual inflation rate stored in your profile (e.g. 2.0%) to show the real purchasing power gap."
+
+msgid "Property"
+msgstr "Property"
+
+msgid "Purchasing Power Loss"
+msgstr "Purchasing Power Loss"
+
+msgid "Real Estate (Costs)"
+msgstr "Real Estate (Costs)"
+
+msgid "Real Estate (Rent)"
+msgstr "Real Estate (Rent)"
+
+msgid "Real Value (Purchasing Power)"
+msgstr "Real Value (Purchasing Power)"
+
+msgid "Real estate model"
+msgstr "Real estate model"
+
+msgid "Really delete this record date?"
+msgstr "Really delete this record date?"
+
+msgid "Record Date"
+msgstr "Record Date"
+
+msgid "Record Dates"
+msgstr "Record Dates"
+
+msgid "Record Key Date"
+msgstr "Record Key Date"
+
+msgid "Record Prepayment"
+msgstr "Record Prepayment"
+
+msgid "Regular before:"
+msgstr "Regular before:"
+
+msgid "Remove grouping"
+msgstr "Remove grouping"
+
+msgid "Rental income"
+msgstr "Rental income"
+
+msgid "Represents your desired amount (from individual contracts or your profile settings)."
+msgstr "Represents your desired amount (from individual contracts or your profile settings)."
+
+msgid "Reset Filters"
+msgstr "Reset Filters"
+
+msgid "Reset all search, sorting and grouping settings"
+msgstr "Reset all search, sorting and grouping settings"
+
+msgid "Retirement"
+msgstr "Retirement"
+
+msgid "Retirement Coverage (Current)"
+msgstr "Retirement Coverage (Current)"
+
+msgid "Retirement Gap (Current)"
+msgstr "Retirement Gap (Current)"
+
+msgid "Retirement Planning"
+msgstr "Retirement Planning"
+
+msgid "SUMMARY_DESC_ASSETS"
+msgstr "Total liquid capital (accounts, stocks, cash) at the selected date. <br><br>Manage in <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a>."
+
+msgid "SUMMARY_DESC_CURRENT_PENSION"
+msgstr "The monthly pension you actually receive according to the simulation at the reference date (inflation-adjusted)."
+
+msgid "SUMMARY_DESC_DEBTS"
+msgstr "Your total debt load (remaining balance) at the selected date. <br><br>Manage in <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Loans</a>."
+
+msgid "SUMMARY_DESC_EXPENSES"
+msgstr "Total monthly expenses including simulated inflation. <br><br>Manage in <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Cash Flows (Expenses)</a>."
+
+msgid "SUMMARY_DESC_INCOME"
+msgstr "Total monthly net income (salary, rent, etc.). <br><br>Manage in <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Cash Flows (Income)</a>."
+
+msgid "SUMMARY_DESC_PENSION"
+msgstr "Current present value or surrender value of all your pension entitlements. <br><br>Manage in <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a>."
+
+msgid "SUMMARY_DESC_PHYSICAL_ASSETS"
+msgstr "Total value of your physical assets like gold or vehicles. <br><br>Manage in <a href=\"/admin/finance/physicalasset/\" target=\"_blank\" class=\"alert-link\">Physical Assets</a>."
+
+msgid "SUMMARY_DESC_REAL_ESTATE"
+msgstr "Market value of your real estate at the selected date. <br><br>Manage in <a href=\"/admin/finance/realestate/\" target=\"_blank\" class=\"alert-link\">Real Estate</a>."
+
+msgid "SUMMARY_DESC_TARGET_PENSION"
+msgstr "Sum of monthly pensions you expect nominally (without inflation) based on your contracts."
+
+msgid "SUMMARY_DESC_TOTAL_WEALTH"
+msgstr "Your net worth: sum of all assets minus all debts."
+
+msgid "Save Entry"
+msgstr "Save Entry"
+
+msgid "Saved Reserves"
+msgstr "Saved Reserves"
+
+msgid "Savings contribution"
+msgstr "Savings contribution"
+
+msgid "Schnellvorlagen (Farbharmonien)"
+msgstr "Quick Presets (Color Harmonies)"
+
+msgid "Search by name, category, note..."
+msgstr "Search by name, category, note..."
+
+msgid "Select All"
+msgstr "Select All"
+
+msgid "Select Manual Entries to Adjust"
+msgstr "Select Manual Entries to Adjust"
+
+msgid "Select active manual cash flow entries to adjust for the new year. Original records will automatically receive an end date (e.g. 31.12.), and new copied records will start on your chosen date."
+msgstr "Select active manual cash flow entries to adjust for the new year. Original records will automatically receive an end date (e.g. 31.12.), and new copied records will start on your chosen date."
+
+msgid "Semantische Farbharmonie (8 Zustände für Karten, Kategorien & Charts)"
+msgstr "Semantic Color Harmony (8 States for Cards, Categories & Charts)"
+
+msgid "Seriös (Business & Ruhig)"
+msgstr "Serious (Business & Calm)"
+
+msgid "Shows the percentage share of each individual contract in your accumulated monthly net pension entitlements on the retirement date."
+msgstr "Shows the percentage share of each individual contract in your accumulated monthly net pension entitlements on the retirement date."
+
+msgid "Sicherung jetzt als ZIP herunterladen"
+msgstr "Download backup ZIP now"
+
+msgid "Sicherungs-Häufigkeit"
+msgstr "Backup Frequency"
+
+msgid "Sicherungs-Ordnerpfad"
+msgstr "Backup Directory Path"
+
+msgid "Simulate What-If Prepayment"
+msgstr "Simulate What-If Prepayment"
+
+msgid "Simulation"
+msgstr "Simulation"
+
+msgid "Simulation Parameters"
+msgstr "Simulation Parameters"
+
+msgid "Simulations & Calculators"
+msgstr "Simulations & Calculators"
+
+msgid "Sort by Category"
+msgstr "Sort by Category"
+
+msgid "Sort by Frequency"
+msgstr "Sort by Frequency"
+
+msgid "Sort by Monthly Amount"
+msgstr "Sort by Monthly Amount"
+
+msgid "Sort by Name"
+msgstr "Sort by Name"
+
+msgid "Sort by Original Amount"
+msgstr "Sort by Original Amount"
+
+msgid "Sort by Period"
+msgstr "Sort by Period"
+
+msgid "Statutory Contracts"
+msgstr "Statutory Contracts"
+
+msgid "Statutory Pension"
+msgstr "Statutory Pension"
+
+msgid "Statutory Pension (Current)"
+msgstr "Statutory Pension (Current)"
+
+msgid "Statutory Pension (Net)"
+msgstr "Statutory Pension (Net)"
+
+msgid "Statutory Pension Points"
+msgstr "Statutory Pension Points"
+
+msgid "Storage costs"
+msgstr "Storage costs"
+
+#: templates/finance/partials/import_ready_pane.html:15
+msgid "Summe"
+msgstr "Sum"
+
+msgid "Sums up all monthly net payouts of contracts whose retirement age or payout start date is reached in the respective year."
+msgstr "Sums up all monthly net payouts of contracts whose retirement age or payout start date is reached in the respective year."
+
+msgid "Tab: Verlauf & Performance"
+msgstr "Tab: Timeline & Performance"
+
+msgid "Tab: Verlauf & Performance (KPI-Karten)"
+msgstr "Tab: Timeline & Performance (KPI Cards)"
+
+msgid "Tagmodus"
+msgstr "Light Mode"
+
+msgid "Tagmodus aktivieren"
+msgstr "Switch to light mode"
+
+msgid "Target Net Pension (Inflation-adjusted)"
+msgstr "Target Net Pension (Inflation-adjusted)"
+
+msgid "Target Net Pension (Today's Purchasing Power)"
+msgstr "Target Net Pension (Today's Purchasing Power)"
+
+msgid "Target Payout (Inflation Adjusted)"
+msgstr "Target Payout (Inflation Adjusted)"
+
+msgid "Target Payout (Today's Purchasing Power)"
+msgstr "Target Payout (Today's Purchasing Power)"
+
+msgid "Target Pension (Today's purchasing power)"
+msgstr "Target Pension (Today's purchasing power)"
+
+msgid "Target net pension for this individual contract"
+msgstr "Target net pension for this individual contract"
+
+msgid "Target payout reached in retirement!"
+msgstr "Target payout reached in retirement!"
+
+msgid "Tax Estimation Basis"
+msgstr "Tax Estimation Basis"
+
+msgid "Tax Result by Property"
+msgstr "Tax Result by Property"
+
+msgid "The curves combine historical snapshots (recorded via 'Record Historical Date') with future projections from your"
+msgstr "The curves combine historical snapshots (recorded via 'Record Historical Date') with future projections from your"
+
+msgid "Total Performance"
+msgstr "Total Performance"
+
+msgid "Total Target Net Pension in Retirement (€/mo.)"
+msgstr "Total Target Net Pension in Retirement (€/mo.)"
+
+msgid "Total interest drops from"
+msgstr "Total interest drops from"
+
+msgid "Transactions"
+msgstr "Transactions"
+
+msgid "Trend & Ästhetik"
+msgstr "Trend & Aesthetics"
+
+msgid "Type (Income/Expense)"
+msgstr "Type (Income/Expense)"
+
+msgid "Täglich"
+msgstr "Daily"
+
+msgid "Update Pension Plan & Annual Statement"
+msgstr "Update Pension Plan & Annual Statement"
+
+msgid "Update Simulation"
+msgstr "Update Simulation"
+
+msgid "Validity Period"
+msgstr "Validity Period"
+
+msgid "Verlauf / Dualtone 2"
+msgstr "Gradient / Dualtone 2"
+
+msgid "Vintage (Warm & Retro)"
+msgstr "Vintage (Warm & Retro)"
+
+msgid "WIDGET_DESC_ASSET_TABLE"
+msgstr "Inventory of your accounts and portfolios showing the simulated balance including compound interest. <br><br>Edit here: <a href=\"/admin/finance/asset/\" target=\"_blank\" class=\"alert-link\">Assets</a>."
+
+msgid "WIDGET_DESC_EVENT_TABLE"
+msgstr "Chronological list of configured one-time financial events. <br><br>Edit here: <a href=\"/admin/finance/onetimeevent/\" target=\"_blank\" class=\"alert-link\">One-Time Events</a>."
+
+msgid "WIDGET_DESC_EXPENSE_TABLE"
+msgstr "Detailed list of your monthly outflows at the selected reference date. <br><br>Edit here: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Expenses</a>."
+
+msgid "WIDGET_DESC_INCOME_TABLE"
+msgstr "Detailed list of your monthly inflows at the selected reference date. <br><br>Edit here: <a href=\"/admin/finance/cashflowsource/\" target=\"_blank\" class=\"alert-link\">Income</a>."
+
+msgid "WIDGET_DESC_LOAN_TABLE"
+msgstr "Current status of your loans, including remaining balance and interest costs. <br><br>Edit here: <a href=\"/admin/finance/loan/\" target=\"_blank\" class=\"alert-link\">Loans</a>."
+
+msgid "WIDGET_DESC_PENSION_TABLE"
+msgstr "Overview of your pension contracts and their projected monthly payouts from retirement. <br><br>Edit here: <a href=\"/admin/finance/pension/\" target=\"_blank\" class=\"alert-link\">Pensions</a>."
+
+msgid "WIDGET_DESC_UPCOMING_DATES"
+msgstr "An automatic calendar showing when loans expire, insurances end, or one-time payments are due."
+
+msgid "Warme Neutraltöne & Erde"
+msgstr "Warm Neutrals & Earth"
+
+msgid "Wertentwicklung"
+msgstr "Performance"
+
+msgid "What-If Prepayment Simulator"
+msgstr "What-If Prepayment Simulator"
+
+msgid "Where does the data come from?"
+msgstr "Where does the data come from?"
+
+msgid "Withdrawal"
+msgstr "Withdrawal"
+
+msgid "Withdrawal model"
+msgstr "Withdrawal model"
+
+msgid "active contracts"
+msgstr "active contracts"
+
+msgid "approx."
+msgstr "approx."
+
+msgid "e.g. +2.5 for salary raise or inflation adjustment."
+msgstr "e.g. +2.5 for salary raise or inflation adjustment."
+
+msgid "e.g. Salary, Rent, Netflix"
+msgstr "e.g. Salary, Rent, Netflix"
+
+msgid "from"
+msgstr "from"
+
+msgid "month net"
+msgstr "month net"
+
+msgid "open"
+msgstr "open"
+
+msgid "pension contracts"
+msgstr "pension contracts"
+
+msgid "since first record"
+msgstr "since first record"
+
+msgid "to"
+msgstr "to"
+
+msgid "until"
+msgstr "until"
+
+msgid "year"
+msgstr "year"
+
+msgid "years"
+msgstr "years"
+
+msgid "• Inaktiv"
+msgstr "• Inactive"
 
 msgid "ℹ Info"
 msgstr "ℹ Info"
+
+msgid "★ Fokus"
+msgstr "★ Focus"
 
 msgid "⚠ Achtung"
 msgstr "⚠ Caution"
@@ -1230,17 +1168,11 @@ msgstr "⚠ Caution"
 msgid "⚡ Warnung"
 msgstr "⚡ Warning"
 
+msgid "✓ Stabil"
+msgstr "✓ Stable"
+
 msgid "✕ Fehler"
 msgstr "✕ Error"
 
 msgid "🛑 Gefahr"
 msgstr "🛑 Danger"
-
-msgid "• Inaktiv"
-msgstr "• Inactive"
-
-msgid "★ Fokus"
-msgstr "★ Focus"
-
-msgid "Klick zum Kopieren"
-msgstr "Click to copy"
