@@ -9,7 +9,7 @@ services:
       dockerfile: Dockerfile
     restart: always
     ports:
-      - "${WEB_PORT:-8000}:8000"
+      - "${WEB_BIND_IP:-0.0.0.0}:${WEB_PORT:-8000}:8000"
     volumes:
       - ./data:/app/data
       - ./:/app
