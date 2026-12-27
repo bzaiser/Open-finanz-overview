@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
   web:
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
     container_name: ${CONTAINER_NAME:-finanzplan-web}
     image: ${IMAGE_NAME:-finanzplan-image}
     build: 
@@ -18,6 +19,7 @@ services:
     env_file:
       - ./.env
     environment:
+      - HOME=/tmp
       - "DEBUG=${DEBUG:-False}"
       - "SECRET_KEY=change_this_to_a_secure_long_random_string_in_production!"
       - "ALLOWED_HOSTS=*"

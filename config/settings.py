@@ -123,6 +123,7 @@ MIDDLEWARE = [
     'core.middleware.UserLanguageMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'ops_kit.security_monitor.SecurityMonitorMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -293,3 +294,10 @@ if not DEBUG:
         CSRF_TRUSTED_ORIGINS.append(MYDS_DOMAIN)
 
 X_FRAME_OPTIONS = "SAMEORIGIN"
+
+# Produktions- & vServer-Härtung (Cookies, Security-Header, Upload-DoS-Schutz)
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+DATA_UPLOAD_MAX_MEMORY_SIZE = int(os.environ.get("DJANGO_MAX_UPLOAD_MB", "10")) * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = int(os.environ.get("DJANGO_MAX_FILE_MEM_MB", "5")) * 1024 * 1024
