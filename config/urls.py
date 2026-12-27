@@ -22,7 +22,7 @@ from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/login/', auth_views.LoginView.as_view(template_name='core/login.html')),
-    path('admin/', admin.site.urls),
+    path(getattr(settings, "ADMIN_URL", "admin/"), admin.site.urls),
     path('design-studio/', include('design_studio.urls')),
     path('ops/', include('ops_kit.urls')),
     path('domain/', include('domain_kit.urls')),
