@@ -299,6 +299,8 @@ X_FRAME_OPTIONS = "SAMEORIGIN"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+# Alpine.js standard build uses async function evaluator and requires 'unsafe-eval' in CSP.
+OPS_SECURITY_CSP_EXTRA_SCRIPT = "'unsafe-eval'"
 DATA_UPLOAD_MAX_MEMORY_SIZE = int(os.environ.get("DJANGO_MAX_UPLOAD_MB", "10")) * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = int(os.environ.get("DJANGO_MAX_FILE_MEM_MB", "5")) * 1024 * 1024
 
