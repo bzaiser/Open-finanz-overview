@@ -21,12 +21,6 @@
             </button>
             <button class="btn btn-primary app-action-btn shadow-sm"
                     style="background: var(--app-gradient); border: none;"
-                    data-bs-toggle="modal" data-bs-target="#annualAdjustmentWizardModal">
-                <i class="bi bi-magic"></i>
-                <span>{% trans "Annual Adjustment Wizard" %}</span>
-            </button>
-            <button class="btn btn-primary app-action-btn shadow-sm"
-                    style="background: var(--app-gradient); border: none;"
                     @click="mainTab === 'events' ? openAddEventModal() : openAddModal()">
                 <i class="bi bi-plus-lg"></i>
                 <span x-text="mainTab === 'events' ? &quot;{% trans 'New Event' %}&quot; : &quot;{% trans 'New Entry' %}&quot;"></span>
@@ -121,6 +115,11 @@
             <button class="nav-link" :class="mainTab === 'events' ? 'active' : ''" @click="setMainTab('events')" type="button">
                 <i class="bi bi-calendar-event me-1"></i>{% trans "One-Time Events" %}
                 <span class="badge rounded-pill bg-body-tertiary text-body ms-1 small" x-text="events.length"></span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" :class="mainTab === 'wizard' ? 'active' : ''" @click="setMainTab('wizard')" type="button">
+                <i class="bi bi-magic me-1"></i>{% trans "Annual Adjustment Wizard" %}
             </button>
         </li>
     </ul>
@@ -652,21 +651,18 @@
         </div>
     </div>
 
-    <!-- Annual Adjustment Wizard Modal (Only Manual Entries) -->
-    <div class="modal fade" id="annualAdjustmentWizardModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content border-0 shadow-lg rounded-4" style="background-color: var(--app-card-bg); color: var(--app-card-color);">
-                <div class="modal-header border-0 shadow-sm" style="background: var(--app-gradient); color: #ffffff;">
-                    <h5 class="modal-title fw-bold d-flex align-items-center gap-2">
-                        <i class="bi bi-magic"></i>
-                        {% trans "Annual Adjustment Wizard" %}
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
+    <!-- Annual Adjustment Wizard Tab (Only Manual Entries) -->
+    <div id="annualAdjustmentWizardTab" x-show="mainTab === 'wizard'" x-cloak class="card shadow-sm rounded-4 overflow-hidden mb-5" style="background-color: var(--app-card-bg); color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
+        <div class="card-header border-0 d-flex justify-content-between align-items-center py-2 px-3">
+            <h5 class="mb-0 fw-bold fs-6 d-flex align-items-center gap-2">
+                <i class="bi bi-magic"></i>
+                {% trans "Annual Adjustment Wizard" %}
+            </h5>
+        </div>
 
-                <form method="post" action="{% url 'finance:cash_flow_annual_adjustment' %}">
-                    {% csrf_token %}
-                    <div class="modal-body p-4">
+        <form method="post" action="{% url 'finance:cash_flow_annual_adjustment' %}">
+            {% csrf_token %}
+            <div class="card-body p-4">
                         <div class="alert alert-info py-2 small mb-4">
                             <i class="bi bi-info-circle me-1"></i>
                             {% trans "Select active manual cash flow entries to adjust for the new year. Original records will automatically receive an end date (e.g. 31.12.), and new copied records will start on your chosen date." %}
@@ -705,7 +701,7 @@
                             </div>
                         </div>
 
-                        <div class="border rounded-3 p-2 overflow-auto" style="max-height: 300px;">
+                        <div class="border rounded-3 overflow-auto">
                             <table class="table table-sm table-hover mb-0" style="font-size: var(--app-fs-sm);">
                                 <thead>
                                     <tr>
@@ -743,16 +739,14 @@
                         </div>
                     </div>
 
-                    <div class="modal-footer border-0">
-                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-                        <button type="submit" class="btn btn-primary rounded-pill px-4" style="background: var(--app-gradient); border: none;" :disabled="wizard.selectedIds.length === 0">
-                            <i class="bi bi-check2-circle me-1"></i>
-                            {% trans "Apply Adjustment" %} (<span x-text="wizard.selectedIds.length"></span>)
-                        </button>
-                    </div>
-                </form>
+            <div class="card-footer border-0 bg-transparent d-flex justify-content-end gap-2 px-4 pb-4 pt-0">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" @click="setMainTab('cashflows')">{% trans "Cancel" %}</button>
+                <button type="submit" class="btn btn-primary rounded-pill px-4" style="background: var(--app-gradient); border: none;" :disabled="wizard.selectedIds.length === 0">
+                    <i class="bi bi-check2-circle me-1"></i>
+                    {% trans "Apply Adjustment" %} (<span x-text="wizard.selectedIds.length"></span>)
+                </button>
             </div>
-        </div>
+        </form>
     </div>
 </div>
 
@@ -762,7 +756,8 @@
         const nextYear = now.getFullYear() + 1;
         const defaultNextStartDate = `${nextYear}-01-01`;
 
-        const initialMainTab = new URLSearchParams(window.location.search).get('tab') === 'events' ? 'events' : 'cashflows';
+        const urlTab = new URLSearchParams(window.location.search).get('tab');
+        const initialMainTab = ['events', 'wizard'].includes(urlTab) ? urlTab : 'cashflows';
 
         return {
             items: {{ cash_flows_json|safe }},
@@ -886,8 +881,8 @@
             setMainTab(tab) {
                 this.mainTab = tab;
                 const url = new URL(window.location.href);
-                if (tab === 'events') {
-                    url.searchParams.set('tab', 'events');
+                if (tab === 'events' || tab === 'wizard') {
+                    url.searchParams.set('tab', tab);
                 } else {
                     url.searchParams.delete('tab');
                 }
@@ -1050,7 +1045,7 @@
             toggleSelectAllWizard() {
                 this.allWizardSelected = !this.allWizardSelected;
                 if (this.allWizardSelected) {
-                    const checkboxes = document.querySelectorAll('#annualAdjustmentWizardModal input[name="selected_items"]:not(:disabled)');
+                    const checkboxes = document.querySelectorAll('#annualAdjustmentWizardTab input[name="selected_items"]:not(:disabled)');
                     this.wizard.selectedIds = Array.from(checkboxes).map(cb => cb.value);
                 } else {
                     this.wizard.selectedIds = [];
