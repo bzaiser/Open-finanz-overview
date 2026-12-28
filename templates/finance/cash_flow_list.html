@@ -4,7 +4,7 @@
 {% block title %}{% trans "Income & Expenses" %} - Finanzplan{% endblock %}
 
 {% block content %}
-<div x-data="cashFlowApp()">
+<div id="cashFlowAppRoot" x-data="cashFlowApp()">
     <!-- Page Title & Main Actions -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
@@ -345,8 +345,9 @@
                                             <button type="button" class="btn btn-sm btn-outline-secondary table-action-btn" @click="openEditModalFromObj(item)" title="{% trans 'Edit' %}">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
-                                            <form method="post" :action="'/finance/cash-flows/delete/' + item.raw_id + '/'" onsubmit="return confirm('{% trans "Are you sure you want to delete this cash flow entry?" %}');">
+                                            <form method="post" :action="'/finance/cash-flows/delete/' + item.raw_id + '/'" @submit="saveUiState(true)" onsubmit="return confirm('{% trans "Are you sure you want to delete this cash flow entry?" %}');">
                                                 {% csrf_token %}
+                                                <input type="hidden" name="next" :value="currentUrl">
                                                 <button type="submit" class="btn btn-sm btn-outline-danger table-action-btn" title="{% trans 'Delete' %}">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
@@ -423,8 +424,9 @@
                                                 <button type="button" class="btn btn-sm btn-outline-secondary table-action-btn" @click="openEditModalFromObj(item)" title="{% trans 'Edit' %}">
                                                     <i class="bi bi-pencil"></i>
                                                 </button>
-                                                <form method="post" :action="'/finance/cash-flows/delete/' + item.raw_id + '/'" onsubmit="return confirm('{% trans "Are you sure you want to delete this cash flow entry?" %}');">
+                                                <form method="post" :action="'/finance/cash-flows/delete/' + item.raw_id + '/'" @submit="saveUiState(true)" onsubmit="return confirm('{% trans "Are you sure you want to delete this cash flow entry?" %}');">
                                                     {% csrf_token %}
+                                                    <input type="hidden" name="next" :value="currentUrl">
                                                     <button type="submit" class="btn btn-sm btn-outline-danger table-action-btn" title="{% trans 'Delete' %}">
                                                         <i class="bi bi-trash"></i>
                                                     </button>
@@ -501,8 +503,9 @@
                                     <button type="button" class="btn btn-sm btn-outline-secondary table-action-btn" @click="openEditEventModal(ev)" title="{% trans 'Edit' %}">
                                         <i class="bi bi-pencil"></i>
                                     </button>
-                                    <form method="post" :action="'/finance/events/delete/' + ev.id + '/'" onsubmit="return confirm(&quot;{% trans 'Are you sure you want to delete this one-time event?' %}&quot;);">
+                                    <form method="post" :action="'/finance/events/delete/' + ev.id + '/'" @submit="saveUiState(true)" onsubmit="return confirm(&quot;{% trans 'Are you sure you want to delete this one-time event?' %}&quot;);">
                                         {% csrf_token %}
+                                        <input type="hidden" name="next" :value="currentUrl">
                                         <button type="submit" class="btn btn-sm btn-outline-danger table-action-btn" title="{% trans 'Delete' %}">
                                             <i class="bi bi-trash"></i>
                                         </button>
@@ -531,8 +534,9 @@
                     <h5 class="modal-title fw-bold" x-text="eventEditId ? &quot;{% trans 'Edit One-Time Event' %}&quot; : &quot;{% trans 'New One-Time Event' %}&quot;"></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form method="post" :action="eventEditId ? '/finance/events/save/' + eventEditId + '/' : &quot;{% url 'finance:one_time_event_add' %}&quot;">
+                <form method="post" :action="eventEditId ? '/finance/events/save/' + eventEditId + '/' : &quot;{% url 'finance:one_time_event_add' %}&quot;" @submit="saveUiState(true)">
                     {% csrf_token %}
+                    <input type="hidden" name="next" :value="currentUrl">
                     <div class="modal-body pt-3">
                         <div class="mb-3">
                             <label class="form-label small fw-bold text-uppercase opacity-75">{% trans "Name" %}</label>
@@ -571,8 +575,9 @@
                     <h5 class="modal-title fw-bold" x-text="editId ? '{% trans "Edit Cash Flow" %}' : '{% trans "New Cash Flow" %}'"></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form method="post" :action="editId ? '/finance/cash-flows/save/' + editId + '/' : '{% url "finance:cash_flow_add" %}'">
+                <form method="post" :action="editId ? '/finance/cash-flows/save/' + editId + '/' : '{% url "finance:cash_flow_add" %}'" @submit="saveUiState(true)">
                     {% csrf_token %}
+                    <input type="hidden" name="next" :value="currentUrl">
                     <div class="modal-body pt-3">
                         <div class="mb-3">
                             <label class="form-label small fw-bold text-uppercase opacity-75">{% trans "Entry Type" %}</label>
@@ -660,8 +665,9 @@
             </h5>
         </div>
 
-        <form method="post" action="{% url 'finance:cash_flow_annual_adjustment' %}">
+        <form method="post" action="{% url 'finance:cash_flow_annual_adjustment' %}" @submit="saveUiState(true)">
             {% csrf_token %}
+            <input type="hidden" name="next" :value="currentUrl">
             <div class="card-body p-4">
                         <div class="alert alert-info py-2 small mb-4">
                             <i class="bi bi-info-circle me-1"></i>
@@ -756,6 +762,7 @@
         const nextYear = now.getFullYear() + 1;
         const defaultNextStartDate = `${nextYear}-01-01`;
 
+        const STORAGE_KEY = 'finanzplan_cashflow_ui_state';
         const urlTab = new URLSearchParams(window.location.search).get('tab');
         const initialMainTab = ['events', 'wizard'].includes(urlTab) ? urlTab : 'cashflows';
 
@@ -772,6 +779,66 @@
             groupColumn: '',
             collapsedGroups: {},
             allGroupsCollapsed: false,
+
+            get currentUrl() {
+                return window.location.pathname + window.location.search;
+            },
+
+            saveUiState(withScroll = false) {
+                try {
+                    const payload = {
+                        mainTab: this.mainTab,
+                        searchQuery: this.searchQuery,
+                        eventSearchQuery: this.eventSearchQuery,
+                        activeTab: this.activeTab,
+                        categoryFilter: this.categoryFilter,
+                        sortColumn: this.sortColumn,
+                        sortAsc: this.sortAsc,
+                        groupColumn: this.groupColumn,
+                        collapsedGroups: this.collapsedGroups,
+                        allGroupsCollapsed: this.allGroupsCollapsed,
+                        restoreScroll: Boolean(withScroll),
+                        scrollY: withScroll ? (window.scrollY || window.pageYOffset || 0) : 0
+                    };
+                    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                } catch (e) {}
+            },
+
+            init() {
+                try {
+                    const raw = sessionStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const s = JSON.parse(raw);
+                        if (!urlTab && s.mainTab && ['cashflows', 'events', 'wizard'].includes(s.mainTab)) {
+                            this.mainTab = s.mainTab;
+                        }
+                        if (typeof s.searchQuery === 'string') this.searchQuery = s.searchQuery;
+                        if (typeof s.eventSearchQuery === 'string') this.eventSearchQuery = s.eventSearchQuery;
+                        if (typeof s.activeTab === 'string') this.activeTab = s.activeTab;
+                        if (typeof s.categoryFilter === 'string') this.categoryFilter = s.categoryFilter;
+                        if (typeof s.sortColumn === 'string') this.sortColumn = s.sortColumn;
+                        if (typeof s.sortAsc === 'boolean') this.sortAsc = s.sortAsc;
+                        if (typeof s.groupColumn === 'string') this.groupColumn = s.groupColumn;
+                        if (s.collapsedGroups && typeof s.collapsedGroups === 'object') this.collapsedGroups = s.collapsedGroups;
+                        if (typeof s.allGroupsCollapsed === 'boolean') this.allGroupsCollapsed = s.allGroupsCollapsed;
+                        if (s.restoreScroll && typeof s.scrollY === 'number') {
+                            const targetY = s.scrollY;
+                            s.restoreScroll = false;
+                            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+                            this.$nextTick(() => {
+                                requestAnimationFrame(() => {
+                                    setTimeout(() => window.scrollTo({ top: targetY, behavior: 'instant' }), 40);
+                                });
+                            });
+                        }
+                    }
+                } catch (e) {}
+
+                ['mainTab', 'searchQuery', 'eventSearchQuery', 'activeTab', 'categoryFilter', 'sortColumn', 'sortAsc', 'groupColumn', 'allGroupsCollapsed'].forEach(key => {
+                    this.$watch(key, () => this.saveUiState(false));
+                });
+                this.$watch('collapsedGroups', () => this.saveUiState(false));
+            },
 
             editId: null,
             eventEditId: null,
@@ -813,6 +880,7 @@
 
             resetAllFilters() {
                 this.searchQuery = '';
+                this.eventSearchQuery = '';
                 this.activeTab = 'all';
                 this.categoryFilter = '';
                 this.sortColumn = 'name';
@@ -820,6 +888,7 @@
                 this.groupColumn = '';
                 this.collapsedGroups = {};
                 this.allGroupsCollapsed = false;
+                try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
                 if (window.location.search.includes('year=')) {
                     window.location.href = window.location.pathname;
                 }

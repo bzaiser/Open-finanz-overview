@@ -3112,6 +3112,15 @@ def cash_flow_list(request):
     return render(request, 'finance/cash_flow_list.html', context)
 
 
+def _safe_cash_flow_redirect(request, default_tab=None):
+    from django.utils.http import url_has_allowed_host_and_scheme
+    next_url = (request.POST.get('next') or request.META.get('HTTP_REFERER') or '').strip()
+    if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}):
+        return redirect(next_url)
+    base_url = reverse('finance:cash_flow_list')
+    return redirect(f"{base_url}?tab={default_tab}" if default_tab else base_url)
+
+
 @login_required
 def one_time_event_save(request, pk=None):
     user = request.user
@@ -3125,7 +3134,7 @@ def one_time_event_save(request, pk=None):
             messages.success(request, _('One-time event saved successfully.'))
         else:
             messages.error(request, _('Error saving one-time event. Please check your inputs.'))
-    return redirect(f"{reverse('finance:cash_flow_list')}?tab=events")
+    return _safe_cash_flow_redirect(request, default_tab='events')
 
 
 @login_required
@@ -3135,7 +3144,7 @@ def one_time_event_delete(request, pk):
     if request.method == 'POST':
         ev.delete()
         messages.success(request, _('One-time event deleted.'))
-    return redirect(f"{reverse('finance:cash_flow_list')}?tab=events")
+    return _safe_cash_flow_redirect(request, default_tab='events')
 
 
 @login_required
@@ -3152,7 +3161,7 @@ def cash_flow_save(request, pk=None):
             messages.success(request, _('Cash flow entry saved successfully.'))
         else:
             messages.error(request, _('Error saving entry. Please check your inputs.'))
-    return redirect('finance:cash_flow_list')
+    return _safe_cash_flow_redirect(request)
 
 
 @login_required
@@ -3162,7 +3171,7 @@ def cash_flow_delete(request, pk):
     if request.method == 'POST':
         cf.delete()
         messages.success(request, _('Cash flow entry deleted.'))
-    return redirect('finance:cash_flow_list')
+    return _safe_cash_flow_redirect(request)
 
 
 @login_required
