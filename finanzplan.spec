@@ -16,6 +16,12 @@ datas += collect_data_files('admin_interface')
 datas += collect_data_files('colorfield')
 datas += collect_data_files('crispy_forms')
 datas += collect_data_files('crispy_bootstrap5')
+datas += collect_data_files('design_studio')
+datas += collect_data_files('ops_kit')
+datas += collect_data_files('domain_kit')
+datas += collect_data_files('cal_kit')
+datas += collect_data_files('notify_kit')
+datas += collect_data_files('language_kit')
 
 hiddenimports = [
     'waitress',
@@ -49,6 +55,12 @@ hiddenimports += collect_submodules('core')
 hiddenimports += collect_submodules('finance')
 hiddenimports += collect_submodules('admin_interface')
 hiddenimports += collect_submodules('colorfield')
+hiddenimports += collect_submodules('design_studio')
+hiddenimports += collect_submodules('ops_kit')
+hiddenimports += collect_submodules('domain_kit')
+hiddenimports += collect_submodules('cal_kit')
+hiddenimports += collect_submodules('notify_kit')
+hiddenimports += collect_submodules('language_kit')
 
 a = Analysis(
     ['desktop_main.py'],
