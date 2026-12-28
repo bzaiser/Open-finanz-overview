@@ -27,9 +27,9 @@
             </button>
             <button class="btn btn-primary app-action-btn shadow-sm"
                     style="background: var(--app-gradient); border: none;"
-                    @click="openAddModal()">
+                    @click="activeTab === 'events' ? openAddEventModal() : openAddModal()">
                 <i class="bi bi-plus-lg"></i>
-                <span>{% trans "New Entry" %}</span>
+                <span x-text="activeTab === 'events' ? &quot;{% trans 'New Event' %}&quot; : &quot;{% trans 'New Entry' %}&quot;"></span>
             </button>
         </div>
     </div>
@@ -121,7 +121,7 @@
                         <input type="text" x-model="searchQuery" class="form-control border-start-0" placeholder="{% trans 'Search by name, category, note...' %}">
                     </div>
                 </div>
-                <div class="col-12 col-sm-6 col-xl-3">
+                <div class="col-12 col-sm-6 col-xl-4">
                     <div class="btn-group btn-group-sm w-100 flex-wrap flex-sm-nowrap" role="group">
                         <button type="button" class="btn btn-outline-secondary text-truncate" :class="{'active': activeTab === 'all'}" @click="activeTab = 'all'">
                             {% trans "All" %} (<span x-text="items.length"></span>)
@@ -132,9 +132,12 @@
                         <button type="button" class="btn btn-outline-danger text-truncate" :class="{'active': activeTab === 'expense'}" @click="activeTab = 'expense'">
                             <i class="bi bi-arrow-down-right"></i> {% trans "Expenses" %}
                         </button>
+                        <button type="button" class="btn btn-outline-primary text-truncate" :class="{'active': activeTab === 'events'}" @click="activeTab = 'events'">
+                            <i class="bi bi-calendar-event"></i> {% trans "One-Time Events" %} (<span x-text="events.length"></span>)
+                        </button>
                     </div>
                 </div>
-                <div class="col-6 col-md-4 col-xl-2">
+                <div class="col-6 col-md-4 col-xl-2" x-show="activeTab !== 'events'">
                     <select x-model="categoryFilter" class="form-select form-select-sm">
                         <option value="">{% trans "All Categories" %}</option>
                         {% for cat in categories %}
@@ -142,7 +145,7 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-6 col-md-4 col-xl-2">
+                <div class="col-6 col-md-4 col-xl-2" x-show="activeTab !== 'events'">
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-transparent border-end-0 text-muted" title="{% trans 'Filter by Year' %}">
                             <i class="bi bi-calendar3"></i>
@@ -157,7 +160,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-12 col-md-4 col-xl-2 text-end">
+                <div class="col-12 col-md-4 col-xl-1 text-end">
                     <button type="button" class="btn btn-sm btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-1"
                             @click="resetAllFilters()"
                             title="{% trans 'Reset all search, sorting and grouping settings' %}">
@@ -189,7 +192,7 @@
     </div>
 
     <!-- Cash Flows Table (Optimized Layout: 5 data columns + 1 tight action column) -->
-    <div class="card shadow-sm rounded-4 overflow-hidden mb-5" style="color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
+    <div x-show="activeTab !== 'events'" class="card shadow-sm rounded-4 overflow-hidden mb-5" style="color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
         <div class="card-header border-0 d-flex justify-content-between align-items-center py-2 px-3">
             <h5 class="mb-0 fw-bold fs-6">
                 <i class="bi bi-arrow-down-up me-2"></i>{% trans "Cash Flows" %}
@@ -429,6 +432,105 @@
         </div>
     </div>
 
+    <!-- One-Time Events Table -->
+    <div x-show="activeTab === 'events'" x-cloak class="card shadow-sm rounded-4 overflow-hidden mb-5" style="color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
+        <div class="card-header border-0 d-flex justify-content-between align-items-center py-2 px-3">
+            <h5 class="mb-0 fw-bold fs-6">
+                <i class="bi bi-calendar-event me-2"></i>{% trans "One-Time Events" %}
+            </h5>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge rounded-pill ds-header-badge" x-text="filteredEvents.length + ' / ' + events.length"></span>
+                <button type="button" class="btn btn-sm btn-primary rounded-pill px-3" style="background: var(--app-gradient); border: none;" @click="openAddEventModal()">
+                    <i class="bi bi-plus-lg me-1"></i>{% trans "New Event" %}
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" style="font-size: var(--app-fs-sm); --bs-table-color: var(--app-table-body-text); border-color: var(--app-table-border-color);">
+                <thead class="text-uppercase small" style="background-color: var(--app-table-header-bg) !important; color: var(--app-table-header-text) !important; font-size: var(--app-fs-xs); letter-spacing: 0.05em;">
+                    <tr>
+                        <th class="py-3 px-3 text-nowrap" style="background-color: var(--app-table-header-bg) !important; color: var(--app-table-header-text) !important;">{% trans "Date" %}</th>
+                        <th class="py-3 px-3 text-nowrap" style="background-color: var(--app-table-header-bg) !important; color: var(--app-table-header-text) !important;">{% trans "Name" %}</th>
+                        <th class="py-3 px-3 text-nowrap" style="background-color: var(--app-table-header-bg) !important; color: var(--app-table-header-text) !important;">{% trans "Description" %}</th>
+                        <th class="py-3 px-3 text-end text-nowrap" style="background-color: var(--app-table-header-bg) !important; color: var(--app-table-header-text) !important;">{% trans "Amount" %}</th>
+                        <th class="py-3 px-3 text-end text-nowrap" style="background-color: var(--app-table-header-bg) !important; color: var(--app-table-header-text) !important;">{% trans "Actions" %}</th>
+                    </tr>
+                </thead>
+                <tbody style="background-color: var(--app-table-body-bg); color: var(--app-table-body-text);">
+                    <template x-for="ev in filteredEvents" :key="ev.id">
+                        <tr style="border-bottom: 1px solid var(--app-table-border-color);">
+                            <td class="py-3 px-3 font-monospace small text-nowrap" x-text="ev.date_formatted"></td>
+                            <td class="py-3 px-3 fw-semibold" x-text="ev.name"></td>
+                            <td class="py-3 px-3 small opacity-75" x-text="ev.description || '-'"></td>
+                            <td class="py-3 px-3 text-end font-monospace fw-bold" :class="ev.value >= 0 ? 'text-success' : 'text-danger'">
+                                <span x-text="(ev.value >= 0 ? '+' : '') + formatEuro(ev.value) + ' €'"></span>
+                            </td>
+                            <td class="py-2 px-3 text-end text-nowrap">
+                                <div class="table-actions">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary table-action-btn" @click="openEditEventModal(ev)" title="{% trans 'Edit' %}">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <form method="post" :action="'/finance/events/delete/' + ev.id + '/'" onsubmit="return confirm(&quot;{% trans 'Are you sure you want to delete this one-time event?' %}&quot;);">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger table-action-btn" title="{% trans 'Delete' %}">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                    <tr x-show="filteredEvents.length === 0">
+                        <td colspan="5" class="text-center py-5 opacity-75">
+                            <i class="bi bi-calendar-x fs-1 d-block mb-2 opacity-50"></i>
+                            {% trans "No one-time events found." %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Create / Edit One-Time Event Modal -->
+    <div class="modal fade" id="oneTimeEventModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4" style="background-color: var(--app-card-bg); color: var(--app-card-color);">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" x-text="eventEditId ? &quot;{% trans 'Edit One-Time Event' %}&quot; : &quot;{% trans 'New One-Time Event' %}&quot;"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form method="post" :action="eventEditId ? '/finance/events/save/' + eventEditId + '/' : &quot;{% url 'finance:one_time_event_add' %}&quot;">
+                    {% csrf_token %}
+                    <div class="modal-body pt-3">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-uppercase opacity-75">{% trans "Name" %}</label>
+                            <input type="text" name="name" x-model="eventForm.name" class="form-control" placeholder="{% trans 'e.g. Car purchase, Bonus, Inheritance' %}" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase opacity-75">{% trans "Amount (EUR)" %}</label>
+                                <input type="number" step="0.01" name="value" x-model="eventForm.value" class="form-control font-monospace" placeholder="0.00" required>
+                                <span class="form-text small opacity-75">{% trans "Positive for income, negative for expense" %}</span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase opacity-75">{% trans "Date" %}</label>
+                                <input type="date" name="date" x-model="eventForm.date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-uppercase opacity-75">{% trans "Description" %}</label>
+                            <textarea name="description" x-model="eventForm.description" class="form-control" rows="2" placeholder="{% trans 'Optional notes...' %}"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4" style="background: var(--app-gradient); border: none;">{% trans "Save Event" %}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Create / Edit Modal -->
     <div class="modal fade" id="cashFlowModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -627,10 +729,13 @@
         const nextYear = now.getFullYear() + 1;
         const defaultNextStartDate = `${nextYear}-01-01`;
 
+        const initialTab = new URLSearchParams(window.location.search).get('tab') === 'events' ? 'events' : 'all';
+
         return {
             items: {{ cash_flows_json|safe }},
+            events: {{ one_time_events_json|safe }},
             searchQuery: '',
-            activeTab: 'all',
+            activeTab: initialTab,
             categoryFilter: '',
             sortColumn: 'name',
             sortAsc: true,
@@ -639,6 +744,13 @@
             allGroupsCollapsed: false,
 
             editId: null,
+            eventEditId: null,
+            eventForm: {
+                name: '',
+                value: '',
+                date: '',
+                description: ''
+            },
             form: {
                 name: '',
                 value: '',
@@ -734,6 +846,36 @@
                     });
                 }
                 this.collapsedGroups = newCollapsed;
+            },
+
+            get filteredEvents() {
+                const q = this.searchQuery.toLowerCase();
+                return this.events.filter(ev => {
+                    if (!q) return true;
+                    return (ev.name || '').toLowerCase().includes(q) || (ev.description || '').toLowerCase().includes(q) || (ev.date_formatted || '').includes(q);
+                });
+            },
+
+            openAddEventModal() {
+                this.eventEditId = null;
+                this.eventForm = {
+                    name: '',
+                    value: '',
+                    date: '',
+                    description: ''
+                };
+                new bootstrap.Modal(document.getElementById('oneTimeEventModal')).show();
+            },
+
+            openEditEventModal(ev) {
+                this.eventEditId = ev.id;
+                this.eventForm = {
+                    name: ev.name,
+                    value: ev.value,
+                    date: ev.date,
+                    description: ev.description || ''
+                };
+                new bootstrap.Modal(document.getElementById('oneTimeEventModal')).show();
             },
 
             get filteredItems() {

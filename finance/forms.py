@@ -11,7 +11,19 @@ class BankImportForm(forms.Form):
     )
 
 
-from .models import CashFlowSource, Category
+from .models import CashFlowSource, Category, OneTimeEvent
+
+
+class OneTimeEventForm(forms.ModelForm):
+    class Meta:
+        model = OneTimeEvent
+        fields = ['name', 'value', 'date', 'description']
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': _('e.g. Car purchase, Bonus, Inheritance')}),
+            'value': forms.NumberInput(attrs={'class': 'form-control font-monospace', 'step': '0.01', 'placeholder': '0.00'}),
+            'date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}),
+            'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 2, 'placeholder': _('Optional notes...')}),
+        }
 
 class CashFlowSourceForm(forms.ModelForm):
     class Meta:

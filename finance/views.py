@@ -2657,7 +2657,7 @@ def dynamic_theme_css(request):
     return HttpResponse(css_content, content_type="text/css")
 
 
-from .forms import CashFlowSourceForm
+from .forms import CashFlowSourceForm, OneTimeEventForm
 from django.db import transaction
 
 @login_required
@@ -3070,9 +3070,24 @@ def cash_flow_list(request):
 
     surplus_card_icon = SUMMARY_WIDGETS.get('current_assets', {}).get('icon', 'bi-piggy-bank')
 
+    one_time_events_qs = OneTimeEvent.objects.filter(user=user).order_by('date', 'name')
+    events_json = [
+        {
+            'id': ev.id,
+            'name': ev.name,
+            'value': float(ev.value),
+            'date': ev.date.isoformat() if ev.date else '',
+            'date_formatted': ev.date.strftime('%d.%m.%Y') if ev.date else '-',
+            'description': ev.description or '',
+        }
+        for ev in one_time_events_qs
+    ]
+
     context = {
         'cash_flows': manual_cfs,
         'cash_flows_json': json.dumps(items_json),
+        'one_time_events_json': json.dumps(events_json),
+        'one_time_events_count': len(events_json),
         'categories': categories,
         'available_years': available_years,
         'selected_year': selected_year_val,
@@ -3085,6 +3100,7 @@ def cash_flow_list(request):
         'yearly_net_surplus': yearly_net_surplus,
         'today': today,
         'form': CashFlowSourceForm(),
+        'event_form': OneTimeEventForm(),
         'income_card_bg': income_card_bg,
         'income_card_text': income_card_text,
         'income_card_icon': income_card_icon,
@@ -3094,6 +3110,32 @@ def cash_flow_list(request):
         'surplus_card_icon': surplus_card_icon,
     }
     return render(request, 'finance/cash_flow_list.html', context)
+
+
+@login_required
+def one_time_event_save(request, pk=None):
+    user = request.user
+    instance = get_object_or_404(OneTimeEvent, id=pk, user=user) if pk else None
+    if request.method == 'POST':
+        form = OneTimeEventForm(request.POST, instance=instance)
+        if form.is_valid():
+            ev = form.save(commit=False)
+            ev.user = user
+            ev.save()
+            messages.success(request, _('One-time event saved successfully.'))
+        else:
+            messages.error(request, _('Error saving one-time event. Please check your inputs.'))
+    return redirect(f"{reverse('finance:cash_flow_list')}?tab=events")
+
+
+@login_required
+def one_time_event_delete(request, pk):
+    user = request.user
+    ev = get_object_or_404(OneTimeEvent, id=pk, user=user)
+    if request.method == 'POST':
+        ev.delete()
+        messages.success(request, _('One-time event deleted.'))
+    return redirect(f"{reverse('finance:cash_flow_list')}?tab=events")
 
 
 @login_required

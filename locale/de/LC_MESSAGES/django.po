@@ -5661,3 +5661,33 @@ msgstr "✕ Fehler"
 
 msgid "🛑 Gefahr"
 msgstr "🛑 Gefahr"
+
+msgid "e.g. Car purchase, Bonus, Inheritance"
+msgstr "z. B. Autokauf, Bonus, Erbe"
+
+msgid "One-time event saved successfully."
+msgstr "Einmaliges Ereignis erfolgreich gespeichert."
+
+msgid "Error saving one-time event. Please check your inputs."
+msgstr "Fehler beim Speichern des einmaligen Ereignisses. Bitte prüfe deine Eingaben."
+
+msgid "One-time event deleted."
+msgstr "Einmaliges Ereignis gelöscht."
+
+msgid "New Event"
+msgstr "Neues Ereignis"
+
+msgid "Are you sure you want to delete this one-time event?"
+msgstr "Möchtest du dieses einmalige Ereignis wirklich löschen?"
+
+msgid "No one-time events found."
+msgstr "Keine einmaligen Ereignisse gefunden."
+
+msgid "Edit One-Time Event"
+msgstr "Einmaliges Ereignis bearbeiten"
+
+msgid "New One-Time Event"
+msgstr "Neues einmaliges Ereignis"
+
+msgid "Save Event"
+msgstr "Ereignis speichern"
