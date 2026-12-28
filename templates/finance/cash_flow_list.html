@@ -27,9 +27,9 @@
             </button>
             <button class="btn btn-primary app-action-btn shadow-sm"
                     style="background: var(--app-gradient); border: none;"
-                    @click="activeTab === 'events' ? openAddEventModal() : openAddModal()">
+                    @click="mainTab === 'events' ? openAddEventModal() : openAddModal()">
                 <i class="bi bi-plus-lg"></i>
-                <span x-text="activeTab === 'events' ? &quot;{% trans 'New Event' %}&quot; : &quot;{% trans 'New Entry' %}&quot;"></span>
+                <span x-text="mainTab === 'events' ? &quot;{% trans 'New Event' %}&quot; : &quot;{% trans 'New Entry' %}&quot;"></span>
             </button>
         </div>
     </div>
@@ -109,8 +109,24 @@
         {% endfor %}
     </div>
 
+    <!-- Folder-Style Tab Navigation (Directly below KPI bar) -->
+    <ul class="nav folder-tabs-bar mb-4" id="cashFlowFolderTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" :class="mainTab === 'cashflows' ? 'active' : ''" @click="setMainTab('cashflows')" type="button">
+                <i class="bi bi-arrow-down-up me-1"></i>{% trans "Cash Flows" %}
+                <span class="badge rounded-pill bg-body-tertiary text-body ms-1 small" x-text="items.length"></span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" :class="mainTab === 'events' ? 'active' : ''" @click="setMainTab('events')" type="button">
+                <i class="bi bi-calendar-event me-1"></i>{% trans "One-Time Events" %}
+                <span class="badge rounded-pill bg-body-tertiary text-body ms-1 small" x-text="events.length"></span>
+            </button>
+        </li>
+    </ul>
+
     <!-- Filter Bar & Controls (Streamlined with integrated grouping controls) -->
-    <div class="card border-0 shadow-sm rounded-4 mb-3" style="background-color: var(--app-card-bg); color: var(--app-card-color);">
+    <div x-show="mainTab === 'cashflows'" class="card border-0 shadow-sm rounded-4 mb-3" style="background-color: var(--app-card-bg); color: var(--app-card-color);">
         <div class="card-body p-2 px-3">
             <form method="get" id="yearFilterForm" class="row g-2 align-items-center">
                 <div class="col-12 col-sm-6 col-xl-3">
@@ -121,7 +137,7 @@
                         <input type="text" x-model="searchQuery" class="form-control border-start-0" placeholder="{% trans 'Search by name, category, note...' %}">
                     </div>
                 </div>
-                <div class="col-12 col-sm-6 col-xl-4">
+                <div class="col-12 col-sm-6 col-xl-3">
                     <div class="btn-group btn-group-sm w-100 flex-wrap flex-sm-nowrap" role="group">
                         <button type="button" class="btn btn-outline-secondary text-truncate" :class="{'active': activeTab === 'all'}" @click="activeTab = 'all'">
                             {% trans "All" %} (<span x-text="items.length"></span>)
@@ -132,12 +148,9 @@
                         <button type="button" class="btn btn-outline-danger text-truncate" :class="{'active': activeTab === 'expense'}" @click="activeTab = 'expense'">
                             <i class="bi bi-arrow-down-right"></i> {% trans "Expenses" %}
                         </button>
-                        <button type="button" class="btn btn-outline-primary text-truncate" :class="{'active': activeTab === 'events'}" @click="activeTab = 'events'">
-                            <i class="bi bi-calendar-event"></i> {% trans "One-Time Events" %} (<span x-text="events.length"></span>)
-                        </button>
                     </div>
                 </div>
-                <div class="col-6 col-md-4 col-xl-2" x-show="activeTab !== 'events'">
+                <div class="col-6 col-md-4 col-xl-2">
                     <select x-model="categoryFilter" class="form-select form-select-sm">
                         <option value="">{% trans "All Categories" %}</option>
                         {% for cat in categories %}
@@ -145,7 +158,7 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-6 col-md-4 col-xl-2" x-show="activeTab !== 'events'">
+                <div class="col-6 col-md-4 col-xl-2">
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-transparent border-end-0 text-muted" title="{% trans 'Filter by Year' %}">
                             <i class="bi bi-calendar3"></i>
@@ -160,7 +173,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-12 col-md-4 col-xl-1 text-end">
+                <div class="col-12 col-md-4 col-xl-2 text-end">
                     <button type="button" class="btn btn-sm btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-1"
                             @click="resetAllFilters()"
                             title="{% trans 'Reset all search, sorting and grouping settings' %}">
@@ -192,7 +205,7 @@
     </div>
 
     <!-- Cash Flows Table (Optimized Layout: 5 data columns + 1 tight action column) -->
-    <div x-show="activeTab !== 'events'" class="card shadow-sm rounded-4 overflow-hidden mb-5" style="color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
+    <div x-show="mainTab === 'cashflows'" class="card shadow-sm rounded-4 overflow-hidden mb-5" style="color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
         <div class="card-header border-0 d-flex justify-content-between align-items-center py-2 px-3">
             <h5 class="mb-0 fw-bold fs-6">
                 <i class="bi bi-arrow-down-up me-2"></i>{% trans "Cash Flows" %}
@@ -432,8 +445,27 @@
         </div>
     </div>
 
-    <!-- One-Time Events Table -->
-    <div x-show="activeTab === 'events'" x-cloak class="card shadow-sm rounded-4 overflow-hidden mb-5" style="color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
+    <!-- One-Time Events Section -->
+    <div x-show="mainTab === 'events'" x-cloak>
+        <div class="card border-0 shadow-sm rounded-4 mb-3" style="background-color: var(--app-card-bg); color: var(--app-card-color);">
+            <div class="card-body p-2 px-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-transparent border-end-0 text-muted">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" x-model="eventSearchQuery" class="form-control border-start-0" placeholder="{% trans 'Search by name, category, note...' %}">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-xl-8 text-md-end small opacity-75">
+                        {% trans "Positive for income, negative for expense" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm rounded-4 overflow-hidden mb-5" style="color: var(--app-card-color); border: 1px solid var(--app-table-border-color);">
         <div class="card-header border-0 d-flex justify-content-between align-items-center py-2 px-3">
             <h5 class="mb-0 fw-bold fs-6">
                 <i class="bi bi-calendar-event me-2"></i>{% trans "One-Time Events" %}
@@ -488,6 +520,7 @@
                     </tr>
                 </tbody>
             </table>
+        </div>
         </div>
     </div>
 
@@ -729,13 +762,15 @@
         const nextYear = now.getFullYear() + 1;
         const defaultNextStartDate = `${nextYear}-01-01`;
 
-        const initialTab = new URLSearchParams(window.location.search).get('tab') === 'events' ? 'events' : 'all';
+        const initialMainTab = new URLSearchParams(window.location.search).get('tab') === 'events' ? 'events' : 'cashflows';
 
         return {
             items: {{ cash_flows_json|safe }},
             events: {{ one_time_events_json|safe }},
+            mainTab: initialMainTab,
             searchQuery: '',
-            activeTab: initialTab,
+            eventSearchQuery: '',
+            activeTab: 'all',
             categoryFilter: '',
             sortColumn: 'name',
             sortAsc: true,
@@ -848,8 +883,19 @@
                 this.collapsedGroups = newCollapsed;
             },
 
+            setMainTab(tab) {
+                this.mainTab = tab;
+                const url = new URL(window.location.href);
+                if (tab === 'events') {
+                    url.searchParams.set('tab', 'events');
+                } else {
+                    url.searchParams.delete('tab');
+                }
+                window.history.replaceState({}, '', url.toString());
+            },
+
             get filteredEvents() {
-                const q = this.searchQuery.toLowerCase();
+                const q = this.eventSearchQuery.toLowerCase();
                 return this.events.filter(ev => {
                     if (!q) return true;
                     return (ev.name || '').toLowerCase().includes(q) || (ev.description || '').toLowerCase().includes(q) || (ev.date_formatted || '').includes(q);
