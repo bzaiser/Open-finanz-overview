@@ -112,7 +112,7 @@ def calculate_protection_audit(user, situation_override=None, life_stage=None):
     has_children = bool(dependent_children) or (situation == 'single_parent' and not profile_children)
 
     for cf in cash_flows:
-        amt = (cf.value or Decimal('0.00')) if cf.frequency == 'monthly' else ((cf.value or Decimal('0.00')) / Decimal('12'))
+        amt = cf.exact_monthly_amount
         if cf.is_income:
             total_income += amt
             if not profile_children and (cf.template_id in {'inc_kindergeld', 'inc_kinderzuschlag', 'inc_unterhalt'} or 'kindergeld' in (cf.name or '').lower()):
@@ -164,11 +164,7 @@ def calculate_protection_audit(user, situation_override=None, life_stage=None):
             continue
         if ins.end_date and ins.end_date < today:
             continue
-        prem = (ins.premium_amount or Decimal('0.00')) if ins.payment_frequency == 'monthly' else (
-            ((ins.premium_amount or Decimal('0.00')) / Decimal('3')) if ins.payment_frequency == 'quarterly' else
-            (((ins.premium_amount or Decimal('0.00')) / Decimal('6')) if ins.payment_frequency == 'semi_annual' else
-             ((ins.premium_amount or Decimal('0.00')) / Decimal('12')))
-        )
+        prem = ins.exact_monthly_premium_amount
         monthly_insurance_premiums += prem
         if ins.include_in_cashflow and ins.linked_cash_flow_id is None:
             monthly_expenses += prem

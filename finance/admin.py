@@ -450,6 +450,12 @@ def duplicate_and_increment_cashflow(modeladmin, request, queryset):
         if obj.frequency == 'yearly':
             obj.start_date = add_years(obj.start_date, 1)
             obj.end_date = add_years(obj.end_date, 1)
+        elif obj.frequency == 'semi_annual':
+            obj.start_date = add_months(obj.start_date, 6)
+            obj.end_date = add_months(obj.end_date, 6)
+        elif obj.frequency == 'quarterly':
+            obj.start_date = add_months(obj.start_date, 3)
+            obj.end_date = add_months(obj.end_date, 3)
         elif obj.frequency == 'monthly':
             obj.start_date = add_months(obj.start_date, 1)
             obj.end_date = add_months(obj.end_date, 1)

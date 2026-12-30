@@ -724,7 +724,7 @@ class SimulationEngine:
                     rate = self.salary_increase if cf.is_income else effective_inflation_rate
                     amount = amount * ((1 + rate) ** year_passed_decimal)
 
-                val = amount if cf.frequency == 'monthly' else amount / 12
+                val = (amount * cf.payments_per_year) / Decimal('12')
 
                 if cf.is_income and scenario_type == 'market_crash' and scenario_active:
                     cf_name_low = (cf.name or '').lower()

@@ -266,7 +266,7 @@
                                                             </div>
                                                             <div class="d-flex justify-content-between align-items-center opacity-75 mt-1" style="font-size: var(--app-fs-xs);">
                                                                 <span class="badge wizard-badge-muted" x-text="item.category_name"></span>
-                                                                <span class="opacity-75" x-text="item.frequency === 'monthly' ? 'Monatlich' : 'Jährlich'"></span>
+                                                                <span class="opacity-75" x-text="item.frequency === 'monthly' ? &quot;{% trans 'Monthly' %}&quot; : (item.frequency === 'quarterly' ? &quot;{% trans 'Quarterly' %}&quot; : (item.frequency === 'semi_annual' ? &quot;{% trans 'Semi-annual' %}&quot; : &quot;{% trans 'Yearly' %}&quot;))"></span>
                                                             </div>
                                                         </label>
                                                     </div>
@@ -680,8 +680,10 @@
                 </div>
                 <div class="col-md-2">
                     <select x-model="exp.frequency" class="form-select">
-                        <option value="monthly">Monatlich</option>
-                        <option value="yearly">Jährlich</option>
+                        <option value="monthly">{% trans "Monthly" %}</option>
+                        <option value="quarterly">{% trans "Quarterly" %}</option>
+                        <option value="semi_annual">{% trans "Semi-annual" %}</option>
+                        <option value="yearly">{% trans "Yearly" %}</option>
                     </select>
                 </div>
                 <div class="col-md-2">

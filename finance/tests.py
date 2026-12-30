@@ -1218,3 +1218,143 @@ class AssetModalSaveTests(TestCase):
             },
         ).get_forecast()
         self.assertGreater(max(pt["accumulated_cash"] for pt in fc_death), 75000.0)
+
+
+class CashFlowFrequencyTests(TestCase):
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(username="freq_user", password="secret")
+
+    def test_cash_flow_and_insurance_frequency_properties(self):
+        cases = [
+            ("monthly", Decimal("100.00"), Decimal("100.00"), Decimal("1200.00")),
+            ("quarterly", Decimal("300.00"), Decimal("100.00"), Decimal("1200.00")),
+            ("semi_annual", Decimal("600.00"), Decimal("100.00"), Decimal("1200.00")),
+            ("yearly", Decimal("1200.00"), Decimal("100.00"), Decimal("1200.00")),
+        ]
+        for freq, val, exp_monthly, exp_yearly in cases:
+            cf = CashFlowSource.objects.create(
+                user=self.user,
+                name=f"CF {freq}",
+                value=val,
+                is_income=False,
+                frequency=freq,
+            )
+            self.assertEqual(cf.monthly_amount, exp_monthly, f"CF monthly_amount failed for {freq}")
+            self.assertEqual(cf.exact_monthly_amount, exp_monthly, f"CF exact_monthly_amount failed for {freq}")
+            self.assertEqual(cf.yearly_amount, exp_yearly, f"CF yearly_amount failed for {freq}")
+
+            ins = InsurancePolicy.objects.create(
+                user=self.user,
+                name=f"INS {freq}",
+                insurance_type="liability",
+                premium_amount=val,
+                payment_frequency=freq,
+            )
+            self.assertEqual(ins.monthly_premium_amount, exp_monthly, f"INS monthly_premium_amount failed for {freq}")
+            self.assertEqual(ins.yearly_premium_amount, exp_yearly, f"INS yearly_premium_amount failed for {freq}")
+
+    def test_cash_flow_list_sums_and_json_for_all_frequencies(self):
+        CashFlowSource.objects.create(
+            user=self.user, name="Gehalt", value=Decimal("3000.00"), is_income=True, frequency="monthly"
+        )
+        CashFlowSource.objects.create(
+            user=self.user, name="GEZ", value=Decimal("55.08"), is_income=False, frequency="quarterly"
+        )
+        CashFlowSource.objects.create(
+            user=self.user, name="Steuer", value=Decimal("240.00"), is_income=False, frequency="semi_annual"
+        )
+        CashFlowSource.objects.create(
+            user=self.user, name="Haftpflicht", value=Decimal("120.00"), is_income=False, frequency="yearly"
+        )
+
+        self.client.force_login(self.user)
+        resp = self.client.get(reverse("finance:cash_flow_list"))
+        self.assertEqual(resp.status_code, 200)
+        # Monthly expenses: 18.36 + 40.00 + 10.00 = 68.36
+        # Yearly expenses: 220.32 + 480.00 + 120.00 = 820.32
+        self.assertEqual(resp.context["monthly_income_sum"], Decimal("3000.00"))
+        self.assertEqual(resp.context["yearly_income_sum"], Decimal("36000.00"))
+        self.assertEqual(resp.context["monthly_expense_sum"], Decimal("68.36"))
+        self.assertEqual(resp.context["yearly_expense_sum"], Decimal("820.32"))
+
+        import json
+        items = json.loads(resp.context["cash_flows_json"])
+        by_name = {item["name"]: item for item in items}
+        self.assertEqual(by_name["GEZ"]["monthly_amount"], 18.36)
+        self.assertEqual(by_name["GEZ"]["yearly_amount"], 220.32)
+        self.assertEqual(by_name["Steuer"]["monthly_amount"], 40.0)
+        self.assertEqual(by_name["Steuer"]["yearly_amount"], 480.0)
+        self.assertEqual(by_name["Gehalt"]["yearly_amount"], 36000.0)
+
+    def test_forecast_engine_handles_quarterly_and_semi_annual(self):
+        from finance.services import SimulationEngine
+
+        CashFlowSource.objects.create(
+            user=self.user, name="Quartalsbeitrag", value=Decimal("300.00"), is_income=False, frequency="quarterly",
+            is_inflation_adjusted=False,
+        )
+        CashFlowSource.objects.create(
+            user=self.user, name="Halbjahresbeitrag", value=Decimal("600.00"), is_income=False, frequency="semi_annual",
+            is_inflation_adjusted=False,
+        )
+        engine = SimulationEngine(self.user, simulation_params={"months": 1})
+        forecast = engine.get_forecast()
+        self.assertTrue(len(forecast) > 0)
+        # First month expense should be 100 + 100 = 200
+        self.assertAlmostEqual(float(forecast[0]["monthly_expenses"]), 200.0, places=2)
+
+    def test_tax_risk_and_benefits_handle_all_frequencies(self):
+        from finance.services_risk import calculate_protection_audit
+        from finance.services_benefits import calculate_elterngeld_and_benefits
+        from finance.services_tax import calculate_holistic_tax_cockpit
+
+        CashFlowSource.objects.create(
+            user=self.user, name="Einkommen Q", value=Decimal("9000.00"), is_income=True, frequency="quarterly"
+        )
+        CashFlowSource.objects.create(
+            user=self.user, name="Ausgabe HJ", value=Decimal("1200.00"), is_income=False, frequency="semi_annual"
+        )
+        audit = calculate_protection_audit(self.user)
+        self.assertEqual(audit["total_income_monthly"], 3000.0)
+        self.assertEqual(audit["monthly_expenses"], 200.0)
+
+        benefits = calculate_elterngeld_and_benefits(self.user)
+        self.assertEqual(benefits["net_primary_m"], 3000.0)
+
+        cockpit = calculate_holistic_tax_cockpit(self.user)
+        self.assertIn("current_row", cockpit)
+
+    def test_annual_adjustment_wizard_preserves_quarterly_and_syncs_insurance(self):
+        today = timezone.localdate()
+        old_cf = CashFlowSource.objects.create(
+            user=self.user,
+            name="Quartals-Versicherung",
+            value=Decimal("150.00"),
+            is_income=False,
+            frequency="quarterly",
+            start_date=today - datetime.timedelta(days=365),
+        )
+        policy = InsurancePolicy.objects.create(
+            user=self.user,
+            name="Q-Police",
+            insurance_type="liability",
+            premium_amount=Decimal("150.00"),
+            payment_frequency="quarterly",
+            linked_cash_flow=old_cf,
+        )
+        self.client.force_login(self.user)
+        resp = self.client.post(
+            reverse("finance:cash_flow_annual_adjustment"),
+            {
+                "selected_items": [str(old_cf.pk)],
+                "new_start_date": today.isoformat(),
+                "adjustment_percent": "10",
+            },
+        )
+        self.assertEqual(resp.status_code, 302)
+        new_cf = CashFlowSource.objects.filter(user=self.user, name="Quartals-Versicherung").exclude(pk=old_cf.pk).get()
+        self.assertEqual(new_cf.frequency, "quarterly")
+        self.assertEqual(new_cf.value, Decimal("165.00"))
+        policy.refresh_from_db()
+        self.assertEqual(policy.payment_frequency, "quarterly")
+        self.assertEqual(policy.premium_amount, Decimal("165.00"))

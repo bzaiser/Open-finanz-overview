@@ -1213,7 +1213,7 @@ def dashboard_view(request):
         if (not cf.start_date or cf.start_date.replace(day=1) <= target_date) and \
            (not cf.end_date or cf.end_date.replace(day=1) >= target_date):
             sim_val = month_cf_values.get(str(cf.id))
-            amt = sim_val if sim_val is not None else (float(cf.value) if cf.frequency == 'monthly' else float(cf.value) / 12)
+            amt = sim_val if sim_val is not None else float(cf.exact_monthly_amount)
             if amt > 0:
                 table_data_income.append({
                     'name': cf.name, 
@@ -1316,7 +1316,7 @@ def dashboard_view(request):
         if (not cf.start_date or cf.start_date.replace(day=1) <= target_date) and \
            (not cf.end_date or cf.end_date.replace(day=1) >= target_date):
             sim_val = month_cf_values.get(str(cf.id))
-            amt = sim_val if sim_val is not None else (float(cf.value) if cf.frequency == 'monthly' else float(cf.value) / 12)
+            amt = sim_val if sim_val is not None else float(cf.exact_monthly_amount)
             if amt > 0:
                 table_data_expense.append({
                     'name': cf.name, 
@@ -2692,6 +2692,8 @@ def cash_flow_list(request):
             'name': cf.name,
             'value': Decimal(str(cf.value)),
             'monthly_amount': Decimal(str(cf.monthly_amount)),
+            'exact_monthly_amount': cf.exact_monthly_amount,
+            'yearly_amount': Decimal(str(cf.yearly_amount)),
             'is_income': cf.is_income,
             'frequency': cf.frequency,
             'frequency_display': str(cf.get_frequency_display()),
@@ -2917,6 +2919,8 @@ def cash_flow_list(request):
                 'name': f"{_('Insurance')}: {ins.name}",
                 'value': Decimal(str(ins.premium_amount)),
                 'monthly_amount': Decimal(str(ins.monthly_premium_amount)),
+                'exact_monthly_amount': ins.exact_monthly_premium_amount,
+                'yearly_amount': Decimal(str(ins.yearly_premium_amount)),
                 'is_income': False,
                 'frequency': ins.payment_frequency,
                 'frequency_display': str(ins.get_payment_frequency_display()),
@@ -2973,9 +2977,12 @@ def cash_flow_list(request):
         item['is_expired_in_selected_year'] = not is_currently_running
         
         if is_active:
-            m_val = item['monthly_amount']
-            y_val = m_val * Decimal('12') if item['frequency'] == 'monthly' else item['value']
-            m_exact = item['value'] if item['frequency'] == 'monthly' else (y_val / Decimal('12'))
+            y_val = item.get('yearly_amount')
+            if y_val is None:
+                y_val = (item['monthly_amount'] * Decimal('12')).quantize(Decimal('0.01'))
+            m_exact = item.get('exact_monthly_amount')
+            if m_exact is None:
+                m_exact = item['monthly_amount']
             
             # Only add to MONTHLY metric cards if the item is currently active (not expired)
             if is_currently_running:
@@ -3027,6 +3034,7 @@ def cash_flow_list(request):
             'name': item['name'],
             'value': float(item['value']),
             'monthly_amount': float(item['monthly_amount']),
+            'yearly_amount': float(item.get('yearly_amount', item['monthly_amount'] * Decimal('12'))),
             'is_income': item['is_income'],
             'frequency': item['frequency'],
             'frequency_display': item['frequency_display'],
@@ -3457,7 +3465,7 @@ def pension_plan_view(request):
             start_ok = not cf.start_date or cf.start_date <= check_date
             end_ok = not cf.end_date or cf.end_date >= check_date
             if start_ok and end_ok:
-                amt = cf.value if cf.frequency == 'monthly' else ((cf.value or Decimal('0.00')) / Decimal('12'))
+                amt = cf.exact_monthly_amount
                 if y > current_year and (cf.is_inflation_adjusted or not cf.end_date):
                     years_inf = y - current_year
                     amt = amt * ((Decimal('1.0') + inflation_rate) ** Decimal(str(years_inf)))
@@ -3543,7 +3551,7 @@ def pension_plan_view(request):
             start_ok = not cf.start_date or cf.start_date <= check_date
             end_ok = not cf.end_date or cf.end_date >= check_date
             if start_ok and end_ok:
-                amt = cf.monthly_amount
+                amt = cf.exact_monthly_amount
                 if y > current_year and cf.is_inflation_adjusted:
                     years_inf = y - current_year
                     amt = amt * ((Decimal('1.0') + inflation_rate) ** Decimal(str(years_inf)))
@@ -4984,7 +4992,7 @@ def assets_overview_view(request):
     # Emergency Fund Health Check calculation (unified across all active outflow sources)
     monthly_expenses = Decimal('0.00')
     for exp in CashFlowSource.objects.filter(CashFlowSource.active_on_q(ref_date=today), user=user, is_income=False):
-        monthly_expenses += (exp.value if exp.frequency == 'monthly' else ((exp.value or Decimal('0.00')) / Decimal('12')))
+        monthly_expenses += exp.exact_monthly_amount
     for re in RealEstate.objects.filter(user=user, is_sold=False):
         if (not re.acquisition_date or re.acquisition_date <= today) and (not re.sale_date or re.sale_date > today):
             monthly_expenses += (re.maintenance_costs_monthly or Decimal('0.00')) + (re.ancillary_costs_monthly or Decimal('0.00'))

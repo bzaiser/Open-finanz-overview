@@ -87,8 +87,7 @@ def calculate_elterngeld_and_benefits(user, tax_cockpit=None):
     for cf in cfs:
         if cf.end_date and cf.end_date < today:
             continue
-        mult = 1.0 if cf.frequency == 'monthly' else (1.0 / 3.0 if cf.frequency == 'quarterly' else (1.0 / 12.0 if cf.frequency == 'yearly' else 0.0))
-        val_m = float(cf.value or 0) * mult
+        val_m = float(cf.exact_monthly_amount)
         tid = (cf.template_id or '').lower()
         name_l = (cf.name or '').lower()
         if cf.is_income:

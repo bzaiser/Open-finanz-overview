@@ -414,8 +414,7 @@ def calculate_holistic_tax_cockpit(user, portfolio_tax_vv=None, rental_objects_m
         hay = f"{name_l} {cat_l} {cf.template_id or ''}"
         if any(k in hay for k in ('kindergeld', 'miete', 'kaltmiete', 'warmmiete', 'pacht', 'dividende', 'zins')):
             continue
-        mult = 12.0 if cf.frequency == 'monthly' else (4.0 if cf.frequency == 'quarterly' else (1.0 if cf.frequency == 'yearly' else 0.0))
-        amt_yr = float(cf.value or 0) * mult
+        amt_yr = float(cf.yearly_amount)
         if cf.owner_role == 'partner':
             net_earned_p2_annual += amt_yr
         else:

@@ -289,18 +289,18 @@
                             </div>
                         </th>
 
-                        <!-- Header: Amount -->
+                        <!-- Header: Yearly -->
                         <th class="py-3 px-3 text-end text-nowrap user-select-none" style="background-color: var(--app-table-header-bg) !important; color: var(--app-table-header-text) !important;">
                             <div class="d-flex align-items-center justify-content-end gap-2">
-                                <span @click="sortBy('value')" style="cursor: pointer;" class="fw-bold me-2">
-                                    {% trans "Amount" %}
+                                <span @click="sortBy('yearly_amount')" style="cursor: pointer;" class="fw-bold me-2">
+                                    {% trans "Yearly" %}
                                 </span>
                                 <div class="d-inline-flex align-items-center" style="gap: 4px;">
                                     <i class="bi p-1" 
-                                       :class="getSortIcon('value')" 
-                                       :style="sortColumn === 'value' ? 'color: #ff9800 !important; font-weight: bold;' : 'color: inherit; opacity: 0.75;'" 
-                                       @click.stop="sortBy('value')" 
-                                       title="{% trans 'Sort by Original Amount' %}" style="cursor: pointer;"></i>
+                                       :class="getSortIcon('yearly_amount')" 
+                                       :style="sortColumn === 'yearly_amount' ? 'color: #ff9800 !important; font-weight: bold;' : 'color: inherit; opacity: 0.75;'" 
+                                       @click.stop="sortBy('yearly_amount')" 
+                                       title="{% trans 'Sort by Yearly Amount' %}" style="cursor: pointer;"></i>
                                 </div>
                             </div>
                         </th>
@@ -336,7 +336,8 @@
                                 <span x-text="(item.is_income ? '+' : '-') + formatEuro(item.monthly_amount) + ' €'"></span>
                             </td>
                             <td class="py-3 px-3 text-end font-monospace fw-bold" :class="item.is_income ? 'text-success' : 'text-danger'">
-                                <span x-text="(item.is_income ? '+' : '-') + formatEuro(item.value) + ' € / ' + getFrequencySuffix(item)"></span>
+                                <span class="d-block" x-text="(item.is_income ? '+' : '-') + formatEuro(item.yearly_amount) + ' €'"></span>
+                                <span class="d-block small opacity-75 fw-normal" style="font-size: var(--app-fs-xs);" x-text="formatOriginalHint(item)"></span>
                             </td>
                             <td class="py-2 px-3 text-end text-nowrap">
                                 <div class="table-actions">
@@ -387,7 +388,11 @@
                                 <span x-show="group.totalIncome > 0" class="text-success me-2" x-text="'+' + formatEuro(group.totalIncome) + ' €'"></span>
                                 <span x-show="group.totalExpense > 0" class="text-danger" x-text="'-' + formatEuro(group.totalExpense) + ' €'"></span>
                             </td>
-                            <td colspan="2" class="py-2 px-2"></td>
+                            <td class="py-2 px-3 text-end font-monospace small">
+                                <span x-show="group.totalIncomeYearly > 0" class="text-success me-2" x-text="'+' + formatEuro(group.totalIncomeYearly) + ' €'"></span>
+                                <span x-show="group.totalExpenseYearly > 0" class="text-danger" x-text="'-' + formatEuro(group.totalExpenseYearly) + ' €'"></span>
+                            </td>
+                            <td class="py-2 px-2"></td>
                         </tr>
 
                         <!-- Group Item Rows -->
@@ -415,7 +420,8 @@
                                     <span x-text="(item.is_income ? '+' : '-') + formatEuro(item.monthly_amount) + ' €'"></span>
                                 </td>
                                 <td class="py-3 px-3 text-end font-monospace fw-bold" :class="item.is_income ? 'text-success' : 'text-danger'">
-                                    <span x-text="(item.is_income ? '+' : '-') + formatEuro(item.value) + ' € / ' + getFrequencySuffix(item)"></span>
+                                    <span class="d-block" x-text="(item.is_income ? '+' : '-') + formatEuro(item.yearly_amount) + ' €'"></span>
+                                    <span class="d-block small opacity-75 fw-normal" style="font-size: var(--app-fs-xs);" x-text="formatOriginalHint(item)"></span>
                                 </td>
                                 <td class="py-2 px-3 text-end text-nowrap">
                                     <div class="table-actions">
@@ -618,9 +624,19 @@
                                 <label class="form-label small fw-bold text-uppercase opacity-75">{% trans "Frequency" %}</label>
                                 <select name="frequency" x-model="form.frequency" class="form-select">
                                     <option value="monthly">{% trans "Monthly" %}</option>
+                                    <option value="quarterly">{% trans "Quarterly" %}</option>
+                                    <option value="semi_annual">{% trans "Semi-annual" %}</option>
                                     <option value="yearly">{% trans "Yearly" %}</option>
                                 </select>
                             </div>
+                        </div>
+
+                        <div x-show="form.value !== '' && !isNaN(parseFloat(form.value))" class="mb-3 px-2 py-1 rounded-3 small d-flex flex-wrap justify-content-between align-items-center gap-2" style="background-color: var(--app-table-filter-bg);">
+                            <span class="font-monospace opacity-85" x-text="getFormConversionPreview()"></span>
+                            <button type="button" x-show="canConvertFormAmount()" @click="convertFormAmount()" class="btn btn-sm btn-outline-primary py-0 px-2 rounded-pill" style="font-size: var(--app-fs-xs);">
+                                <i class="bi bi-arrow-left-right me-1"></i>
+                                <span x-text="getConvertButtonLabel()"></span>
+                            </button>
                         </div>
 
                         <div class="row g-2 mb-3">
@@ -841,6 +857,7 @@
             },
 
             editId: null,
+            originalFrequency: 'monthly',
             eventEditId: null,
             eventForm: {
                 name: '',
@@ -872,10 +889,56 @@
                 return Number(val).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             },
 
+            getFrequencyFactor(freq) {
+                if (freq === 'monthly') return 12;
+                if (freq === 'quarterly') return 4;
+                if (freq === 'semi_annual') return 2;
+                return 1;
+            },
+
             getFrequencySuffix(item) {
-                if (item.frequency === 'monthly') return '{% trans "M" %}';
-                if (item.frequency === 'yearly') return '{% trans "J" %}';
+                if (item.frequency === 'monthly') return "{% trans 'M' %}";
+                if (item.frequency === 'quarterly') return "{% trans 'Q' %}";
+                if (item.frequency === 'semi_annual') return "{% trans 'SA' %}";
+                if (item.frequency === 'yearly') return "{% trans 'J' %}";
                 return item.frequency_display;
+            },
+
+            formatOriginalHint(item) {
+                if (item.frequency === 'yearly') return "{% trans 'Yearly' %}";
+                return this.formatEuro(item.value) + ' € / ' + this.getFrequencySuffix(item);
+            },
+
+            getFormConversionPreview() {
+                const raw = parseFloat(String(this.form.value).replace(',', '.'));
+                if (isNaN(raw)) return '';
+                const yearly = raw * this.getFrequencyFactor(this.form.frequency);
+                const monthly = yearly / 12;
+                return '= ' + this.formatEuro(monthly) + ' € / ' + "{% trans 'month' %}" + ' · ' + this.formatEuro(yearly) + ' € / ' + "{% trans 'year' %}";
+            },
+
+            canConvertFormAmount() {
+                if (!this.editId) return false;
+                if (this.form.frequency === this.originalFrequency) return false;
+                const raw = parseFloat(String(this.form.value).replace(',', '.'));
+                return !isNaN(raw) && raw > 0;
+            },
+
+            getConvertedAmountValue() {
+                const raw = parseFloat(String(this.form.value).replace(',', '.'));
+                if (isNaN(raw)) return 0;
+                const yearly = raw * this.getFrequencyFactor(this.originalFrequency);
+                return Math.round((yearly / this.getFrequencyFactor(this.form.frequency)) * 100) / 100;
+            },
+
+            getConvertButtonLabel() {
+                return "{% trans 'Convert amount' %}" + ' (→ ' + this.formatEuro(this.getConvertedAmountValue()) + ' €)';
+            },
+
+            convertFormAmount() {
+                if (!this.canConvertFormAmount()) return;
+                this.form.value = this.getConvertedAmountValue().toFixed(2);
+                this.originalFrequency = this.form.frequency;
             },
 
             resetAllFilters() {
@@ -922,7 +985,7 @@
 
             getSortIcon(col) {
                 if (this.sortColumn !== col) return 'bi-arrow-down-up';
-                if (['monthly_amount', 'value'].includes(col)) {
+                if (['monthly_amount', 'yearly_amount', 'value'].includes(col)) {
                     return this.sortAsc ? 'bi-sort-numeric-down' : 'bi-sort-numeric-down-alt';
                 }
                 return this.sortAsc ? 'bi-sort-alpha-down' : 'bi-sort-alpha-down-alt';
@@ -1058,14 +1121,19 @@
                             groupName: gName,
                             items: [],
                             totalIncome: 0,
-                            totalExpense: 0
+                            totalExpense: 0,
+                            totalIncomeYearly: 0,
+                            totalExpenseYearly: 0
                         };
                     }
                     map[gName].items.push(item);
+                    const yAmt = Number(item.yearly_amount ?? (item.monthly_amount * 12));
                     if (item.is_income) {
                         map[gName].totalIncome += item.monthly_amount;
+                        map[gName].totalIncomeYearly += yAmt;
                     } else {
                         map[gName].totalExpense += item.monthly_amount;
+                        map[gName].totalExpenseYearly += yAmt;
                     }
                 });
                 return Object.values(map);
@@ -1080,6 +1148,7 @@
 
             openAddModal() {
                 this.editId = null;
+                this.originalFrequency = 'monthly';
                 this.form = {
                     name: '',
                     value: '',
@@ -1097,6 +1166,7 @@
             openEditModalFromObj(item) {
                 if (!item.can_edit) return;
                 this.editId = item.raw_id;
+                this.originalFrequency = item.frequency;
                 this.form = {
                     name: item.name,
                     value: item.value,

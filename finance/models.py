@@ -43,11 +43,23 @@ class Category(models.Model):
     def __str__(self):
         return self.translated_name
 
+FREQUENCY_PAYMENTS_PER_YEAR = {
+    'monthly': Decimal('12'),
+    'quarterly': Decimal('4'),
+    'semi_annual': Decimal('2'),
+    'yearly': Decimal('1'),
+}
+
+FREQUENCY_CHOICES = [
+    ('monthly', _('Monthly')),
+    ('quarterly', _('Quarterly')),
+    ('semi_annual', _('Semi-annual')),
+    ('yearly', _('Yearly')),
+]
+
+
 class CashFlowSource(models.Model):
-    FREQUENCY_CHOICES = [
-        ('monthly', _('Monthly')),
-        ('yearly', _('Yearly')),
-    ]
+    FREQUENCY_CHOICES = FREQUENCY_CHOICES
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='cash_flows')
     name = models.CharField(_("Display Name"), max_length=100)
@@ -67,10 +79,24 @@ class CashFlowSource(models.Model):
         verbose_name_plural = _("Cash Flow Sources")
 
     @property
+    def payments_per_year(self):
+        return FREQUENCY_PAYMENTS_PER_YEAR.get(self.frequency, Decimal('12'))
+
+    @property
+    def exact_monthly_amount(self):
+        if not self.value:
+            return Decimal('0.00')
+        return (self.value * self.payments_per_year) / Decimal('12')
+
+    @property
     def monthly_amount(self):
-        if self.frequency == 'yearly' and self.value:
-            return (self.value / Decimal('12')).quantize(Decimal('0.01'))
-        return self.value
+        return self.exact_monthly_amount.quantize(Decimal('0.01'))
+
+    @property
+    def yearly_amount(self):
+        if not self.value:
+            return Decimal('0.00')
+        return (self.value * self.payments_per_year).quantize(Decimal('0.01'))
 
     def __str__(self):
         return f"{self.name} ({self.value})"
@@ -668,10 +694,7 @@ class InsurancePolicy(models.Model):
         ('children', _('Kinder')),
     ]
 
-    FREQUENCY_CHOICES = [
-        ('monthly', _('Monthly')),
-        ('yearly', _('Yearly')),
-    ]
+    FREQUENCY_CHOICES = FREQUENCY_CHOICES
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='insurances')
     name = models.CharField(_("Bezeichnung / Tarif"), max_length=120)
@@ -718,12 +741,24 @@ class InsurancePolicy(models.Model):
         ordering = ['insurance_type', 'name']
 
     @property
-    def monthly_premium_amount(self):
+    def payments_per_year(self):
+        return FREQUENCY_PAYMENTS_PER_YEAR.get(self.payment_frequency, Decimal('12'))
+
+    @property
+    def exact_monthly_premium_amount(self):
         if not self.premium_amount:
             return Decimal('0.00')
-        if self.payment_frequency == 'yearly':
-            return (self.premium_amount / Decimal('12')).quantize(Decimal('0.01'))
-        return self.premium_amount
+        return (self.premium_amount * self.payments_per_year) / Decimal('12')
+
+    @property
+    def monthly_premium_amount(self):
+        return self.exact_monthly_premium_amount.quantize(Decimal('0.01'))
+
+    @property
+    def yearly_premium_amount(self):
+        if not self.premium_amount:
+            return Decimal('0.00')
+        return (self.premium_amount * self.payments_per_year).quantize(Decimal('0.01'))
 
     def __str__(self):
         return f"{self.name} ({self.get_insurance_type_display()})"

@@ -1686,8 +1686,10 @@
                             <div class="col-md-4">
                                 <label class="form-label small fw-bold text-uppercase opacity-75">{% trans "Zahlungsweise" %}</label>
                                 <select name="payment_frequency" x-model="insuranceForm.payment_frequency" class="form-select">
-                                    <option value="monthly">{% trans "Monatlich" %}</option>
-                                    <option value="yearly">{% trans "Jährlich" %}</option>
+                                    <option value="monthly">{% trans "Monthly" %}</option>
+                                    <option value="quarterly">{% trans "Quarterly" %}</option>
+                                    <option value="semi_annual">{% trans "Semi-annual" %}</option>
+                                    <option value="yearly">{% trans "Yearly" %}</option>
                                 </select>
                             </div>
                         </div>

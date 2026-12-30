@@ -5691,3 +5691,24 @@ msgstr "Neues einmaliges Ereignis"
 
 msgid "Save Event"
 msgstr "Ereignis speichern"
+
+msgid "Quarterly"
+msgstr "Vierteljährlich"
+
+msgid "Semi-annual"
+msgstr "Halbjährlich"
+
+msgid "Sort by Yearly Amount"
+msgstr "Nach Jahresbetrag sortieren"
+
+msgid "Convert amount"
+msgstr "Betrag umrechnen"
+
+msgid "month"
+msgstr "Monat"
+
+msgid "Q"
+msgstr "Vj."
+
+msgid "SA"
+msgstr "Hj."
