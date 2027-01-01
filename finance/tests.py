@@ -1489,3 +1489,57 @@ class PensionCapitalSnapshotTests(TestCase):
         self.assertEqual(by_year[str(y_prev2)], 2000.0)
         self.assertEqual(by_year[str(y_prev1)], 2500.0)
         self.assertEqual(by_year[str(today.year)], 2500.0)
+
+    def test_net_payout_uses_historical_snapshot_and_stichtag_date(self):
+        import json
+        from django.contrib.contenttypes.models import ContentType
+        from finance.models import Pension, AssetSnapshot
+
+        today = datetime.date.today()
+        y_prev2 = today.year - 2
+        y_prev1 = today.year - 1
+
+        p_hist = Pension.objects.create(
+            user=self.user,
+            provider="DRV Hist",
+            pension_type="statutory",
+            expected_payout_at_retirement=Decimal("2200.00"),
+            start_payout_date=datetime.date(y_prev2, 1, 1),
+            is_indexed=False,
+        )
+        # Starts after 01.07. of y_prev1 -> must NOT count at check_date 01.07.<y_prev1>
+        Pension.objects.create(
+            user=self.user,
+            provider="DRV Late Start",
+            pension_type="statutory",
+            expected_payout_at_retirement=Decimal("500.00"),
+            start_payout_date=datetime.date(y_prev1, 10, 1),
+            is_indexed=False,
+        )
+        ct_pension = ContentType.objects.get_for_model(Pension)
+        AssetSnapshot.objects.create(
+            user=self.user,
+            content_type=ct_pension,
+            object_id=p_hist.id,
+            date=datetime.date(y_prev2, 5, 1),
+            value=Decimal("0.00"),
+            expected_payout_net=Decimal("1800.00"),
+        )
+
+        self.client.force_login(self.user)
+        resp = self.client.get(reverse("finance:pension_plan"))
+        self.assertEqual(resp.status_code, 200)
+
+        years = json.loads(resp.context["chart_years_json"])
+        payouts = json.loads(resp.context["net_payout_series_json"])
+        incomes = json.loads(resp.context["total_income_series_json"])
+        payout_by_year = dict(zip(years, payouts))
+        income_by_year = dict(zip(years, incomes))
+
+        # Historical snapshot carries forward to y_prev1; late start excluded in y_prev1
+        self.assertEqual(payout_by_year[str(y_prev2)], 1800.0)
+        self.assertEqual(payout_by_year[str(y_prev1)], 1800.0)
+        self.assertEqual(income_by_year[str(y_prev1)], 1800.0)
+        # From current_year onward, current expected_payout_at_retirement applies to both
+        self.assertEqual(payout_by_year[str(today.year)], 2700.0)
+        self.assertEqual(income_by_year[str(today.year)], 2700.0)

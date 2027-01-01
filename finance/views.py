@@ -3529,6 +3529,62 @@ def pension_plan_view(request):
 
         return exp
 
+    # Group snapshots by pension object_id and year (taking the LATEST snapshot of the year, not summing)
+    pension_increase_rate = profile.pension_increase / Decimal('100.0')
+    snapshots_by_pension_year = {}
+    for s in snapshots:  # snapshots are already sorted by date ascending
+        pid = s.object_id
+        y_snap = s.date.year
+        if pid not in snapshots_by_pension_year:
+            snapshots_by_pension_year[pid] = {}
+
+        stat_net = Decimal('0.00')
+        pts = Decimal('0.00')
+        if s.expected_payout_net and s.expected_payout_net > 0:
+            stat_net = s.expected_payout_net
+        elif s.pension_points:
+            pts = s.pension_points
+            pt_val = s.point_value or Decimal('39.32')
+            gross = s.pension_points * pt_val
+            stat_net = gross * Decimal('0.885')
+
+        # Overwrite with latest snapshot of that year
+        snapshots_by_pension_year[pid][y_snap] = {
+            'points': pts,
+            'statutory_net': stat_net,
+            'value': s.value
+        }
+
+    def resolve_pension_payout_for_year(p, y, check_date):
+        if p.start_payout_date:
+            is_started = p.start_payout_date <= check_date
+            p_start_year = p.start_payout_date.year
+        elif p.retirement_age and birth_date:
+            p_start_year = current_year + max(0, p.retirement_age - user_current_age)
+            is_started = y >= p_start_year
+        else:
+            p_start_year = retirement_year
+            is_started = y >= p_start_year
+
+        if not is_started:
+            return Decimal('0.00')
+
+        if y < current_year:
+            # Prefer latest historical AssetSnapshot up to year y (carry-forward)
+            p_snaps = snapshots_by_pension_year.get(p.id, {})
+            hist_net = None
+            for snap_y in sorted(p_snaps.keys()):
+                if snap_y <= y and p_snaps[snap_y].get('statutory_net', Decimal('0.00')) > 0:
+                    hist_net = p_snaps[snap_y]['statutory_net']
+            if hist_net is not None:
+                return hist_net
+
+        if not p.expected_payout_at_retirement:
+            return Decimal('0.00')
+        years_in_payout = max(0, y - p_start_year)
+        rate = pension_increase_rate if p.is_indexed else Decimal('0.00')
+        return p.expected_payout_at_retirement * ((Decimal('1.0') + rate) ** Decimal(str(years_in_payout)))
+
     def calculate_income_for_year(y):
         check_date = datetime.date(y, 7, 1) if y != current_year else today
         total_inc = Decimal('0.00')
@@ -3542,17 +3598,8 @@ def pension_plan_view(request):
 
         # 1. Pensions
         for p in pensions:
-            if p.start_payout_date:
-                p_start_year = p.start_payout_date.year
-            elif p.retirement_age and birth_date:
-                p_start_year = current_year + max(0, p.retirement_age - user_current_age)
-            else:
-                p_start_year = retirement_year
-
-            if y >= p_start_year and p.expected_payout_at_retirement:
-                years_in_payout = y - p_start_year
-                rate = profile.pension_increase / Decimal('100.0') if p.is_indexed else Decimal('0.00')
-                p_val = p.expected_payout_at_retirement * ((Decimal('1.0') + rate) ** Decimal(str(years_in_payout)))
+            p_val = resolve_pension_payout_for_year(p, y, check_date)
+            if p_val > 0:
                 total_inc += p_val
                 details['pensions'] += p_val
 
@@ -3641,33 +3688,7 @@ def pension_plan_view(request):
     statutory_datasets = []
     palette_stat = ['#fd7e14', '#0d6efd', '#20c997', '#e83e8c', '#6610f2']
 
-    pension_increase_rate = profile.pension_increase / Decimal('100.0')
     inflation_rate = profile.inflation_rate / Decimal('100.0')
-
-    # Group snapshots by pension object_id and year (taking the LATEST snapshot of the year, not summing)
-    snapshots_by_pension_year = {}
-    for s in snapshots: # snapshots are already sorted by date ascending
-        pid = s.object_id
-        y = s.date.year
-        if pid not in snapshots_by_pension_year:
-            snapshots_by_pension_year[pid] = {}
-        
-        stat_net = Decimal('0.00')
-        pts = Decimal('0.00')
-        if s.expected_payout_net and s.expected_payout_net > 0:
-            stat_net = s.expected_payout_net
-        elif s.pension_points:
-            pts = s.pension_points
-            pt_val = s.point_value or Decimal('39.32')
-            gross = s.pension_points * pt_val
-            stat_net = gross * Decimal('0.885')
-
-        # Overwrite with latest snapshot of that year
-        snapshots_by_pension_year[pid][y] = {
-            'points': pts,
-            'statutory_net': stat_net,
-            'value': s.value
-        }
 
     for idx, sp in enumerate(statutory_pensions):
         sp_series = []
@@ -3821,28 +3842,16 @@ def pension_plan_view(request):
                 cap_val = max(Decimal('0.00'), capital_with_growth + annual_contrib - annual_payout)
             cap = float(cap_val.quantize(Decimal('0.01')))
 
-        # Monthly Net Payout Timeline & Breakdown per contract (all years incl. already started pensions)
+        # Monthly Net Payout Timeline & Breakdown per contract (all years incl. historical snapshots & check_date)
+        check_date_y = datetime.date(y, 7, 1) if y != current_year else today
         yearly_projected_net = Decimal('0.00')
         year_breakdown = {}
         for p in pensions:
-            if p.start_payout_date:
-                p_start_year = p.start_payout_date.year
-            elif p.retirement_age and birth_date:
-                p_start_year = current_year + max(0, p.retirement_age - (today.year - birth_date.year - ((today.month, today.day) < (birth_date.month, birth_date.day))))
-            else:
-                p_start_year = retirement_year
-
-            if y >= p_start_year and p.expected_payout_at_retirement:
-                years_in_payout = y - p_start_year
-                if p.is_indexed:
-                    p_payout = p.expected_payout_at_retirement * ((Decimal('1.0') + pension_increase_rate) ** Decimal(str(years_in_payout)))
-                else:
-                    p_payout = p.expected_payout_at_retirement
-                p_payout_val = float(p_payout.quantize(Decimal('0.01')))
+            p_payout = resolve_pension_payout_for_year(p, y, check_date_y)
+            p_payout_val = float(p_payout.quantize(Decimal('0.01')))
+            if p_payout > 0:
                 yearly_projected_net += p_payout
-                year_breakdown[p.provider] = p_payout_val
-            else:
-                year_breakdown[p.provider] = 0.0
+            year_breakdown[p.provider] = p_payout_val
 
         monthly_breakdown_by_year[str(y)] = year_breakdown
         net_payout_series.append(float(yearly_projected_net.quantize(Decimal('0.01'))))
