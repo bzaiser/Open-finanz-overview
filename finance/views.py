@@ -3736,17 +3736,20 @@ def pension_plan_view(request):
             'year': sp_year
         })
 
-    # Group total snapshots by year for private capital pensions only (exclude statutory payout claims)
+    # Group snapshots by year and contract for private capital pensions only
+    # (take the LATEST snapshot per contract per year, not summing all snapshots)
     private_pension_ids = {p.id for p in pensions if p.pension_type != 'statutory'}
-    snapshots_by_year = {}
-    for s in snapshots:
+    private_snapshots_by_year = {}
+    for s in snapshots:  # snapshots are already sorted by date ascending
         if s.object_id not in private_pension_ids:
             continue
         y = s.date.year
-        if y not in snapshots_by_year:
-            snapshots_by_year[y] = {'val': Decimal('0.00')}
-        if s.value:
-            snapshots_by_year[y]['val'] += s.value
+        if y not in private_snapshots_by_year:
+            private_snapshots_by_year[y] = {}
+        if s.value is not None:
+            private_snapshots_by_year[y][s.object_id] = s.value
+
+    last_known_private_cap = {}
 
     # Build chart data series
     chart_years = []
@@ -3777,10 +3780,12 @@ def pension_plan_view(request):
         expenses_series.append(float(exp_val.quantize(Decimal('0.01'))))
         total_income_series.append(float(inc_val.quantize(Decimal('0.01'))))
 
-        # 1. Historical Snapshots (years < current_year)
-        y_snap = snapshots_by_year.get(y)
+        # 1. Historical Snapshots (years < current_year) with per-contract carry-forward
         if y < current_year:
-            cap = float(y_snap['val']) if y_snap and y_snap['val'] > 0 else None
+            for pid, p_val in private_snapshots_by_year.get(y, {}).items():
+                last_known_private_cap[pid] = p_val
+            total_hist_cap = sum(last_known_private_cap.values(), Decimal('0.00'))
+            cap = float(total_hist_cap.quantize(Decimal('0.01'))) if total_hist_cap > 0 else None
             net_payout_series.append(0.0)
         else: # y >= current_year
             # Private Capital Projection (accumulates contributions and continues tracking total capital wealth)

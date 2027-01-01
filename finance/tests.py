@@ -1393,3 +1393,61 @@ class CashFlowFrequencyTests(TestCase):
         policy.refresh_from_db()
         self.assertEqual(policy.payment_frequency, "quarterly")
         self.assertEqual(policy.premium_amount, Decimal("165.00"))
+
+
+class PensionCapitalSnapshotTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        User = get_user_model()
+        self.user = User.objects.create_user(username="pension_snap_user", password="pw")
+
+    def test_private_pension_snapshots_take_latest_per_year_with_carry_forward(self):
+        import json
+        from django.contrib.contenttypes.models import ContentType
+        from finance.models import Pension, AssetSnapshot
+
+        today = datetime.date.today()
+        y_prev3 = today.year - 3
+        y_prev2 = today.year - 2
+        y_prev1 = today.year - 1
+
+        p1 = Pension.objects.create(
+            user=self.user,
+            provider="Private Police",
+            pension_type="private",
+            current_value=Decimal("210000.00"),
+        )
+        ct_pension = ContentType.objects.get_for_model(Pension)
+
+        # y_prev3: single snapshot
+        AssetSnapshot.objects.create(
+            user=self.user, content_type=ct_pension, object_id=p1.id,
+            date=datetime.date(y_prev3, 6, 1), value=Decimal("180000.00"),
+        )
+        # y_prev2: NO snapshot (should carry forward 180000.00)
+        # y_prev1: multiple snapshots (must take LATEST 210000.00, NOT sum 590000.00)
+        AssetSnapshot.objects.create(
+            user=self.user, content_type=ct_pension, object_id=p1.id,
+            date=datetime.date(y_prev1, 2, 1), value=Decimal("190000.00"),
+        )
+        AssetSnapshot.objects.create(
+            user=self.user, content_type=ct_pension, object_id=p1.id,
+            date=datetime.date(y_prev1, 5, 1), value=Decimal("195000.00"),
+        )
+        AssetSnapshot.objects.create(
+            user=self.user, content_type=ct_pension, object_id=p1.id,
+            date=datetime.date(y_prev1, 11, 1), value=Decimal("210000.00"),
+        )
+
+        self.client.force_login(self.user)
+        resp = self.client.get(reverse("finance:pension_plan"))
+        self.assertEqual(resp.status_code, 200)
+
+        years = json.loads(resp.context["chart_years_json"])
+        capital = json.loads(resp.context["capital_series_json"])
+        by_year = dict(zip(years, capital))
+
+        self.assertEqual(by_year[str(y_prev3)], 180000.0)
+        self.assertEqual(by_year[str(y_prev2)], 180000.0)
+        self.assertEqual(by_year[str(y_prev1)], 210000.0)
+        self.assertEqual(by_year[str(today.year)], 210000.0)
