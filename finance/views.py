@@ -2959,7 +2959,12 @@ def cash_flow_list(request):
     yearly_income_sum = Decimal('0.00')
     yearly_expense_sum = Decimal('0.00')
     
+    kpi_year = current_year if selected_year_val == 'all' else int(selected_year_val)
+    kpi_year_start = datetime.date(kpi_year, 1, 1)
+    kpi_year_end = datetime.date(kpi_year, 12, 31)
+
     for item in unified_items:
+        # 1. Table visibility (follows the selected year filter)
         if selected_year_val == 'all':
             is_active = True
             is_currently_running = not item['end_date'] or item['end_date'] >= today
@@ -2975,8 +2980,12 @@ def cash_flow_list(request):
                 
         item['is_active_in_selected_year'] = is_active
         item['is_expired_in_selected_year'] = not is_currently_running
+
+        # 2. KPI cards: always scoped to current_year when 'all' is selected
+        kpi_is_active = (not item['start_date'] or item['start_date'] <= kpi_year_end) and (not item['end_date'] or item['end_date'] >= kpi_year_start)
+        kpi_is_running = kpi_is_active and (not item['end_date'] or item['end_date'] >= (today if kpi_year == current_year else kpi_year_end))
         
-        if is_active:
+        if kpi_is_active:
             y_val = item.get('yearly_amount')
             if y_val is None:
                 y_val = (item['monthly_amount'] * Decimal('12')).quantize(Decimal('0.01'))
@@ -2985,7 +2994,7 @@ def cash_flow_list(request):
                 m_exact = item['monthly_amount']
             
             # Only add to MONTHLY metric cards if the item is currently active (not expired)
-            if is_currently_running:
+            if kpi_is_running:
                 if item['is_income']:
                     monthly_income_sum += m_exact
                 else:
@@ -3099,6 +3108,7 @@ def cash_flow_list(request):
         'categories': categories,
         'available_years': available_years,
         'selected_year': selected_year_val,
+        'kpi_year': kpi_year,
         'current_year': current_year,
         'monthly_income_sum': monthly_income_sum,
         'monthly_expense_sum': monthly_expense_sum,

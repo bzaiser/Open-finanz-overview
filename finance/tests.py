@@ -1286,6 +1286,41 @@ class CashFlowFrequencyTests(TestCase):
         self.assertEqual(by_name["Steuer"]["yearly_amount"], 480.0)
         self.assertEqual(by_name["Gehalt"]["yearly_amount"], 36000.0)
 
+    def test_cash_flow_list_all_years_uses_current_year_for_kpis(self):
+        import json
+        today = datetime.date.today()
+        current_year = today.year
+        CashFlowSource.objects.create(
+            user=self.user, name="Aktuell", value=Decimal("1000.00"), is_income=True, frequency="monthly",
+            start_date=datetime.date(current_year, 1, 1), end_date=None,
+        )
+        CashFlowSource.objects.create(
+            user=self.user, name="Alt", value=Decimal("500.00"), is_income=True, frequency="monthly",
+            start_date=datetime.date(current_year - 2, 1, 1), end_date=datetime.date(current_year - 1, 12, 31),
+        )
+        CashFlowSource.objects.create(
+            user=self.user, name="Zukunft", value=Decimal("700.00"), is_income=False, frequency="monthly",
+            start_date=datetime.date(current_year + 1, 1, 1), end_date=None,
+        )
+
+        self.client.force_login(self.user)
+        resp_all = self.client.get(reverse("finance:cash_flow_list") + "?year=all")
+        resp_cur = self.client.get(reverse("finance:cash_flow_list") + f"?year={current_year}")
+        self.assertEqual(resp_all.status_code, 200)
+        self.assertEqual(resp_cur.status_code, 200)
+
+        # All 3 rows are still listed in the table when 'all' is selected
+        items_all = json.loads(resp_all.context["cash_flows_json"])
+        self.assertEqual({item["name"] for item in items_all}, {"Aktuell", "Alt", "Zukunft"})
+
+        # KPI cards match current_year exactly and expose kpi_year
+        self.assertEqual(resp_all.context["kpi_year"], current_year)
+        self.assertEqual(resp_all.context["monthly_income_sum"], resp_cur.context["monthly_income_sum"])
+        self.assertEqual(resp_all.context["yearly_income_sum"], resp_cur.context["yearly_income_sum"])
+        self.assertEqual(resp_all.context["monthly_expense_sum"], resp_cur.context["monthly_expense_sum"])
+        self.assertEqual(resp_all.context["yearly_expense_sum"], resp_cur.context["yearly_expense_sum"])
+        self.assertContains(resp_all, f"/ {current_year}")
+
     def test_forecast_engine_handles_quarterly_and_semi_annual(self):
         from finance.services import SimulationEngine
 

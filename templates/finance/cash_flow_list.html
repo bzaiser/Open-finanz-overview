@@ -45,7 +45,7 @@
                                     +{{ monthly_income_sum|floatformat:2|intcomma }} <span class="fs-6 opacity-75">{{ user.profile.currency }}</span>
                                 </h3>
                                 <span class="small opacity-75" style="font-size: var(--app-fs-xs); color: inherit;">
-                                    {{ yearly_income_sum|floatformat:2|intcomma }} {{ user.profile.currency }} / {% trans "year" %}
+                                    {{ yearly_income_sum|floatformat:2|intcomma }} {{ user.profile.currency }} / {{ kpi_year }}
                                 </span>
                             </div>
                             <div class="ms-2">
@@ -67,7 +67,7 @@
                                     -{{ monthly_expense_sum|floatformat:2|intcomma }} <span class="fs-6 opacity-75">{{ user.profile.currency }}</span>
                                 </h3>
                                 <span class="small opacity-75" style="font-size: var(--app-fs-xs); color: inherit;">
-                                    {{ yearly_expense_sum|floatformat:2|intcomma }} {{ user.profile.currency }} / {% trans "year" %}
+                                    {{ yearly_expense_sum|floatformat:2|intcomma }} {{ user.profile.currency }} / {{ kpi_year }}
                                 </span>
                             </div>
                             <div class="ms-2">
@@ -89,7 +89,7 @@
                                     {% if monthly_net_surplus >= 0 %}+{% endif %}{{ monthly_net_surplus|floatformat:2|intcomma }} <span class="fs-6 opacity-75">{{ user.profile.currency }}</span>
                                 </h3>
                                 <span class="small opacity-75" style="font-size: var(--app-fs-xs); color: inherit;">
-                                    {{ yearly_net_surplus|floatformat:2|intcomma }} {{ user.profile.currency }} / {% trans "year" %}
+                                    {{ yearly_net_surplus|floatformat:2|intcomma }} {{ user.profile.currency }} / {{ kpi_year }}
                                 </span>
                             </div>
                             <div class="ms-2">
