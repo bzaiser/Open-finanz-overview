@@ -3786,7 +3786,6 @@ def pension_plan_view(request):
                 last_known_private_cap[pid] = p_val
             total_hist_cap = sum(last_known_private_cap.values(), Decimal('0.00'))
             cap = float(total_hist_cap.quantize(Decimal('0.01'))) if total_hist_cap > 0 else None
-            net_payout_series.append(0.0)
         else: # y >= current_year
             # Private Capital Projection (accumulates contributions and continues tracking total capital wealth)
             if y == current_year:
@@ -3822,32 +3821,31 @@ def pension_plan_view(request):
                 cap_val = max(Decimal('0.00'), capital_with_growth + annual_contrib - annual_payout)
             cap = float(cap_val.quantize(Decimal('0.01')))
 
-            # Monthly Net Payout Timeline & Breakdown per contract
-            yearly_projected_net = Decimal('0.00')
-            year_breakdown = {}
-            for p in pensions:
-                if p.start_payout_date:
-                    p_start_year = p.start_payout_date.year
-                elif p.retirement_age and birth_date:
-                    p_start_year = current_year + max(0, p.retirement_age - (today.year - birth_date.year - ((today.month, today.day) < (birth_date.month, birth_date.day))))
+        # Monthly Net Payout Timeline & Breakdown per contract (all years incl. already started pensions)
+        yearly_projected_net = Decimal('0.00')
+        year_breakdown = {}
+        for p in pensions:
+            if p.start_payout_date:
+                p_start_year = p.start_payout_date.year
+            elif p.retirement_age and birth_date:
+                p_start_year = current_year + max(0, p.retirement_age - (today.year - birth_date.year - ((today.month, today.day) < (birth_date.month, birth_date.day))))
+            else:
+                p_start_year = retirement_year
+
+            if y >= p_start_year and p.expected_payout_at_retirement:
+                years_in_payout = y - p_start_year
+                if p.is_indexed:
+                    p_payout = p.expected_payout_at_retirement * ((Decimal('1.0') + pension_increase_rate) ** Decimal(str(years_in_payout)))
                 else:
-                    p_start_year = retirement_year
+                    p_payout = p.expected_payout_at_retirement
+                p_payout_val = float(p_payout.quantize(Decimal('0.01')))
+                yearly_projected_net += p_payout
+                year_breakdown[p.provider] = p_payout_val
+            else:
+                year_breakdown[p.provider] = 0.0
 
-                if y >= p_start_year and p.expected_payout_at_retirement:
-                    years_in_payout = y - p_start_year
-                    if p.is_indexed:
-                        p_payout = p.expected_payout_at_retirement * ((Decimal('1.0') + pension_increase_rate) ** Decimal(str(years_in_payout)))
-                    else:
-                        p_payout = p.expected_payout_at_retirement
-                    p_payout_val = float(p_payout.quantize(Decimal('0.01')))
-                    yearly_projected_net += p_payout
-                    year_breakdown[p.provider] = p_payout_val
-                else:
-                    year_breakdown[p.provider] = 0.0
-
-            monthly_breakdown_by_year[str(y)] = year_breakdown
-            net_payout_series.append(float(yearly_projected_net.quantize(Decimal('0.01'))))
-
+        monthly_breakdown_by_year[str(y)] = year_breakdown
+        net_payout_series.append(float(yearly_projected_net.quantize(Decimal('0.01'))))
         capital_series.append(cap)
 
     # Dashboard colors

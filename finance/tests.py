@@ -1451,3 +1451,41 @@ class PensionCapitalSnapshotTests(TestCase):
         self.assertEqual(by_year[str(y_prev2)], 180000.0)
         self.assertEqual(by_year[str(y_prev1)], 210000.0)
         self.assertEqual(by_year[str(today.year)], 210000.0)
+
+    def test_net_payout_series_includes_pensions_started_before_current_year(self):
+        import json
+        from finance.models import Pension
+
+        today = datetime.date.today()
+        y_prev2 = today.year - 2
+        y_prev1 = today.year - 1
+
+        Pension.objects.create(
+            user=self.user,
+            provider="DRV Bernd",
+            pension_type="statutory",
+            expected_payout_at_retirement=Decimal("2000.00"),
+            start_payout_date=datetime.date(y_prev2, 1, 1),
+            is_indexed=False,
+        )
+        Pension.objects.create(
+            user=self.user,
+            provider="DRV Birgit",
+            pension_type="statutory",
+            expected_payout_at_retirement=Decimal("500.00"),
+            start_payout_date=datetime.date(y_prev1, 1, 1),
+            is_indexed=False,
+        )
+
+        self.client.force_login(self.user)
+        resp = self.client.get(reverse("finance:pension_plan"))
+        self.assertEqual(resp.status_code, 200)
+
+        years = json.loads(resp.context["chart_years_json"])
+        payouts = json.loads(resp.context["net_payout_series_json"])
+        by_year = dict(zip(years, payouts))
+
+        self.assertEqual(by_year[str(today.year - 3)], 0.0)
+        self.assertEqual(by_year[str(y_prev2)], 2000.0)
+        self.assertEqual(by_year[str(y_prev1)], 2500.0)
+        self.assertEqual(by_year[str(today.year)], 2500.0)
